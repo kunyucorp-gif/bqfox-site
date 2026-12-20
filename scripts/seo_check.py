@@ -124,6 +124,14 @@ def check(root: Path) -> list[str]:
             t = B.path_to_rel(dst, res.files)
             if t is None or t in moved:
                 errs.append(f"_redirects：{r[0]} 的目的地 {r[1]} 不是可收錄頁")
+        for src in B.INTERNAL_PATHS:
+            if src not in {r[0] for r in rules}:
+                errs.append(f"_redirects：內部檔 {src} 沒擋")
+        zh = [r[0] for r in rules if re.search(r"[^\x00-\x7f]", r[0])]
+        enc_srcs = {r[0] for r in rules}
+        for src in zh:
+            if B.quote(src, safe=B.URL_SAFE) not in enc_srcs:
+                errs.append(f"_redirects：中文來源 {src} 沒有編碼版")
         for rel in moved:
             if "/" + rel not in static_src:
                 errs.append(f"_redirects：轉址頁 {rel} 沒有 301")
@@ -175,7 +183,18 @@ def self_test(root: Path) -> bool:
             'canonical" href="https://www.bqfox.com/pages/road-land"',
             'canonical" href="https://www.bqfox.com/pages/road-land.html"'), encoding="utf-8")
 
+    def no_internal(r):
+        p = r / "_redirects"
+        p.write_text(p.read_text(encoding="utf-8").replace("/data/* / 301\n", ""), encoding="utf-8")
+
+    def no_encoded(r):
+        p = r / "_redirects"
+        lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+        p.write_text("".join(l for l in lines if not l.startswith("/%E4%B8%89%E4%B8%83%E4%BA%94%E7%A7%9F%E7%B4%84%E8%A7%A3%E7%B4%84 ")), encoding="utf-8")
+
     cases = [
+        ("內部檔沒擋", no_internal, "內部檔"),
+        ("中文來源缺編碼版", no_encoded, "沒有編碼版"),
         ("sitemap 註解", sm_comment, "sitemap：含註解"),
         ("sitemap .html", sm_html, "帶 .html"),
         ("站內 .html 連結", html_link, "會被轉址"),

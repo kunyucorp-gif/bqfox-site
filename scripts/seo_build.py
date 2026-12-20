@@ -30,6 +30,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.bqfox.com"
@@ -37,6 +38,9 @@ HOST_RE = r"https?://(?:www\.)?bqfox\.com"
 RELATED_START = "<!-- bq:related start -->"
 RELATED_END = "<!-- bq:related end -->"
 SEO_COMMIT_MARK = "seo-build"
+URL_SAFE = "/%-._~!$&'()*+,;=:@"
+INTERNAL_PATHS = ["/data/*", "/scripts/*", "/.github/*", "/README.txt", "/counter.json",
+                  "/auto-article.yml", "/generate_article.py", "/.assetsignore"]
 SKIP_DIRS = {".git", ".github", "scripts", "node_modules", "data", "assets"}
 
 
@@ -189,6 +193,11 @@ def build_redirects(root: Path, files: list[str], res: Resolver) -> tuple[list[t
             return
         seen.add(src)
         rules.append((src, dst))
+        # 正式站以「百分比編碼後」的路徑比對（2026-12-20 實測：中文原字不會中），兩種都寫
+        enc = quote(src, safe=URL_SAFE)
+        if enc != src and enc not in seen:
+            seen.add(enc)
+            rules.append((enc, dst))
 
     # 1. 舊網址對應表（_worker.js）
     for src, dst in worker_tables(root):
@@ -215,9 +224,18 @@ def build_redirects(root: Path, files: list[str], res: Resolver) -> tuple[list[t
     for rel in sorted(res.live):
         add("/" + rel, clean_url(rel), "html")
 
-    # 4. 其他舊文章網址收尾（取代 _worker.js 的關鍵字規則）
-    rules.append(("/首頁/f/*", "/blog/"))
-    rules.append(("/f/*", "/blog/"))
+    # 4. 內部檔案不對外（.assetsignore 在正式站的建置沒有生效，2026-12-20 實測）
+    for src in INTERNAL_PATHS:
+        if src not in seen:
+            seen.add(src)
+            rules.append((src, "/"))
+
+    # 5. 其他舊文章網址收尾（取代 _worker.js 的關鍵字規則）
+    for src in ("/首頁/f/*", "/f/*"):
+        rules.append((src, "/blog/"))
+        enc = quote(src, safe=URL_SAFE)
+        if enc != src:
+            rules.append((enc, "/blog/"))
     return rules, problems
 
 
