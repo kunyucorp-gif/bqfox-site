@@ -33,7 +33,8 @@ import os
 import json
 import html
 import re
-import anthropic
+import subprocess
+import tempfile
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -757,26 +758,40 @@ def title_problem(title, existing):
     return None
 
 def generate_article_body(title, cat_name):
-    """呼叫 Claude API 生成文章內容
-    🆕 v3 改動:max_tokens 從 2500 提升到 6000(因為字數從 1500 升到 3500-4000)
+    """用 Claude Code CLI（claude -p）＋包月訂閱權杖寫稿，不走按量付費的 API。
+    寶璣 2026-12-21：bqfox 自動文章改用包月額度（同 PassBiz 11/19 的規定）。
+    - 認證只用 CLAUDE_CODE_OAUTH_TOKEN（寶璣 `claude setup-token` 產生，放 GitHub Secrets）
+    - 子程序環境拿掉 ANTHROPIC_API_KEY 等：CLI 看到 API 金鑰會優先用它（＝按量付費）
+    - 本機試跑要明確設 BQ_CLAUDE_LOCAL_LOGIN=1 才用這台電腦 claude 自己的登入
     """
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    message = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=6000,  # 🆕 v3:從 2500 提升到 6000
-        system=SYS_PROMPT,
-        messages=[
-            {
-                "role": "user",
-                "content": f"文章標題:「{title}」\n分類:{cat_name}\n\n請依規範撰寫，第一行是 <!--desc:...-->，接著直接輸出 HTML 正文標籤。",
-            }
-        ],
-    )
-    body = message.content[0].text
-    body = re.sub(r"^```html?\n?", "", body)
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL")}
+    if not env.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip() and env.get("BQ_CLAUDE_LOCAL_LOGIN") != "1":
+        raise SystemExit("沒有設定 CLAUDE_CODE_OAUTH_TOKEN（包月訂閱權杖，GitHub → Settings → Secrets → Actions）；不會改用 API 金鑰")
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
+        f.write(SYS_PROMPT)
+        sys_file = f.name
+    prompt = f"文章標題：「{title}」\n分類：{cat_name}\n\n請依規範撰寫，第一行是 <!--desc:...-->，接著直接輸出 HTML 正文標籤。"
+    cmd = [os.environ.get("BQ_CLAUDE_CLI", "claude"), "-p", "--output-format", "json",
+           "--model", os.environ.get("BQ_CLAUDE_MODEL", "sonnet"),
+           "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
+           "--permission-mode", "dontAsk", "--system-prompt-file", sys_file, "--tools", ""]
+    try:
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=1200, env=env)
+    finally:
+        os.unlink(sys_file)
+    try:
+        res = json.loads(p.stdout)
+    except Exception:
+        raise SystemExit(f"Claude CLI 沒有回傳 JSON（exit {p.returncode}）：{(p.stderr or p.stdout)[:500]}")
+    if res.get("is_error") or p.returncode != 0:
+        raise SystemExit(f"Claude CLI 出錯：{str(res.get('result') or res.get('subtype'))[:500]}")
+    u = res.get("usage") or {}
+    print(f"📊 用量：輸入 {u.get('input_tokens', 0)}、輸出 {u.get('output_tokens', 0)} tokens（包月）")
+    body = str(res.get("result") or "")
+    body = re.sub(r"^```html?\n?", "", body.strip())
     body = re.sub(r"\n?```$", "", body).strip()
     return body
-
 
 def split_desc(body):
     """模型第一行 <!--desc:...--> 取出當搜尋摘要；沒有就回 None，交給 seo_normalize 產生"""

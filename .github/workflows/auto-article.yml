@@ -27,12 +27,14 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 安裝套件
-        run: pip install anthropic
+      - name: 安裝 Claude Code CLI（走包月訂閱，不用 API 金鑰；版本固定，同 PassBiz）
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.325
+          claude --version
 
       - name: 生成文章
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # 包月訂閱（寶璣 12/21）；不給 ANTHROPIC_API_KEY
           MANUAL_CATEGORY: ${{ github.event.inputs.category }}
         run: python scripts/generate_article.py
 
