@@ -36,6 +36,9 @@ import re
 import anthropic
 from datetime import datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import article_layout  # 統一文章版型
 
 # ── 設定 ──────────────────────────────────────────────
 BASE_DIR = Path(__file__).parent.parent
@@ -1007,6 +1010,7 @@ def main():
     # 包裝 HTML
     desc, body = split_desc(body)
     html = wrap_article(cat, title, body, article_id, desc)
+    html = article_layout.relayout(html)
 
     # 儲存文章
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)

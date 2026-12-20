@@ -786,3 +786,20 @@ main .note-box {
 .foot-brand strong{font-family:'Noto Serif TC',serif;font-size:1.14rem;color:#f0e8d8}
 .foot-brand p{font-size:0.98rem;color:#b8b0a6;margin-top:.3rem}
 .foot-copy{font-size:0.98rem;color:#9a9088}
+
+/* ── 全站手機頁首與底部固定列（2026-12-21 統一版型） ── */
+.nav-logo-text strong{white-space:nowrap}
+.bq-mbar{display:none}
+@media(max-width:900px){
+  html body nav.nav .nav-actions{display:none!important}
+  html body nav.nav .hamburger{display:flex!important;margin-left:auto}
+  .bq-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:800;background:#13100d;border-top:1px solid rgba(184,146,58,.4)}
+  .bq-mbar a{flex:1;text-align:center;padding:.95rem 0;font-size:1.05rem;font-weight:700;color:#f0e6cc;text-decoration:none}
+  .bq-mbar a.line{background:#06c755;color:#fff}
+  body{padding-bottom:3.4rem}
+}
+/* 7 個選單項目的頁首（首頁、專欄首頁）在 901–1360px 會超出右邊：收起次要三項與電話 */
+@media(min-width:901px) and (max-width:1360px){
+  html body nav.nav:has(.nav-menu > li:nth-child(7)) .nav-menu > li:is(:nth-child(3),:nth-child(4),:nth-child(6)){display:none!important}
+  html body nav.nav:has(.nav-menu > li:nth-child(7)) .nav-tel{display:none!important}
+}

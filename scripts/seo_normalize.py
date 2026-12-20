@@ -157,8 +157,54 @@ def make_description(text: str, limit: int = 110) -> str:
 
 # ───────────────────────── 主程式 ─────────────────────────
 
+# 英文公司名：寶璣 12/21 決定拿掉（畫面上沒有意義）；結構化資料的 alternateName 保留
+ENGLISH_NAME = [
+    (re.compile(r"\s*<small>BAU QI CONSTRUCTION CO, LTD</small>"), ""),
+    (re.compile(r"BAU QI CONSTRUCTION · EST\. 2012"), "新北板橋 · EST. 2012"),
+    (re.compile(r'\s*<div class="mono">BAU QI CONSTRUCTION CO, LTD\.</div>'), ""),
+    (re.compile(r"© 2012–2026 BAU QI CONSTRUCTION CO, LTD\. All rights reserved\."), "© 2026 寶璣建設有限公司 保留所有權利"),
+    (re.compile(r"BAU QI CONSTRUCTION · 寶璣建設"), "寶璣建設"),
+]
+
+
+def strip_english_name(html: str) -> str:
+    for pat, rep in ENGLISH_NAME:
+        html = pat.sub(rep, html)
+    return html
+
+
+def add_mobile_nav(html: str) -> str:
+    """選單鍵要有 #mobMenu 才打得開（服務頁、專欄首頁原本沒有）；手機底部加來電／LINE 固定列。"""
+    import article_layout as L
+    own = re.search(r"Hamburger (toggle|Fix)|bq-ultimate-hamburger-js", html)  # 頁面自己有選單程式
+    if own:
+        html = html.replace("\n" + L.MOB_MENU, "")
+    elif 'id="hbtn"' in html and 'id="mobMenu"' not in html:
+        m = re.search(r'<nav class="nav"[^>]*>.*?</nav>', html, re.S)
+        if m:
+            html = html[: m.end()] + "\n" + L.MOB_MENU + html[m.end():]
+    if 'class="bq-mbar"' not in html and "</body>" in html:
+        html = html.replace("</body>", L.MBAR + "\n</body>", 1)
+    return html
+
+
+def set_article_count(html: str, n: int) -> str:
+    """專欄首頁的文章總數跟著實際可收錄文章數走（原本寫死 143）。"""
+    m = re.search(r"<em>(\d+) 篇</em>", html)
+    if not m or not n:
+        return html
+    old = m.group(1)
+    return re.sub(rf"(?<![\d.]){old}(?= ?篇|</span>)", str(n), html)
+
+
 def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | None = None,
-              date_mod: str | None = None) -> str:
+              date_mod: str | None = None, n_articles: int = 0) -> str:
+    html = strip_english_name(html)
+    html = add_mobile_nav(html)
+    # 首頁錨點改過名（bqv4-），舊連結點了只會停在首頁頂端
+    html = re.sub(r'href="/#(contact|services|about)"', r'href="/#bqv4-\1"', html)
+    if rel == "blog/index.html":
+        html = set_article_count(html, n_articles)
     kind = ("article" if rel.startswith("blog/articles/") else "page" if rel.startswith("pages/")
             else "home" if rel == "index.html" else "blog" if rel == "blog/index.html" else "other")
 
@@ -335,7 +381,10 @@ def put_updated(html: str, date: str | None) -> str:
         return html
     dark = 'class="art-hero' in html
     color = "rgba(250,248,243,.7)" if dark else "#6b6259"
-    span = f'<span {UPDATED_MARK} style="font-size:.78rem;color:{color}">最後更新 {date}</span>'
+    if "<!-- bq:layout v1 -->" in html:  # 統一版型：樣式在 article.css
+        span = f'<span {UPDATED_MARK}>最後更新 {date}</span>'
+    else:
+        span = f'<span {UPDATED_MARK} style="font-size:.78rem;color:{color}">最後更新 {date}</span>'
     # 自動文章的 art-meta 原本就有一個只寫日期的 span，跟「最後更新」重複
     html = re.sub(r'<span style="font-size:\.75rem;color:rgba\(200,192,178,\.4\)">\d{4}-\d{2}-\d{2}</span>', "", html, count=1)
     if UPDATED_MARK in html:
