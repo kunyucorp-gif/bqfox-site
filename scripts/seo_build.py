@@ -287,6 +287,30 @@ def rewrite_urls(rel: str, html: str, res: Resolver) -> str:
     return html
 
 
+# ───────────────────────── Markdown 殘留 ─────────────────────────
+
+MD_BOLD = re.compile(r"\*\*([^*\n<>]{1,200}?)\*\*")
+
+
+def fix_markdown_bold(html: str) -> str:
+    """文章裡外露的 **粗體**：畫面上改 <strong>，結構化資料裡去掉星號"""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", html, flags=re.S | re.I)
+    out = []
+    for part in parts:
+        if part.lower().startswith("<script") and "ld+json" in part:
+            out.append(MD_BOLD.sub(r"\1", part))
+        elif part.lower().startswith(("<script", "<style")):
+            out.append(part)
+        else:
+            out.append(MD_BOLD.sub(r"<strong>\1</strong>", part))
+    return "".join(out)
+
+
+def visible_md_bold(html: str) -> int:
+    t = re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S | re.I)
+    return len(MD_BOLD.findall(re.sub(r"<[^>]+>", "", t)))
+
+
 # ───────────────────────── 延伸閱讀 ─────────────────────────
 
 def page_title(html: str) -> str:
@@ -493,6 +517,8 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
             continue  # 跳板頁不再被讀到（_redirects 先回 301），不動
         html = old = read(root, rel)
         html = rewrite_urls(rel, html, res)
+        if rel in live:
+            html = fix_markdown_bold(html)
         if rel in rel_map:
             c = cat_of[rel]
             html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""), names.get(c, "")))

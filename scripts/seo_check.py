@@ -100,6 +100,14 @@ def check(root: Path) -> list[str]:
         if not mod:
             errs.append(f"結構化資料：{rel} 沒有 dateModified")
 
+    # 5.5 外露的 Markdown 粗體（畫面與結構化資料）
+    for rel in sorted(live):
+        html = B.read(root, rel)
+        n = B.visible_md_bold(html)
+        ld = sum(len(B.MD_BOLD.findall(x)) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S))
+        if n or ld:
+            errs.append(f"Markdown：{rel} 外露 ** 粗體 {n} 處、結構化資料 {ld} 處")
+
     # 6. _redirects
     rd = root / "_redirects"
     if not rd.exists():
@@ -192,7 +200,12 @@ def self_test(root: Path) -> bool:
         lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
         p.write_text("".join(l for l in lines if not l.startswith("/%E4%B8%89%E4%B8%83%E4%BA%94%E7%A7%9F%E7%B4%84%E8%A7%A3%E7%B4%84 ")), encoding="utf-8")
 
+    def md_bold(r):
+        p = r / some
+        p.write_text(p.read_text(encoding="utf-8").replace("</body>", "<p>**測試粗體**</p></body>"), encoding="utf-8")
+
     cases = [
+        ("外露 ** 粗體", md_bold, "Markdown："),
         ("內部檔沒擋", no_internal, "內部檔"),
         ("中文來源缺編碼版", no_encoded, "沒有編碼版"),
         ("sitemap 註解", sm_comment, "sitemap：含註解"),
