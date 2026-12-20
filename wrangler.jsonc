@@ -1,0 +1,13 @@
+{
+  // bqfox-site 部署設定（2026-12-20 起由 repo 管理；名稱與資產目錄同 Cloudflare 自動偵測的設定）
+  "name": "bqfox-site",
+  "main": "worker/host-redirect.js",
+  "compatibility_date": "2026-04-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

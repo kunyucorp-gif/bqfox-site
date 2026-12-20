@@ -1216,6 +1216,8 @@
 /auto-article.yml / 301
 /generate_article.py / 301
 /.assetsignore / 301
+/worker/* / 301
+/wrangler.jsonc / 301
 /首頁/f/* /blog/ 301
 /%E9%A6%96%E9%A0%81/f/* /blog/ 301
 /f/* /blog/ 301

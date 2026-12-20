@@ -40,8 +40,9 @@ RELATED_END = "<!-- bq:related end -->"
 SEO_COMMIT_MARK = "seo-build"
 URL_SAFE = "/%-._~!$&'()*+,;=:@"
 INTERNAL_PATHS = ["/data/*", "/scripts/*", "/.github/*", "/README.txt", "/counter.json",
-                  "/auto-article.yml", "/generate_article.py", "/.assetsignore"]
-SKIP_DIRS = {".git", ".github", "scripts", "node_modules", "data", "assets"}
+                  "/auto-article.yml", "/generate_article.py", "/.assetsignore",
+                  "/worker/*", "/wrangler.jsonc"]
+SKIP_DIRS = {".git", ".github", "scripts", "node_modules", "data", "assets", "worker", ".wrangler"}
 
 
 # ───────────────────────── 盤點 ─────────────────────────

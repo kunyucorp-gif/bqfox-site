@@ -6,3 +6,6 @@ scripts/
 counter.json
 auto-article.yml
 generate_article.py
+worker/
+wrangler.jsonc
+.wrangler/
