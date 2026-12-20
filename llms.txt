@@ -8,14 +8,14 @@
 
 ## 核心服務頁面
 
-- [道路用地買賣・收購](https://www.bqfox.com/pages/road-land.html): 全台道路用地、既成道路、計畫道路、公共設施保留地收購，建商直接收購，5 個工作天書面報價
-- [容積移轉代辦](https://www.bqfox.com/pages/floor-area-ratio.html): 公設保留地所有人辦理容積移轉，送出基地評估、接受基地媒合、容積代金方案，3-6 個月完成代辦
-- [重劃地買賣](https://www.bqfox.com/pages/rezoning-land.html): 市地重劃區、區段徵收區土地仲介，協助重劃前、中、後全階段處分
-- [三七五租約解約](https://www.bqfox.com/pages/tenancy-375.html): 依《耕地三七五減租條例》合法終止租約，協助地主回收土地與處理佃農補償（全台約 2.3 萬筆耕地受此約束縛）
-- [持份土地買賣・租賃](https://www.bqfox.com/pages/co-ownership.html): 分別共有土地依土地法第 34-1 條處分，持分 1/2 以上即可處分，20 天完成交易
-- [公同共有處理](https://www.bqfox.com/pages/joint-ownership.html): 繼承未分割、派下員意見不一的公同共有土地整合，依土地法第 34-1 條準用處分
-- [祭祀公業土地處理](https://www.bqfox.com/pages/ancestral-land.html): 派下員認定、祭祀公業法人登記、土地分割標售（全台超過 9,000 個祭祀公業）
-- [兩岸三地繼承](https://www.bqfox.com/pages/cross-strait-inheritance.html): 兩岸人民關係條例、日據時期舊慣繼承、港澳遺囑認證、跨境不動產登記（全台約 15 萬筆土地涉日據繼承）
+- [道路用地買賣・收購](https://www.bqfox.com/pages/road-land): 全台道路用地、既成道路、計畫道路、公共設施保留地收購，建商直接收購，5 個工作天書面報價
+- [容積移轉代辦](https://www.bqfox.com/pages/floor-area-ratio): 公設保留地所有人辦理容積移轉，送出基地評估、接受基地媒合、容積代金方案，3-6 個月完成代辦
+- [重劃地買賣](https://www.bqfox.com/pages/rezoning-land): 市地重劃區、區段徵收區土地仲介，協助重劃前、中、後全階段處分
+- [三七五租約解約](https://www.bqfox.com/pages/tenancy-375): 依《耕地三七五減租條例》合法終止租約，協助地主回收土地與處理佃農補償（全台約 2.3 萬筆耕地受此約束縛）
+- [持份土地買賣・租賃](https://www.bqfox.com/pages/co-ownership): 分別共有土地依土地法第 34-1 條處分，持分 1/2 以上即可處分，20 天完成交易
+- [公同共有處理](https://www.bqfox.com/pages/joint-ownership): 繼承未分割、派下員意見不一的公同共有土地整合，依土地法第 34-1 條準用處分
+- [祭祀公業土地處理](https://www.bqfox.com/pages/ancestral-land): 派下員認定、祭祀公業法人登記、土地分割標售（全台超過 9,000 個祭祀公業）
+- [兩岸三地繼承](https://www.bqfox.com/pages/cross-strait-inheritance): 兩岸人民關係條例、日據時期舊慣繼承、港澳遺囑認證、跨境不動產登記（全台約 15 萬筆土地涉日據繼承）
 
 ## 常見問題 (Topic index)
 

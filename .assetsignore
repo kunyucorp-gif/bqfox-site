@@ -1,1 +1,8 @@
 _worker.js
+README.txt
+data/
+scripts/
+.github/
+counter.json
+auto-article.yml
+generate_article.py

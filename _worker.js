@@ -1,6 +1,9 @@
 /**
  * 寶璣建設 bqfox-site Worker
  *
+ * ⚠️ 2026-12-20：本檔自 2026-04-23 起因語法錯誤從未載入，正式站的轉址改由根目錄 _redirects 負責
+ *    （scripts/seo_build.py 從下面三張表產生）。改轉址請改這三張表或 seo_build.py 的 EXTRA_REDIRECTS，再跑 seo_build.py。
+ *
  * 職責：
  *   1. 攔截 GoDaddy 時代的舊 URL（/三七五租約解約、/f/xxx 等）
  *   2. 攔截根目錄舊命名 HTML 檔（/375-04.html、/an-01.html 等，Phase 1 dedup）
@@ -64,7 +67,7 @@ const EXACT_REDIRECTS = {
 // Phase 1: 根目錄重複 HTML → blog/articles/ 或 pages/
 // （已同時用 meta-refresh 做 HTML fallback；此處為 server-side 301）
 // ============================================
-const LEGACY_FILE_REDIRECTS = LEGACY_FILE_REDIRECTS = {
+const LEGACY_FILE_REDIRECTS = {
   // ══════════════════════════════════════════════════════════════
   // 救流量轉址(Phase 0-1 舊 URL → 143 篇真實文章)
   // 2026-04-23 重新映射,避免 Google 404

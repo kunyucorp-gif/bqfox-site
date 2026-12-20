@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""bqfox SEO 檢查（推上線前跑；自動文章流程每次也跑）
+
+    python3 scripts/seo_check.py            # 檢查本 repo
+    python3 scripts/seo_check.py --self-test  # 只跑陽性對照
+
+離開碼：0 全過／1 有違反／2 陽性對照沒抓到（檢查本身壞了，結果不可信）
+
+每次正式檢查前都先跑陽性對照：在暫存複本裡故意弄壞每一項，確認每一項都抓得到。
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo_build as B  # noqa: E402
+
+MIN_INBOUND = 3
+MAX_STATIC, MAX_DYNAMIC = 2000, 100
+
+
+def body_links(html: str) -> list[str]:
+    """正文區的連結：拿掉 nav／header／footer／aside 之後的 href"""
+    h = re.sub(r"<(nav|header|footer|aside)\b.*?</\1>", "", html, flags=re.S | re.I)
+    return re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\']', h, re.I)
+
+
+def check(root: Path) -> list[str]:
+    errs: list[str] = []
+    files = B.html_files(root)
+    live, moved = B.classify(root, files)
+    res = B.Resolver(files, live, moved)
+
+    # 1. sitemap
+    sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+    if "<!--" in sm:
+        errs.append("sitemap：含註解（任何人都看得到）")
+    locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+    want = {B.SITE + B.clean_url(r) for r in live}
+    for loc in locs:
+        if loc.endswith(".html"):
+            errs.append(f"sitemap：{loc} 帶 .html（會被 307）")
+        elif loc not in want:
+            errs.append(f"sitemap：{loc} 不是可收錄頁")
+    for miss in sorted(want - set(locs)):
+        errs.append(f"sitemap：漏了可收錄頁 {miss}")
+    lms = re.findall(r"<lastmod>([^<]+)</lastmod>", sm)
+    if len(lms) < len(locs):
+        errs.append(f"sitemap：{len(locs) - len(lms)} 筆沒有 lastmod")
+
+    # 2. 每頁 canonical 指向自己的乾淨網址
+    for rel in live:
+        can = B.canonical_of(B.read(root, rel))
+        if can != B.SITE + B.clean_url(rel):
+            errs.append(f"canonical：{rel} 是 {can}")
+
+    # 3. 站內連結不指向 .html、不指向轉址頁、不斷
+    inbound: Counter = Counter()
+    for rel in files:
+        if rel in moved:
+            continue
+        html = B.read(root, rel)
+        for href in re.findall(r'href=["\']([^"\']+)["\']', html):
+            if B.SKIP_HREF.match(href) or not re.match(r"^(/|" + B.HOST_RE + ")", href):
+                if not B.SKIP_HREF.match(href) and not href.startswith(("/", "http")) and href.split("#")[0].endswith(".html"):
+                    errs.append(f"連結：{rel} 有相對 .html 連結 {href}")
+                continue
+            path = B.strip_host(href).split("#")[0]
+            if re.search(r"\.(css|js|png|jpe?g|webp|svg|ico|xml|txt|pdf)$", path):
+                continue
+            target = B.path_to_rel(path, res.files)
+            if target is None:
+                errs.append(f"連結：{rel} → {href} 找不到")
+            elif path.endswith(".html") or target in moved:
+                errs.append(f"連結：{rel} → {href} 會被轉址")
+        if rel in live:
+            for href in set(body_links(html)):
+                if B.SKIP_HREF.match(href):
+                    continue
+                t = B.path_to_rel(B.strip_host(href).split("#")[0], res.files) if href.startswith(("/", "http")) else None
+                if t and t != rel:
+                    inbound[t] += 1
+
+    # 4. 每篇文章至少被 MIN_INBOUND 個頁面的正文連到
+    for rel in sorted(r for r in live if r.startswith("blog/articles/")):
+        if inbound[rel] < MIN_INBOUND:
+            errs.append(f"互連：{rel} 只被 {inbound[rel]} 頁連到（至少 {MIN_INBOUND}）")
+
+    # 5. 文章結構化資料
+    for rel in sorted(r for r in live if r.startswith("blog/articles/")):
+        html = B.read(root, rel)
+        if "BreadcrumbList" not in html:
+            errs.append(f"結構化資料：{rel} 沒有麵包屑")
+        pub, mod = B.page_dates(html)
+        if not mod:
+            errs.append(f"結構化資料：{rel} 沒有 dateModified")
+
+    # 6. _redirects
+    rd = root / "_redirects"
+    if not rd.exists():
+        errs.append("_redirects 不存在")
+    else:
+        rules = [l.split() for l in rd.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+        srcs = Counter(r[0] for r in rules)
+        for s, n in srcs.items():
+            if n > 1:
+                errs.append(f"_redirects：{s} 重複 {n} 次")
+        dyn = [r for r in rules if "*" in r[0] or ":" in r[0]]
+        if len(rules) - len(dyn) > MAX_STATIC or len(dyn) > MAX_DYNAMIC:
+            errs.append(f"_redirects：超過上限（靜態 {len(rules) - len(dyn)}／動態 {len(dyn)}）")
+        static_src = {r[0] for r in rules if r not in dyn}
+        for r in rules:
+            if len(r) != 3 or r[2] != "301":
+                errs.append(f"_redirects：格式錯 {' '.join(r)}")
+                continue
+            dst = r[1].split("#")[0]
+            if dst in static_src:
+                errs.append(f"_redirects：轉址鏈 {r[0]} → {dst} → …")
+            t = B.path_to_rel(dst, res.files)
+            if t is None or t in moved:
+                errs.append(f"_redirects：{r[0]} 的目的地 {r[1]} 不是可收錄頁")
+        for rel in moved:
+            if "/" + rel not in static_src:
+                errs.append(f"_redirects：轉址頁 {rel} 沒有 301")
+    return errs
+
+
+# ───────────────────────── 陽性對照 ─────────────────────────
+
+def _sabotage(name, fn):
+    return name, fn
+
+
+def self_test(root: Path) -> bool:
+    art = sorted(p for p in B.html_files(root) if p.startswith("blog/articles/auto-"))
+    some = art[-1] if art else "blog/articles/co-ownership-gift-guide.html"
+
+    def sm_comment(r):
+        p = r / "sitemap.xml"
+        p.write_text(p.read_text(encoding="utf-8").replace("<urlset", "<!-- 內部 -->\n<urlset"), encoding="utf-8")
+
+    def sm_html(r):
+        p = r / "sitemap.xml"
+        s = p.read_text(encoding="utf-8")
+        p.write_text(s.replace(B.SITE + B.clean_url(some) + "<", B.SITE + B.clean_url(some) + ".html<"), encoding="utf-8")
+
+    def html_link(r):
+        p = r / "index.html"
+        p.write_text(p.read_text(encoding="utf-8").replace("</body>", f'<a href="/{some}">x</a></body>'), encoding="utf-8")
+
+    def no_related(r):
+        for rel in B.html_files(r):
+            p = r / rel
+            s = p.read_text(encoding="utf-8")
+            s2 = re.sub(r'<li[^>]*><a href="' + re.escape(B.clean_url(some)) + r'"[^>]*>.*?</a></li>', "", s)
+            if s2 != s:
+                p.write_text(s2, encoding="utf-8")
+
+    def no_crumb(r):
+        p = r / some
+        p.write_text(p.read_text(encoding="utf-8").replace("BreadcrumbList", "Thing"), encoding="utf-8")
+
+    def chain(r):
+        p = r / "_redirects"
+        p.write_text(p.read_text(encoding="utf-8") + "/zz-old /pages/road-land.html 301\n", encoding="utf-8")
+
+    def bad_canonical(r):
+        p = r / "pages/road-land.html"
+        p.write_text(p.read_text(encoding="utf-8").replace(
+            'canonical" href="https://www.bqfox.com/pages/road-land"',
+            'canonical" href="https://www.bqfox.com/pages/road-land.html"'), encoding="utf-8")
+
+    cases = [
+        ("sitemap 註解", sm_comment, "sitemap：含註解"),
+        ("sitemap .html", sm_html, "帶 .html"),
+        ("站內 .html 連結", html_link, "會被轉址"),
+        ("拿掉延伸閱讀連結", no_related, "互連："),
+        ("拿掉麵包屑", no_crumb, "沒有麵包屑"),
+        ("轉址鏈", chain, "轉址鏈"),
+        ("canonical 帶 .html", bad_canonical, "canonical："),
+    ]
+    ok = True
+    with tempfile.TemporaryDirectory() as td:
+        for name, fn, needle in cases:
+            tmp = Path(td) / "c"
+            if tmp.exists():
+                shutil.rmtree(tmp)
+            shutil.copytree(root, tmp, ignore=shutil.ignore_patterns(".git", "node_modules"))
+            fn(tmp)
+            hits = [e for e in check(tmp) if needle in e]
+            print(f"  陽性對照 {'✓' if hits else '✗'} {name}")
+            ok &= bool(hits)
+    return ok
+
+
+def main() -> int:
+    root = B.ROOT
+    print("陽性對照（故意弄壞，確認抓得到）：")
+    if not self_test(root):
+        print("✗ 有陽性對照沒抓到：檢查本身壞了，以下結果不可信")
+        return 2
+    if "--self-test" in sys.argv:
+        return 0
+    errs = check(root)
+    files = B.html_files(root)
+    live, moved = B.classify(root, files)
+    print(f"母體：HTML {len(files)}（可收錄 {len(live)}、轉址頁 {len(moved)}）")
+    if len(live) < 200:
+        print("✗ 可收錄頁少於 200：母體不對，拒絕出報告")
+        return 2
+    for e in errs[:80]:
+        print("  ✗", e)
+    if len(errs) > 80:
+        print(f"  …另 {len(errs) - 80} 項")
+    print("全部通過" if not errs else f"違反 {len(errs)} 項")
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
