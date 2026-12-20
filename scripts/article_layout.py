@@ -228,6 +228,7 @@ def render(s: str) -> str:
     body_open = re.search(r"<body[^>]*>", s).group(0)
     body_open = re.sub(r'\sclass="[^"]*"', "", body_open)
     cat = re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200D]\s*", "", d["cat"]).strip()
+    cat = cat.replace("持份", "持分")
     cat = H.escape(cat) if cat else "土地知識"
     read = d["read"] or read_minutes(d["body"])
     read = re.sub(r"^約\s*", "", read)

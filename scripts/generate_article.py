@@ -707,19 +707,54 @@ def save_counter(counter):
 
 
 def get_next_title(counter, cat_name):
-    """從題目池取下一個未用過的題目"""
+    """從題目池取下一個能寫的題目（2026-12-21 依 docs/文章規範.md 改）。
+    - 題目會把文章帶向規範不准寫的內容（最高級、行情、成交、仲介費用…）就跳過，記在 skipped_titles
+    - 跟站上現有文章標題太像（互搶同一個查詢）也跳過
+    - 題目用完不再從頭重來（舊做法會重寫同題，造成重複文章）；回傳 None，這次不寫
+    """
     pool = TITLE_POOL.get(cat_name, [])
     used = set(counter["used_titles"].get(cat_name, []))
-    available = [t for t in pool if t not in used]
-    if not available:
-        counter["used_titles"][cat_name] = []
-        available = pool[:]
-    title = available[0]
-    if cat_name not in counter["used_titles"]:
-        counter["used_titles"][cat_name] = []
-    counter["used_titles"][cat_name].append(title)
-    return title
+    skipped = counter.setdefault("skipped_titles", {}).setdefault(cat_name, [])
+    existing = existing_titles()
+    for t in pool:
+        if t in used or t in skipped:
+            continue
+        why = title_problem(t, existing)
+        if why:
+            skipped.append(t)
+            print(f"⏭  跳過題目（{why}）：{t}")
+            continue
+        counter["used_titles"].setdefault(cat_name, []).append(t)
+        return t.replace("持份", "持分")
+    return None
 
+
+BANNED_TITLE = re.compile(r"最|第一|唯一|保證|一定|行情|成交|仲介費|單價|幾折|打折|萬／坪|萬/坪|收益率|投資建議")
+
+
+def existing_titles():
+    out = []
+    for f in ARTICLES_DIR.glob("*.html"):
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            out.append(re.sub(r"<[^>]+>", "", m.group(1)))
+    return out
+
+
+def _bigrams(t):
+    t = re.sub(r"[^\u4e00-\u9fff0-9]", "", t)
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def title_problem(title, existing):
+    if BANNED_TITLE.search(title):
+        return "會寫到規範不准的內容"
+    b = _bigrams(title)
+    for e in existing:
+        eb = _bigrams(e)
+        if b and len(b & eb) / len(b | eb) >= 0.5:
+            return f"跟現有文章「{e[:20]}」太像"
+    return None
 
 def generate_article_body(title, cat_name):
     """呼叫 Claude API 生成文章內容
@@ -996,6 +1031,12 @@ def main():
 
     # 取題目
     title = get_next_title(counter, cat["name"])
+    if not title:
+        # 這個分類沒有能寫的題目：換下一個分類，這次不寫，等寶璣補題目
+        print(f"⚠️  {cat['name']} 的題目池已用完或都被跳過，這次不產生文章（新題目要先經寶璣同意）")
+        counter["cat_index"] = (cat_idx + 1) % len(CATEGORIES)
+        save_counter(counter)
+        return
     print(f"📝 題目:{title}")
 
     # 生成文章 ID
