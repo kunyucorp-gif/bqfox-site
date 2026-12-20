@@ -56,7 +56,7 @@
 </g>
 <!-- Main headline -->
 <g transform="translate(80, 260)">
-  <text fill="#f7efe0" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="82" font-weight="800" letter-spacing="4">持份土地買賣</text>
+  <text fill="#f7efe0" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="82" font-weight="800" letter-spacing="4">持分土地買賣</text>
 </g>
 <!-- Subtitle -->
 <g transform="translate(80, 375)">
@@ -64,7 +64,7 @@
 </g>
 <!-- Detail line -->
 <g transform="translate(80, 430)">
-  <text fill="#c4b594" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="21" font-weight="300" letter-spacing="2">持分 1/2 以上即可處分 · 20 天完成交易 · 免全體同意</text>
+  <text fill="#c4b594" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="21" font-weight="300" letter-spacing="2">可單獨出售自己的持分 · 寶璣直接收購 · 免全體同意</text>
 </g>
 
 <!-- Footer bar with phone -->

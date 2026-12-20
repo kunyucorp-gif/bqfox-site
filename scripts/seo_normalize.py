@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""
+寶璣建設 頁面 SEO／GEO 正規化（2026-12-20，參考 PassBiz 首頁與學習中心文章的寫法）
+
+seo_build.py 每次執行都會對「可收錄的頁面」呼叫 normalize()；結果冪等（跑兩次不再變）。
+只做「不改內容意思」的機械修正，規則見 docs/文章規範.md 第二節：
+
+  1. 標題一律「主標題｜寶璣建設」；og:title、twitter:title 與 <title> 相同
+  2. 中文之間的半形 , : ; ? ! 改全形（畫面、meta、結構化資料一致）
+  3. 畫面上的 emoji 拿掉（★☆ 評分符號保留）
+  4. 文章稱呼讀者「你」改「您」（「」引號內的對話不動）
+  5. robots 加 max-snippet:-1、max-image-preview:large
+  6. og／twitter 整組重寫：url、site_name、locale、type、image（1200×630 PNG）＋寬高＋alt
+  7. 自動文章的樣板描述（「…由寶璣建設10年不動產實務專家撰寫…」）改用文章第一段
+  8. Article 結構化資料：headline＝H1、description、inLanguage、publisher、image、keywords
+  9. 有畫面上的常見問題但沒有 FAQPage 的，依畫面產生（題目與答案逐字相同）
+ 10. 文章畫面加「最後更新」日期、文末加固定免責聲明
+"""
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+
+SITE = "https://www.bqfox.com"
+BRAND = "寶璣建設"
+SEP = "｜"
+ORG = {
+    "@type": "Organization",
+    "@id": SITE + "/#org",
+    "name": "寶璣建設有限公司",
+    "url": SITE + "/",
+    "logo": {"@type": "ImageObject", "url": SITE + "/assets/og/og-home.png", "width": 1200, "height": 630},
+}
+OG_DEFAULT = "/assets/og/og-blog.png"
+OG_HOME = "/assets/og/og-home.png"
+CAT_OG = {
+    "cat-road-land": "/assets/og/og-road-land.png",
+    "cat-co-ownership": "/assets/og/og-co-ownership.png",
+    "cat-rezoning-land": "/assets/og/og-rezoning-land.png",
+    "cat-ancestral-land": "/assets/og/og-ancestral-land.png",
+    "cat-tenancy-375": "/assets/og/og-tenancy-375.png",
+    "cat-inheritance": "/assets/og/og-cross-strait-inheritance.png",
+    "cat-joint-ownership": "/assets/og/og-joint-ownership.png",
+    "cat-floor-area-ratio": "/assets/og/og-floor-area-ratio.png",
+}
+PAGE_OG = {
+    "pages/road-land.html": "/assets/og/og-road-land.png",
+    "pages/co-ownership.html": "/assets/og/og-co-ownership.png",
+    "pages/rezoning-land.html": "/assets/og/og-rezoning-land.png",
+    "pages/ancestral-land.html": "/assets/og/og-ancestral-land.png",
+    "pages/tenancy-375.html": "/assets/og/og-tenancy-375.png",
+    "pages/cross-strait-inheritance.html": "/assets/og/og-cross-strait-inheritance.png",
+    "pages/joint-ownership.html": "/assets/og/og-joint-ownership.png",
+    "pages/floor-area-ratio.html": "/assets/og/og-floor-area-ratio.png",
+}
+ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+DISCLAIMER_START = "<!-- bq:disclaimer start -->"
+DISCLAIMER_END = "<!-- bq:disclaimer end -->"
+DISCLAIMER = (
+    DISCLAIMER_START
+    + '\n<aside class="bq-disclaimer" style="max-width:760px;margin:2.5rem auto 1rem;padding:1rem 1.2rem;'
+    'border-top:1px solid rgba(184,146,58,.35);font-size:.8rem;line-height:1.9;color:#8a8178">'
+    "<strong>免責聲明</strong>：本文依官方法規與實務經驗整理，屬一般性說明，不構成法律、稅務或地政意見。"
+    "法規、稅率與行政程序可能修正，實際適用請以主管機關公告與個案情況為準，或洽詢律師、地政士、會計師。</aside>\n"
+    + DISCLAIMER_END
+)
+UPDATED_MARK = 'class="bq-updated"'
+TEMPLATE_DESC = re.compile(r"由寶璣建設\s*10\s*年不動產實務專家撰寫")
+
+CJK = r"㐀-鿿豈-﫿"
+EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-☄☇-➿⭐⭕⌚-⏿]️?\s?")
+SCRIPT_STYLE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)", re.S | re.I)
+
+
+# ───────────────────────── 文字 ─────────────────────────
+
+def fullwidth(text: str) -> str:
+    """中文之間的半形標點改全形（數字、英文、網址不動）"""
+    text = re.sub(rf"(?<=[{CJK}」）])\s?,\s?(?=[{CJK}「（])", "，", text)
+    text = re.sub(rf"(?<=[{CJK}」）])\s?;\s?(?=[{CJK}「（])", "；", text)
+    text = re.sub(rf"(?<=[{CJK}」）])\s?:\s?(?=[{CJK}「（]|\s*$)", "：", text)
+    text = re.sub(rf"(?<=[{CJK}」）])\?(?![A-Za-z0-9_/=&])", "？", text)
+    text = re.sub(rf"(?<=[{CJK}」）])!(?![A-Za-z0-9_/=&-])", "！", text)
+    return text
+
+
+def you_to_nin(text: str) -> str:
+    """稱呼讀者「你」→「您」；「」內的對話不動"""
+    parts = re.split(r"(「[^「」]*」)", text)
+    out = []
+    for p in parts:
+        if p.startswith("「"):
+            out.append(p)
+        else:
+            out.append(re.sub(r"(?<!迷)你(?!們好)", "您", p).replace("您們", "各位"))
+    return "".join(out)
+
+
+def map_text_nodes(html: str, fn) -> str:
+    """只改畫面文字（標籤外、script/style/註解外）"""
+    out = []
+    for seg in SCRIPT_STYLE.split(html):
+        if SCRIPT_STYLE.fullmatch(seg or ""):
+            out.append(seg)
+            continue
+        out.append(re.sub(r"(?<=>)([^<]+)(?=<)|^([^<]+)(?=<)",
+                          lambda m: fn(m.group(0)), seg))
+    return "".join(out)
+
+
+def attr_escape(s: str) -> str:
+    return htmllib.escape(s, quote=True)
+
+
+def plain(s: str) -> str:
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", htmllib.unescape(s)).strip()
+
+
+# ───────────────────────── 讀取 ─────────────────────────
+
+def get_meta(html: str, key: str, attr: str = "name") -> str | None:
+    m = re.search(rf'<meta\s+{attr}="{re.escape(key)}"\s+content="([^"]*)"\s*/?>', html)
+    if not m:
+        m = re.search(rf'<meta\s+content="([^"]*)"\s+{attr}="{re.escape(key)}"\s*/?>', html)
+    return htmllib.unescape(m.group(1)) if m else None
+
+
+def h1_text(html: str) -> str:
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
+    return plain(re.sub(r"<br\s*/?>", "", m.group(1))) if m else ""
+
+
+def title_main(title: str) -> str:
+    segs = [s.strip() for s in re.split(r"\s*[|｜]\s*", title) if s.strip()]
+    keep = [s for s in segs if BRAND not in s]
+    return SEP.join(keep) if keep else (segs[0] if segs else "")
+
+
+def first_paragraph(html: str) -> str:
+    for pat in (r'<p class="lede">(.*?)</p>', r'<article[^>]*>.*?<p[^>]*>(.*?)</p>', r"<main[^>]*>.*?<p[^>]*>(.*?)</p>"):
+        m = re.search(pat, html, re.S)
+        if m and len(plain(m.group(1))) >= 30:
+            return plain(m.group(1))
+    return ""
+
+
+def make_description(text: str, limit: int = 110) -> str:
+    text = re.sub(r"^[「『].*?[」』][、，,]?", "", text).strip() or text
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    i = max(cut.rfind("。"), cut.rfind("？"), cut.rfind("！"))
+    return cut[: i + 1] if i >= 50 else cut.rstrip("，、；：") + "…"
+
+
+# ───────────────────────── 主程式 ─────────────────────────
+
+def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | None = None,
+              date_mod: str | None = None) -> str:
+    kind = ("article" if rel.startswith("blog/articles/") else "page" if rel.startswith("pages/")
+            else "home" if rel == "index.html" else "blog" if rel == "blog/index.html" else "other")
+
+    # 畫面文字：標點、emoji、您
+    def text_fn(t: str) -> str:
+        t = EMOJI.sub("", t)
+        t = fullwidth(t)
+        if kind == "article":
+            t = you_to_nin(t)
+        return t
+    # CSS：calc 的 + 兩邊要有空白，否則整條失效（自動文章的標題區被導覽列蓋住）
+    html = re.sub(r"(var\(--[\w-]+\))\+(\d)", r"\1 + \2", html)
+    head_end = html.find("</head>")
+    head, body = (html[:head_end], html[head_end:]) if head_end > 0 else ("", html)
+    body = map_text_nodes(body, text_fn)
+    html = head + body
+
+    h1 = h1_text(html)
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+    url = canonical.group(1) if canonical else SITE + "/"
+
+    # 標題
+    tm = re.search(r"<title>(.*?)</title>", html, re.S)
+    old_title = plain(tm.group(1)) if tm else h1
+    main = fullwidth(title_main(old_title)) or h1
+    title = f"{main}{SEP}{BRAND}"
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{attr_escape(title)}</title>", html, count=1, flags=re.S)
+
+    # 描述
+    desc = get_meta(html, "description") or ""
+    if kind == "article" and (TEMPLATE_DESC.search(desc) or len(desc) < 40 or desc.rstrip("。") == main):
+        fp = faq_answer_for(main, visible_faq(html))
+        if fp:
+            m0 = fullwidth(main)
+            fp = m0 + ("" if m0[-1:] in "？！。" else "：") + fp
+        else:
+            fp = first_paragraph(html)
+        if fp:
+            desc = make_description(fp)
+    desc = fullwidth(re.sub(r"\s+", " ", desc).strip())
+    if re.search(r'<meta\s+name="description"', html):
+        html = re.sub(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>',
+                      lambda _: f'<meta name="description" content="{attr_escape(desc)}">', html, count=1)
+    else:
+        html = html.replace("</title>", f'</title>\n<meta name="description" content="{attr_escape(desc)}">', 1)
+
+    # robots
+    if re.search(r'<meta\s+name="robots"', html):
+        html = re.sub(r'<meta\s+name="robots"\s+content="[^"]*"\s*/?>', f'<meta name="robots" content="{ROBOTS}">', html, count=1)
+    else:
+        html = html.replace("</title>", f'</title>\n<meta name="robots" content="{ROBOTS}">', 1)
+
+    # og／twitter 整組重寫
+    img = (OG_HOME if kind == "home" else PAGE_OG.get(rel) or CAT_OG.get(cat or "", OG_DEFAULT))
+    alt = f"{BRAND}：{h1 or main}"
+    og = [
+        ("property", "og:type", "article" if kind == "article" else "website"),
+        ("property", "og:title", title),
+        ("property", "og:description", desc),
+        ("property", "og:url", url),
+        ("property", "og:site_name", BRAND),
+        ("property", "og:locale", "zh_TW"),
+        ("property", "og:image", SITE + img),
+        ("property", "og:image:type", "image/png"),
+        ("property", "og:image:width", "1200"),
+        ("property", "og:image:height", "630"),
+        ("property", "og:image:alt", alt),
+        ("name", "twitter:card", "summary_large_image"),
+        ("name", "twitter:title", title),
+        ("name", "twitter:description", desc),
+        ("name", "twitter:image", SITE + img),
+        ("name", "twitter:image:alt", alt),
+    ]
+    html = re.sub(r'[ \t]*<meta\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+)"\s+content="[^"]*"\s*/?>\n?', "", html)
+    html = re.sub(r'[ \t]*<meta\s+content="[^"]*"\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+)"\s*/?>\n?', "", html)
+    block = "\n".join(f'<meta {a}="{k}" content="{attr_escape(v)}">' for a, k, v in og)
+    anchor = re.search(r'<link rel="canonical"[^>]*>', html) or re.search(r"<meta name=\"robots\"[^>]*>", html)
+    html = html[: anchor.end()] + "\n" + block + html[anchor.end():]
+
+    # 結構化資料
+    keywords = get_meta(html, "keywords")
+
+    def fix_ld(m: re.Match) -> str:
+        raw = m.group(2)
+        try:
+            d = json.loads(raw)
+        except Exception:
+            return m.group(0)
+        changed = False
+        items = d.get("@graph") if isinstance(d, dict) and "@graph" in d else [d]
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            if it.get("@type") in ("Article", "BlogPosting") and kind == "article":
+                want = {
+                    "headline": (h1 or main)[:110],
+                    "description": desc,
+                    "inLanguage": "zh-TW",
+                    "image": {"@type": "ImageObject", "url": SITE + img, "width": 1200, "height": 630},
+                    "publisher": ORG,
+                    "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                }
+                if keywords:
+                    want["keywords"] = keywords
+                if not isinstance(it.get("author"), dict) or not it["author"].get("name"):
+                    want["author"] = {"@type": "Organization", "name": "寶璣建設有限公司", "url": SITE + "/"}
+                if date_pub and not it.get("datePublished"):
+                    want["datePublished"] = date_pub
+                if date_mod and (not it.get("dateModified") or it["dateModified"] < date_mod):
+                    want["dateModified"] = date_mod
+                for k, v in want.items():
+                    if it.get(k) != v:
+                        it[k] = v
+                        changed = True
+        if not changed:
+            # 只做標點，讓結構化資料與畫面一致
+            new = fullwidth(raw)
+            return m.group(0) if new == raw else m.group(1) + new + m.group(3)
+        new = json.dumps(d, ensure_ascii=False)
+        return m.group(1) + fullwidth(new) + m.group(3)
+
+    html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix_ld, html, flags=re.S)
+
+    if kind == "article":
+        html = ensure_faq_schema(html)
+        html = put_updated(html, date_mod or date_pub)
+        html = put_disclaimer(html)
+    return html
+
+
+def visible_faq(html: str) -> list[tuple[str, str]]:
+    body = SCRIPT_STYLE.sub("", html)
+    qa = [(plain(q), plain(a)) for q, a in re.findall(
+        r"<summary[^>]*>(.*?)</summary>\s*<div[^>]*>(.*?)</div>", body, re.S)]
+    if qa:
+        return qa
+    m = re.search(r"<h2[^>]*>[^<]*(?:常見問題|FAQ)[^<]*</h2>(.*?)(?=<h2|<!-- bq:|<footer|</article>)", body, re.S)
+    if not m:
+        return []
+    return [(plain(q), plain(a)) for q, a in re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", m.group(1), re.S)]
+
+
+def bigrams(t: str) -> set[str]:
+    t = re.sub(r"[^\u3400-\u9fff]", "", t)
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def faq_answer_for(title: str, qa: list[tuple[str, str]]) -> str:
+    """跟標題最像的那一題的答案；去掉開頭「是的。」「可以。」這類短句"""
+    tb = bigrams(title)
+    best = max(((len(tb & bigrams(q)), a) for q, a in qa if len(a) >= 30), default=(0, ""))
+    a = best[1]
+    for pat in (r"^[^。！？，]{1,6}，", r"^[^。！？]{1,10}[。！？]"):
+        first = re.match(pat, a)
+        if first and len(a) - first.end() >= 30:
+            a = a[first.end():]
+    return a
+
+
+def ensure_faq_schema(html: str) -> str:
+    if '"FAQPage"' in html:
+        return html
+    qa = [x for x in visible_faq(html) if x[0] and x[1]]
+    if len(qa) < 2:
+        return html
+    d = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    tag = f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n'
+    return html.replace("</head>", tag + "</head>", 1)
+
+
+def put_updated(html: str, date: str | None) -> str:
+    if not date:
+        return html
+    dark = 'class="art-hero' in html
+    color = "rgba(250,248,243,.7)" if dark else "#6b6259"
+    span = f'<span {UPDATED_MARK} style="font-size:.78rem;color:{color}">最後更新 {date}</span>'
+    # 自動文章的 art-meta 原本就有一個只寫日期的 span，跟「最後更新」重複
+    html = re.sub(r'<span style="font-size:\.75rem;color:rgba\(200,192,178,\.4\)">\d{4}-\d{2}-\d{2}</span>', "", html, count=1)
+    if UPDATED_MARK in html:
+        return re.sub(r'<span class="bq-updated"[^>]*>[^<]*</span>', span, html, count=1)
+    m = re.search(r'<div class="art-meta">', html)
+    if m:
+        return html[: m.end()] + span + html[m.end():]
+    m = re.search(r"</h1>", html)
+    if m:
+        return html[: m.end()] + f'\n<p style="margin:.4rem 0 0">{span}</p>' + html[m.end():]
+    return html
+
+
+def put_disclaimer(html: str) -> str:
+    html = re.sub(re.escape(DISCLAIMER_START) + r".*?" + re.escape(DISCLAIMER_END) + r"\n?", "", html, flags=re.S)
+    for anchor in ("<!-- bq:related start -->", "<footer"):
+        i = html.find(anchor)
+        if i >= 0:
+            return html[:i] + DISCLAIMER + "\n" + html[i:]
+    return html

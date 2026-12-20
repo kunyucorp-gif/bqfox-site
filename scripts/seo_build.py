@@ -31,6 +31,8 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import quote
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo_normalize as N  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.bqfox.com"
@@ -41,8 +43,8 @@ SEO_COMMIT_MARK = "seo-build"
 URL_SAFE = "/%-._~!$&'()*+,;=:@"
 INTERNAL_PATHS = ["/data/*", "/scripts/*", "/.github/*", "/README.txt", "/counter.json",
                   "/auto-article.yml", "/generate_article.py", "/.assetsignore",
-                  "/worker/*", "/wrangler.jsonc"]
-SKIP_DIRS = {".git", ".github", "scripts", "node_modules", "data", "assets", "worker", ".wrangler"}
+                  "/worker/*", "/wrangler.jsonc", "/docs/*"]
+SKIP_DIRS = {".git", ".github", "scripts", "node_modules", "data", "assets", "worker", ".wrangler", "docs"}
 
 
 # ───────────────────────── 盤點 ─────────────────────────
@@ -316,7 +318,7 @@ def visible_md_bold(html: str) -> int:
 def page_title(html: str) -> str:
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
     t = re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
-    t = re.sub(r"\s+", " ", t).strip()
+    t = N.fullwidth(re.sub(r"\s+", " ", t).strip())
     if not t:
         m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
         t = re.split(r"[｜|]", m.group(1))[0].strip() if m else ""
@@ -523,6 +525,9 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
             c = cat_of[rel]
             html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""), names.get(c, "")))
             html = fix_structured_data(rel, html, titles[rel])
+        if rel in live:
+            pub, mod = page_dates(html)
+            html = N.normalize(rel, html, cat=cat_of.get(rel), date_pub=pub, date_mod=mod or pub)
         if html != old:
             (root / rel).write_text(html, encoding="utf-8")
             changed += 1

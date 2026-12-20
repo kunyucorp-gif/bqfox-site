@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import sys
@@ -18,7 +19,8 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import seo_build as B  # noqa: E402
+import seo_build as B
+import seo_normalize as N  # noqa: E402
 
 MIN_INBOUND = 3
 MAX_STATIC, MAX_DYNAMIC = 2000, 100
@@ -107,6 +109,55 @@ def check(root: Path) -> list[str]:
         ld = sum(len(B.MD_BOLD.findall(x)) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S))
         if n or ld:
             errs.append(f"Markdown：{rel} 外露 ** 粗體 {n} 處、結構化資料 {ld} 處")
+
+    # 5.6 頁面規範（docs/文章規範.md 第二節；seo_normalize 每次建置會修，這裡確認沒漏）
+    for rel in sorted(live):
+        html = B.read(root, rel)
+        head = html[: html.find("</head>")]
+        t = re.search(r"<title>(.*?)</title>", html, re.S)
+        t = t.group(1).strip() if t else ""
+        if not t.endswith("｜寶璣建設") or t.count("寶璣建設") != 1:
+            errs.append(f"規範：{rel} 標題不是「主標題｜寶璣建設」：{t[:40]}")
+        for k in ("og:title", "twitter:title"):
+            v = re.search(rf'<meta (?:property|name)="{k}" content="([^"]*)"', head)
+            if not v or v.group(1) != t:
+                errs.append(f"規範：{rel} {k} 與 <title> 不同")
+        if "max-snippet:-1" not in head:
+            errs.append(f"規範：{rel} robots 沒有 max-snippet")
+        img = re.search(r'<meta property="og:image" content="https://www\.bqfox\.com(/[^"]+)"', head)
+        if not img or not img.group(1).endswith(".png") or not (root / img.group(1).lstrip("/")).exists():
+            errs.append(f"規範：{rel} og:image 不存在或不是 PNG")
+        for k in ("og:image:alt", "og:image:width", "og:url", "og:locale"):
+            if f'"{k}"' not in head:
+                errs.append(f"規範：{rel} 缺 {k}")
+        vis = re.sub(r"<!--.*?-->", "", re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S | re.I), flags=re.S)
+        if N.EMOJI.search(re.sub(r"<[^>]+>", "", vis)):
+            errs.append(f"規範：{rel} 畫面有 emoji")
+        if re.search(r"var\(--[\w-]+\)\+\d", html):
+            errs.append(f"規範：{rel} CSS calc 的 + 沒有空白（整條失效）")
+        if rel.startswith("blog/articles/"):
+            arts = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+            a = next((x for x in arts if isinstance(x, dict) and x.get("@type") in ("Article", "BlogPosting")), None)
+            miss = [k for k in ("headline", "description", "inLanguage", "publisher", "image", "datePublished", "dateModified", "mainEntityOfPage") if not a or k not in a]
+            if miss:
+                errs.append(f"規範：{rel} Article 缺 {','.join(miss)}")
+            if len(N.visible_faq(html)) >= 2 and not any(isinstance(x, dict) and x.get("@type") == "FAQPage" for x in arts):
+                errs.append(f"規範：{rel} 畫面有常見問題但沒有 FAQPage")
+            if N.UPDATED_MARK not in html:
+                errs.append(f"規範：{rel} 畫面沒有「最後更新」")
+            if N.DISCLAIMER_START not in html:
+                errs.append(f"規範：{rel} 沒有免責聲明")
+            if N.TEMPLATE_DESC.search(head):
+                errs.append(f"規範：{rel} 描述還是樣板句")
+            # 2026-12-21 起的新文章：結構規範（舊文逐步補，不擋）
+            pub = (a or {}).get("datePublished", "")[:10]
+            if pub >= "2026-12-21":
+                txt = re.sub(r"<[^>]+>", "", vis)
+                for need in ("重點摘要", "適合閱讀對象", "常見錯誤", "參考資料"):
+                    if need not in txt:
+                        errs.append(f"規範：{rel} 新文章缺「{need}」")
+                if re.search(r"實務案例|實戰案例", txt) and "假設" not in txt:
+                    errs.append(f"規範：{rel} 新文章有案例但沒標「情境示意（假設）」")
 
     # 6. _redirects
     rd = root / "_redirects"
@@ -204,7 +255,36 @@ def self_test(root: Path) -> bool:
         p = r / some
         p.write_text(p.read_text(encoding="utf-8").replace("</body>", "<p>**測試粗體**</p></body>"), encoding="utf-8")
 
+    def edit(r, old, new):
+        p = r / some
+        p.write_text(p.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+
+    def bad_title(r):
+        p = r / some
+        p.write_text(re.sub(r"<title>(.*?)｜寶璣建設</title>", r"<title>\1 | 寶璣建設 土地法律知識專欄</title>", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+
+    def svg_og(r):
+        p = r / some
+        p.write_text(re.sub(r'(<meta property="og:image" content="[^"]+)\.png"', r'\1.svg"', p.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+
+    def no_faq_ld(r):
+        p = r / some
+        html = p.read_text(encoding="utf-8")
+        html = re.sub(r'<script type="application/ld\+json">[^<]*"FAQPage".*?</script>', "", html, flags=re.S)
+        html = html.replace("</article>", "<h2>常見問題 FAQ</h2><h3>測試一？</h3><p>答案一。</p><h3>測試二？</h3><p>答案二。</p></article>", 1)
+        p.write_text(html, encoding="utf-8")
+
+    def no_disclaimer(r):
+        p = r / some
+        p.write_text(re.sub(re.escape(N.DISCLAIMER_START) + r".*?" + re.escape(N.DISCLAIMER_END), "", p.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
+
     cases = [
+        ("標題格式", bad_title, "標題不是"),
+        ("og:image 用 SVG", svg_og, "og:image 不存在或不是 PNG"),
+        ("畫面 emoji", lambda r: edit(r, "</h1>", "</h1><p>" + chr(0x1F4AC) + " 測試</p>"), "畫面有 emoji"),
+        ("calc 沒空白", lambda r: edit(r, "</style>", ".x{top:calc(var(--nav-h)+4rem)}</style>"), "CSS calc"),
+        ("FAQ 沒有 FAQPage", no_faq_ld, "沒有 FAQPage"),
+        ("拿掉免責聲明", no_disclaimer, "沒有免責聲明"),
         ("外露 ** 粗體", md_bold, "Markdown："),
         ("內部檔沒擋", no_internal, "內部檔"),
         ("中文來源缺編碼版", no_encoded, "沒有編碼版"),

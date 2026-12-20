@@ -31,6 +31,7 @@ v2 既有功能(完全保留):
 
 import os
 import json
+import html
 import re
 import anthropic
 from datetime import datetime
@@ -639,91 +640,54 @@ LINE_SVG = """<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#fff;d
 # 對齊 partial-land-taipei-newtaipei-market-2026 的高品質範例
 # 加入 9 大強規範:GEO、案例、FAQ、字數、結尾金句、行家口吻
 # ════════════════════════════════════════════════════════════════════
-SYS_PROMPT = """你是寶璣建設有限公司的資深土地法律 + 不動產實務專家。
-寶璣建設總部位於新北市板橋區南雅南路二段 144 巷 73 號,深耕板橋 10 年以上,
-專辦道路用地、容積移轉、三七五租約、持分土地、祭祀公業、公同共有、兩岸繼承、重劃地。
+SYS_PROMPT = """你是寶璣建設有限公司的土地法規與不動產實務編輯，替台灣地主寫土地知識文章。
+完整規範在 docs/文章規範.md（2026-12-20 訂），以下是寫稿時一定要守的部分。
 
-撰寫一篇給【台灣地主】看的土地知識文章,字數【3500 至 4000 字】。
+【讀者與語氣】
+• 讀者是台灣的地主與家族繼承人，很多是長輩。白話、專業、穩重，用台灣用語。
+• 稱呼讀者一律用「您」。全文繁體中文、全形標點，不用 emoji。
+• 法條引用後立刻接一句白話說明。
+• 不寫「保證」「一定」「最」「第一」「唯一」這類絕對或誇大的詞。
 
-【口吻 — 行家對話,不是課本】
-• 「板橋是寶璣總部所在,我們最常碰到...」
-• 「實務上...」「根據本公司 10 年實戰經驗...」「我們在新北板橋深耕 10 年,看過太多案例...」
-• 帶具體數字、具體地點、具體時程
-• 避免純法律條文堆砌(那像課本,讀者讀不下去)
-• 法條引用後要立刻轉成『實務白話』
+【第一行：搜尋摘要】
+輸出的第一行固定是：<!--desc:70 到 110 字的摘要，第一句直接回答標題-->
 
-【必含元素 — 9 大規範,缺一不可】
+【版面順序（缺一不可）】
+1. 重點摘要：
+   <div class="bq-summary"><h2>重點摘要</h2>
+   <p><strong>一句話答案：</strong>直接回答標題，含主要關鍵字。</p>
+   <ul><li>重點 3 到 5 點，每點一句</li></ul>
+   <p><strong>適合閱讀對象：</strong>誰該讀這篇。</p></div>
+2. 本文 4 到 7 個 <h2>，盡量寫成讀者會問的問句。每個 <h2> 底下第一段先用 40 到 120 字直接給答案，再展開（可用 <h3>、清單）。
+3. 至少 1 張 <table> 比較表（3 列 3 欄以上），表格下一行寫：
+   <p class="bq-source">資料來源：法規名稱與條號；寶璣建設整理（YYYY-MM）</p>
+4. <h2>常見錯誤與風險</h2>：4 到 6 點清單。
+5. <h2>常見問題</h2>：5 到 8 題，每題 <h3>問題？</h3><p>40 到 80 字的答案</p>，問題寫讀者真的會問的話。
+6. <h2>結語</h2>：2 到 3 句總結，最後一句帶到寶璣建設對應的服務（只能用下方允許的說法）。
+7. <h2>參考資料</h2>：<ul> 列出文中引用的法規，每項寫法規全名與條號，連到全國法規資料庫：
+   <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=代碼">土地法</a>第34條之1</li>
+   不確定 pcode 時連到 https://law.moj.gov.tw/ 並寫出法規名稱。
+不要自己寫免責聲明、最後更新日期、延伸閱讀，系統會加。
 
-1. 【開頭問句】用 2-3 個讀者真實困擾的問句開場(像對話)
-   範例:「我有一塊大安區的持分土地,該賣多少?」
-   範例:「板橋南雅區的持分能不能賣?」
-   範例:「我繼承的祭祀公業土地,可以分割嗎?」
+【數字與出處（最重要）】
+• 法條寫全名加條號（例：「土地法第34條之1第4項」「民法第819條第1項」），只寫您確定存在、內容正確的條文。
+• 不確定的稅率、金額、期限、統計，不要寫數字，改寫成「依現行規定」並請讀者以主管機關公告為準。
+• 不寫行情單價（例：「XX 萬／坪」「打 X 折」）、不寫成交金額、不寫「我們處理過幾件」。
+• 不捏造案例、客戶、見證。要舉例時用：
+  <div class="callout"><strong>情境示意（假設）：</strong>……這是說明用的假設情境，並非真實案例。</div>
+  全文最多 1 個，不寫成交金額。
+• 可以寫具體地名幫助讀者理解（例：新北市板橋區、台中市），但不能把地名和未經查證的價格、件數綁在一起。
 
-2. 【具體地名 — 至少 5 個】(GEO 在地化)
-   • 至少寫到 5 個具體地名:雙北/六都/區/路段
-   • 範例:信義計畫區、大安路、板橋新板特區、新莊副都心、台中七期、高雄三民
-   • 避免模糊講「都會區」「精華區」這類抽象詞
+【寫到寶璣建設時，只能用這些說法】
+• 初次諮詢免費
+• 5 個工作天內書面報價
+• 律師與地政士全程陪同
+• 持分土地可由寶璣建設直接收購
+其他承諾（時程、成功率、價格、經驗年數）一律不寫。
 
-3. 【具體數字 — 至少 3 組】
-   • 行情區間(萬/坪)、百分比、時程(天/月/年)
-   • 範例:「板橋持分收購 60-145 萬/坪」「持分要打 6-8 折」「5 個工作天內書面報價」
-
-4. 【1 個完整實戰案例 — 必須化名,不可影射真人】
-   • 化名規則:王/李/張/陳/林家、X 先生/X 太太、X 三兄弟
-   • 必須包含:背景 + 具體地點 + 寶璣介入 + 完整故事 + 數字結果
-   • 範例:「陳太太繼承位於板橋四川路的持分土地,初次報價 520 萬,委任寶璣後 680 萬成交」
-   • 用 <h3>實務案例|案例標題</h3> 開頭
-
-5. 【FAQ Q&A 至少 5 題】
-   • 用 <h2>常見問題 FAQ</h2> 帶區塊
-   • 每題用 <h3>問題</h3> + <p>回答(50-80 字)</p>
-   • 問題要『讀者真的會問的』,不是教科書式
-   • 範例:「我才 3 坪持分能賣嗎?」「為什麼持分要打 6-8 折?」
-
-6. 【1 個比較表或對照表】
-   • 用 <table> 呈現
-   • 範例:六都行情對照、變因量化分析、選項利弊比較
-   • 至少 3 列 3 行
-
-7. 【法條引用 + 實務轉譯】
-   • 引用具體法條(土地法、民法、都市計畫法、耕地三七五減租條例、釋字...)
-   • 引用後立刻接『白話翻譯』
-   • 範例:「《耕地三七五減租條例》第 19 條第 1 項規定...白話講就是:租約到期不會自動消失」
-
-8. 【寶璣具體承諾】(必含至少 2 個)
-   • 「初次諮詢完全免費」
-   • 「5 個工作天內書面報價」
-   • 「律師與地政士全程把關」
-   • 「板橋總部 10 年深耕經驗」
-
-9. 【結尾金句】
-   • 在文章結尾用 1 句話總結(像 pull quote)
-   • 範例:「土地不是命運,是可以透過規劃改變的數字」
-   • 範例:「持分土地行情不是看價目表,是看整合潛力」
-   • 用 <p style="font-size:1.05rem;font-style:italic;color:var(--gold);text-align:center;margin:2rem 0">金句</p>
-
-【結構順序】
-H2:開頭問題(2-3 個問句)
-H2:基礎知識(具體數字 + 地名)
-H2:詳細解析(2-3 個 H2 區塊,各帶 H3 細項)
-H2:操作步驟(編號清單)+ 1-2 個 callout 警示框
-H2:實務案例(化名故事)
-H2:常見問題 FAQ(5 題以上)
-H2:結論(pull quote 金句)
-
-【格式要求】
-• 繁體中文
-• 直接輸出 HTML 標籤(h2/h3/p/ul/ol/li/strong/table/tr/td/th/div.callout)
-• 1-2 個 callout 警示框:<div class="callout"><strong>重要:</strong>內容</div>
-• 不含 html/head/body 框架
-• 不含 markdown 語法(```html 等)
-• 全文使用繁體中文標點(,。「」)
-
-【不可寫的東西 — 嚴禁】
-✗ 影射真實人物、真實案件
-✗ 純法律條文堆砌(讀者讀不下去)
-✗ 模糊抽象詞如「精華區」「市場行情」(沒給數字)
-✗ 「歡迎免費諮詢」這種被動句(要寫具體承諾)"""
+【格式】
+• 直接輸出 HTML 標籤（h2/h3/p/ul/ol/li/strong/table/tr/th/td/div/a），不含 html/head/body，不含 markdown（不要 ** 或 ```）。
+• 字數 3000 到 4000 字。"""
 
 
 def load_counter():
@@ -766,7 +730,7 @@ def generate_article_body(title, cat_name):
         messages=[
             {
                 "role": "user",
-                "content": f"文章標題:「{title}」\n分類:{cat_name}\n\n請依規範撰寫,直接輸出HTML正文標籤。",
+                "content": f"文章標題:「{title}」\n分類:{cat_name}\n\n請依規範撰寫，第一行是 <!--desc:...-->，接著直接輸出 HTML 正文標籤。",
             }
         ],
     )
@@ -774,6 +738,14 @@ def generate_article_body(title, cat_name):
     body = re.sub(r"^```html?\n?", "", body)
     body = re.sub(r"\n?```$", "", body).strip()
     return body
+
+
+def split_desc(body):
+    """模型第一行 <!--desc:...--> 取出當搜尋摘要；沒有就回 None，交給 seo_normalize 產生"""
+    m = re.match(r"\s*<!--\s*desc[:：]\s*(.*?)\s*-->\s*", body, re.S)
+    if not m:
+        return None, body
+    return m.group(1).strip(), body[m.end():]
 
 
 # ═════════════════════════════════════════════════════════
@@ -853,7 +825,7 @@ def update_blog_index(cat_blog_id, article_id, title):
     return True
 
 
-def wrap_article(cat, title, body, article_id):
+def wrap_article(cat, title, body, article_id, desc=None):
     """包裝成完整 HTML 頁面"""
     st = title.split("|")[0]
     date_str = datetime.now().strftime("%Y-%m-%d")
@@ -861,8 +833,8 @@ def wrap_article(cat, title, body, article_id):
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>{title}|寶璣建設 土地法律知識專欄</title>
-<meta name="description" content="{st}。由寶璣建設10年不動產實務專家撰寫,提供{cat['name']}地主最實用的法律知識。">
+<title>{title}｜寶璣建設</title>
+<meta name="description" content="{html.escape(desc) if desc else st + '。由寶璣建設10年不動產實務專家撰寫,提供' + cat['name'] + '地主最實用的法律知識。'}">
 <meta name="keywords" content="{cat['keywords']}">
 <meta name="robots" content="index,follow">
 <meta name="article:published_time" content="{date_str}">
@@ -874,7 +846,7 @@ def wrap_article(cat, title, body, article_id):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(st)},"datePublished":"{date_str}","author":{{"@type":"Organization","name":"寶璣建設有限公司","url":"https://www.bqfox.com"}}}}</script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
-.art-hero{{padding-top:calc(var(--nav-h)+4rem);padding-bottom:4rem;background:var(--ink);position:relative;overflow:hidden}}
+.art-hero{{padding-top:calc(var(--nav-h) + 4rem);padding-bottom:4rem;background:var(--ink);position:relative;overflow:hidden}}
 .art-hero .wrap{{position:relative;z-index:1}}
 .art-meta{{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}}
 .art-cat-badge{{font-size:.68rem;letter-spacing:.14em;color:var(--gold-bright);background:rgba(184,136,44,.12);padding:.28rem .8rem}}
@@ -890,6 +862,9 @@ def wrap_article(cat, title, body, article_id):
 .art-body th{{background:#fdf8ee;color:var(--ink);padding:.7rem .9rem;text-align:left;border:1px solid var(--border-soft,#e2ddd8);font-weight:700}}
 .art-body td{{padding:.6rem .9rem;border:1px solid var(--border-soft,#e2ddd8);color:var(--stone);line-height:1.7}}
 .art-body .callout{{background:#fdf8ee;border-left:3px solid var(--gold);padding:1rem 1.2rem;margin:1.5rem 0;border-radius:0 4px 4px 0;font-size:.84rem;color:var(--stone);line-height:1.9}}
+.art-body .bq-summary{{background:#fdf8ee;border:1px solid #e6d9b8;border-radius:6px;padding:1.1rem 1.3rem;margin:0 0 2rem}}
+.art-body .bq-summary h2{{margin-top:0}}
+.art-body .bq-source{{font-size:.76rem;color:#8a8178;margin-top:-.8rem}}
 .art-cta{{background:var(--ink);border:1px solid rgba(184,136,44,.2);padding:2rem;margin-top:2.5rem;border-radius:4px}}
 .art-cta h3{{font-family:'Noto Serif TC',serif;font-size:1rem;color:#f5f0e8;margin-bottom:.8rem}}
 .art-cta p{{font-size:.82rem;color:#9a9088;line-height:1.9;margin-bottom:1.2rem}}
@@ -1030,7 +1005,8 @@ def main():
     print(f"✅ 生成完成({len(body)} 字元)")
 
     # 包裝 HTML
-    html = wrap_article(cat, title, body, article_id)
+    desc, body = split_desc(body)
+    html = wrap_article(cat, title, body, article_id, desc)
 
     # 儲存文章
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)

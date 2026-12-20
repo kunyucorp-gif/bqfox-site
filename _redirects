@@ -1218,6 +1218,7 @@
 /.assetsignore / 301
 /worker/* / 301
 /wrangler.jsonc / 301
+/docs/* / 301
 /首頁/f/* /blog/ 301
 /%E9%A6%96%E9%A0%81/f/* /blog/ 301
 /f/* /blog/ 301

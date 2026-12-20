@@ -9,3 +9,4 @@ generate_article.py
 worker/
 wrangler.jsonc
 .wrangler/
+docs/
