@@ -308,7 +308,7 @@ def fix_markdown_bold(html: str) -> str:
 
 def visible_md_bold(html: str) -> int:
     t = re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S | re.I)
-    return len(MD_BOLD.findall(re.sub(r"<[^>]+>", "", t)))
+    return len(re.findall(r"\*\*[^*\n]{1,200}?\*\*", re.sub(r"<[^>]+>", "", t)))
 
 
 # ───────────────────────── 延伸閱讀 ─────────────────────────
