@@ -1,5 +1,7 @@
 {
-  // bqfox-site 部署設定（2026-12-20 起由 repo 管理；名稱與資產目錄同 Cloudflare 自動偵測的設定）
+  // bqfox-site 部署設定（2026-12-20 起由 repo 管理）
+  // 2026-12-21 起 Cloudflare 建置：建置指令空白、部署指令 npx wrangler deploy（main）／npx wrangler versions upload（其他分支），一切以本檔與 .assetsignore 為準
+  // Cloudflare 帳號：baiqicorp888@gmail.com（38323c8c…）
   "name": "bqfox-site",
   "main": "worker/host-redirect.js",
   "compatibility_date": "2026-04-21",

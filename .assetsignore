@@ -1,12 +1,17 @@
+# 不上傳到網站的檔案（wrangler 部署時讀這個檔）
+# 2026-12-21 起 Cloudflare 建置指令不再覆寫本檔（原本 build command 是 echo _worker.js > .assetsignore）
+.git/
+.github/
+.gitignore
+.wrangler/
+.DS_Store
 _worker.js
 README.txt
 data/
+docs/
 scripts/
-.github/
+worker/
+wrangler.jsonc
 counter.json
 auto-article.yml
 generate_article.py
-worker/
-wrangler.jsonc
-.wrangler/
-docs/
