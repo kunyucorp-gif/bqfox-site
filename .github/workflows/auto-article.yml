@@ -50,3 +50,7 @@ jobs:
           git add -A blog pages index.html sitemap.xml _redirects llms.txt scripts/counter.json
           git diff --staged --quiet || git commit -m "自動新增部落格文章 $(date '+%Y-%m-%d')"
           git push
+
+      - name: 通知 Bing（IndexNow）新文章網址
+        if: success()
+        run: python scripts/indexnow.py --changed
