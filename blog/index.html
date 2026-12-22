@@ -90,7 +90,7 @@
 .bq-cat-card h2 { font-family:"Noto Serif TC", serif; color:#f5f2ec; font-size:1.5rem; margin: 0 0 0.3rem; font-weight:600; }
 .bq-cat-count { color: rgba(201,162,77,0.85); font-size:0.88rem; margin:0; }
 .bq-cat-desc { color: rgba(245,242,236,0.65); font-size:0.92rem; margin: 0.5rem 0 1.2rem; line-height:1.6; }
-.bq-cat-articles { list-style:none; padding:0; margin: 0 0 1.5rem; max-height: 340px; overflow-y:auto; }
+.bq-cat-articles { list-style:none; padding:0; margin: 0 0 1.5rem; }
 .bq-cat-articles li { margin-bottom: 0.5rem; border-bottom: 1px dotted rgba(201,162,77,0.12); padding-bottom:0.5rem; }
 .bq-cat-articles li:last-child { border-bottom:none; }
 .bq-cat-articles a { color: rgba(245,242,236,0.8); text-decoration:none; font-size:0.92rem; line-height:1.6; transition: color 0.2s; display:block; }
@@ -101,7 +101,7 @@
 .bq-cat-articles::-webkit-scrollbar-thumb { background: rgba(201,162,77,0.3); border-radius:2px; }
 @media (max-width: 640px) {
   .bq-cat-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .bq-cat-articles { max-height: 240px; }
+
 }
 </style>
 <style id="bq-mobile-fix-r2">
@@ -1990,6 +1990,15 @@ window.addEventListener('load', function() {
   </div>
 </section>
 
+<!-- bq:blog-hubs start -->
+<section style="max-width:1200px;margin:0 auto 2rem;padding:0 4vw;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+    <a href="/tools/" style="display:block;padding:1.25rem;border:1px solid #c9a24d;border-radius:6px;text-decoration:none;color:#f5f2ec;background:#15110d;"><strong style="color:#c9a24d;font-size:1.1rem;">不動產稅費計算機</strong><br><span style="font-size:1rem;">9 種稅費線上試算</span></a>
+    <a href="/blog/articles/non-urban-land-use-types-guide" style="display:block;padding:1.25rem;border:1px solid #c9a24d;border-radius:6px;text-decoration:none;color:#f5f2ec;background:#15110d;"><strong style="color:#c9a24d;font-size:1.1rem;">非都市土地 19 種用地</strong><br><span style="font-size:1rem;">使用分區與用地編定總覽</span></a>
+    <a href="/blog/articles/urban-public-facility-land-types" style="display:block;padding:1.25rem;border:1px solid #c9a24d;border-radius:6px;text-decoration:none;color:#f5f2ec;background:#15110d;"><strong style="color:#c9a24d;font-size:1.1rem;">公共設施用地 20 種</strong><br><span style="font-size:1rem;">都市計畫公設用地總覽</span></a>
+  </div>
+</section>
+<!-- bq:blog-hubs end -->
 <div class="bq-cat-grid">
 
   <div class="bq-cat-card" id="cat-land-use">

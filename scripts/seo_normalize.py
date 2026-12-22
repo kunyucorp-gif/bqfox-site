@@ -188,6 +188,17 @@ def add_mobile_nav(html: str) -> str:
     return html
 
 
+def add_tools_link(html: str) -> str:
+    """選單「知識專欄」後面加「稅費計算機」（桌機選單與手機選單；冪等）。2026-12-22"""
+    html = re.sub(r'(<li class="nav-item"><a href="/blog/" class="nav-link(?: active)?">知識專欄</a></li>)(?!\s*<li class="nav-item"><a href="/tools/")',
+                  r'\1\n    <li class="nav-item"><a href="/tools/" class="nav-link">稅費計算機</a></li>', html)
+    m = re.search(r'<div class="mob-menu" id="mobMenu".*?</div>', html, re.S)
+    if m and 'href="/tools/"' not in m.group(0):
+        blk = re.sub(r'(<a href="/blog/">知識專欄</a>)', r'\1\n  <a href="/tools/">稅費計算機</a>', m.group(0), count=1)
+        html = html[:m.start()] + blk + html[m.end():]
+    return html
+
+
 def set_article_count(html: str, n: int) -> str:
     """專欄首頁的文章總數跟著實際可收錄文章數走（原本寫死 143）。"""
     m = re.search(r"<em>(\d+) 篇</em>", html)
@@ -201,6 +212,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
               date_mod: str | None = None, n_articles: int = 0) -> str:
     html = strip_english_name(html)
     html = add_mobile_nav(html)
+    html = add_tools_link(html)
     # 首頁錨點改過名（bqv4-），舊連結點了只會停在首頁頂端
     html = re.sub(r'href="/#(contact|services|about)"', r'href="/#bqv4-\1"', html)
     # 電話連結多一個 0 會變成國際冠碼（122 篇舊文，2026-12-22 發現）
