@@ -363,8 +363,12 @@ def self_test(root: Path) -> bool:
         html = html.replace("</article>", "<h2>常見問題 FAQ</h2><h3>測試一？</h3><p>答案一。</p><h3>測試二？</h3><p>答案二。</p></article>", 1)
         p.write_text(html, encoding="utf-8")
 
+    dirty = set(subprocess.run(["git", "diff", "--name-only", "HEAD"], cwd=B.ROOT, capture_output=True,
+                               text=True).stdout.split())
+    clean = [a for a in art if a not in dirty] or art  # 剛改寫未提交的頁跟 HEAD 差很多，不能當「只改日期」樣本
+
     def fake_date(r):
-        p = r / art[0]
+        p = r / clean[0]
         h = p.read_text(encoding="utf-8")
         h = re.sub(r'("dateModified"\s*:\s*")[\d-]{10}', r"\g<1>2099-01-01", h, count=1)
         p.write_text(h, encoding="utf-8")
