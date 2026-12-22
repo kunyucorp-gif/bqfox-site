@@ -203,6 +203,8 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
     html = add_mobile_nav(html)
     # 首頁錨點改過名（bqv4-），舊連結點了只會停在首頁頂端
     html = re.sub(r'href="/#(contact|services|about)"', r'href="/#bqv4-\1"', html)
+    # 電話連結多一個 0 會變成國際冠碼（122 篇舊文，2026-12-22 發現）
+    html = html.replace("tel:00222746789", "tel:0222746789")
     if rel == "blog/index.html":
         html = set_article_count(html, n_articles)
     kind = ("article" if rel.startswith("blog/articles/") else "page" if rel.startswith("pages/")

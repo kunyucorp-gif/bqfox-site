@@ -209,6 +209,8 @@ def check(root: Path) -> list[str]:
         vis = re.sub(r"<!--.*?-->", "", re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S | re.I), flags=re.S)
         if N.EMOJI.search(re.sub(r"<[^>]+>", "", vis)):
             errs.append(f"規範：{rel} 畫面有 emoji")
+        if re.search(r'href="tel:00', html):
+            errs.append(f"規範：{rel} 電話連結開頭是 00（會撥成國際電話）")
         if re.search(r"var\(--[\w-]+\)\+\d", html):
             errs.append(f"規範：{rel} CSS calc 的 + 沒有空白（整條失效）")
         if rel.startswith("blog/articles/") and "<!-- bq:layout v1 -->" not in html:
@@ -378,6 +380,7 @@ def self_test(root: Path) -> bool:
         ("calc 沒空白", lambda r: edit(r, "</head>", "<style>.x{top:calc(var(--nav-h)+4rem)}</style></head>"), "CSS calc"),
         ("FAQ 沒有 FAQPage", no_faq_ld, "沒有 FAQPage"),
         ("拿掉免責聲明", no_disclaimer, "沒有免責聲明"),
+        ("電話多一個 0", lambda r: edit(r, "</h1>", '</h1><a href="tel:00222746789">電話</a>'), "電話連結開頭是 00"),
         ("深度版不達標", lambda r: edit(r, "<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK), "深度版"),
         ("只改更新日期", fake_date, "不准只改日期"),
         ("外露 ** 粗體", md_bold, "Markdown："),

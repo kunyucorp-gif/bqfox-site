@@ -656,22 +656,27 @@ SYS_PROMPT = """你是寶璣建設有限公司的土地法規與不動產實務�
 【第一行：搜尋摘要】
 輸出的第一行固定是：<!--desc:70 到 110 字的摘要，第一句直接回答標題-->
 
-【版面順序（缺一不可）】
+【版面順序（缺一不可）——深度版，範本是 PassBiz 學習中心文章，規範 docs/文章規範.md 一之三】
+第二行固定是：<!-- bq:depth v2 -->
 1. 重點摘要：
    <div class="bq-summary"><h2>重點摘要</h2>
    <p><strong>一句話答案：</strong>直接回答標題，含主要關鍵字。</p>
    <ul><li>重點 3 到 5 點，每點一句</li></ul>
-   <p><strong>適合閱讀對象：</strong>誰該讀這篇。</p></div>
-2. 本文 4 到 7 個 <h2>，盡量寫成讀者會問的問句。每個 <h2> 底下第一段先用 40 到 120 字直接給答案，再展開（可用 <h3>、清單）。
-3. 至少 1 張 <table> 比較表（3 列 3 欄以上），表格下一行寫：
+   <p class="bq-who"><strong>適合閱讀對象：</strong>誰該讀這篇。</p></div>
+2. 本文 5 到 7 個 <h2>，寫成讀者會問的問句。每個 <h2> 底下第一段先用 40 到 120 字直接給答案（重述問句的關鍵字），再展開（可用 <h3>、清單、流程步驟）。
+3. 至少 3 張 <table> 對照表（條件、文件、費用項目、比較），每張下一行寫：
    <p class="bq-source">資料來源：法規名稱與條號；寶璣建設整理（YYYY-MM）</p>
-4. <h2>常見錯誤與風險</h2>：4 到 6 點清單。
-5. <h2>常見問題</h2>：5 到 8 題，每題 <h3>問題？</h3><p>40 到 80 字的答案</p>，問題寫讀者真的會問的話。
-6. <h2>結語</h2>：2 到 3 句總結，最後一句帶到寶璣建設對應的服務（只能用下方允許的說法）。
-7. <h2>參考資料</h2>：<ul> 列出文中引用的法規，每項寫法規全名與條號，連到全國法規資料庫：
+4. 至少 1 個法規提醒：<div class="bq-law"><h4>法規提醒：一句話結論</h4><p>法條全名、條號與白話說明</p></div>
+5. 一個假設情境貫穿全文（開頭設定，後面各段沿用），用 <div class="callout"><strong>情境示意（假設）：</strong>……這是說明用的假設情境，並非真實案例。</div>，「情境示意（假設）」最多出現 2 次。
+6. 內文至少 3 處連到下方「站上文章清單」裡相關的文章：<a href="/blog/articles/檔名">寫出對方主題的錨點文字</a>，只能用清單裡有的檔名。
+7. <h2>常見錯誤與風險</h2>：4 到 6 點清單。
+8. <h2>常見問題</h2>：5 到 8 題，每題 <h3>問題？</h3><p>40 到 80 字的答案</p>。
+9. <h2>結語</h2>：2 到 3 句，最後一句帶到寶璣建設對應的服務（只能用下方允許的說法）。
+10. <h2>參考資料</h2>：<ul> 列出文中引用的法規，連到全國法規資料庫：
    <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=代碼">土地法</a>第34條之1</li>
    不確定 pcode 時連到 https://law.moj.gov.tw/ 並寫出法規名稱。
-不要自己寫免責聲明、最後更新日期、延伸閱讀，系統會加。
+不要自己寫目錄、免責聲明、最後更新日期、延伸閱讀、關於寶璣建設，系統會加。
+標題不加年份（除非主題是逐年變動的稅額）。
 
 【數字與出處（最重要）】
 • 法條寫全名加條號（例：「土地法第34條之1第4項」「民法第819條第1項」），只寫您確定存在、內容正確的條文。
@@ -691,7 +696,7 @@ SYS_PROMPT = """你是寶璣建設有限公司的土地法規與不動產實務�
 
 【格式】
 • 直接輸出 HTML 標籤（h2/h3/p/ul/ol/li/strong/table/tr/th/td/div/a），不含 html/head/body，不含 markdown（不要 ** 或 ```）。
-• 字數 3000 到 4000 字。"""
+• 本文 6000 到 8000 字。"""
 
 
 def load_counter():
@@ -757,6 +762,16 @@ def title_problem(title, existing):
             return f"跟現有文章「{e[:20]}」太像"
     return None
 
+def site_articles():
+    """站上現有文章（檔名、標題），給寫稿時做內文互連"""
+    out = []
+    for f in sorted(ARTICLES_DIR.glob("*.html")):
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            out.append((f, re.sub(r"<[^>]+>", "", m.group(1)).strip()))
+    return out
+
+
 def generate_article_body(title, cat_name):
     """用 Claude Code CLI（claude -p）＋包月訂閱權杖寫稿，不走按量付費的 API。
     寶璣 2026-12-21：bqfox 自動文章改用包月額度（同 PassBiz 11/19 的規定）。
@@ -771,7 +786,9 @@ def generate_article_body(title, cat_name):
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write(SYS_PROMPT)
         sys_file = f.name
-    prompt = f"文章標題：「{title}」\n分類：{cat_name}\n\n請依規範撰寫，第一行是 <!--desc:...-->，接著直接輸出 HTML 正文標籤。"
+    links = "\n".join(f"/blog/articles/{f.stem}｜{t}" for f, t in site_articles())
+    prompt = (f"文章標題：「{title}」\n分類：{cat_name}\n\n站上文章清單（內文互連只能用這些）：\n{links}\n\n"
+              "請依規範撰寫，第一行是 <!--desc:...-->，第二行是 <!-- bq:depth v2 -->，接著直接輸出 HTML 正文標籤。")
     cmd = [os.environ.get("BQ_CLAUDE_CLI", "claude"), "-p", "--output-format", "json",
            "--model", os.environ.get("BQ_CLAUDE_MODEL", "sonnet"),
            "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
