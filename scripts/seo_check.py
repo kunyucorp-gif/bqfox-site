@@ -292,7 +292,8 @@ def _sabotage(name, fn):
 
 
 def self_test(root: Path) -> bool:
-    art = sorted(p for p in B.html_files(root) if p.startswith("blog/articles/auto-"))
+    art = sorted(p for p in B.html_files(root) if p.startswith("blog/articles/auto-")
+                 and 'http-equiv="refresh"' not in (root / p).read_text(encoding="utf-8"))  # 轉址頁不能當樣本
     some = art[-1] if art else "blog/articles/co-ownership-gift-guide.html"
 
     def sm_comment(r):
