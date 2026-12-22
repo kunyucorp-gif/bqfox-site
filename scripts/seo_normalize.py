@@ -337,6 +337,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
         if "<!-- bq:layout v1 -->" in html:
             html = put_toc(html)
             html = put_about(html)
+            html = put_cluster(rel, html)
     return html
 
 
@@ -457,6 +458,58 @@ def put_toc(html: str) -> str:
     i = m.end() if m else body.find(">") + 1
     body = body[:i] + "\n" + toc + body[i:]
     return html[:a] + body + html[b:]
+
+
+# ───────── 主題群互連（用地與使用分區、稅費）：同群文章自動列出支柱頁與同群單篇 ─────────
+CLUSTER_START, CLUSTER_END = "<!-- bq:cluster start -->", "<!-- bq:cluster end -->"
+CLUSTERS = [
+    ("非都市土地使用地編定", "non-urban-land-use-types-guide", "非都市土地使用分區總覽", [
+        ("class-a-building-land", "甲種建築用地"), ("class-b-building-land", "乙種建築用地"),
+        ("class-c-building-land", "丙種建築用地"), ("class-d-building-land", "丁種建築用地"),
+        ("agricultural-pasture-land", "農牧用地"), ("forestry-land", "林業用地"),
+        ("aquaculture-land", "養殖用地"), ("salt-industry-land", "鹽業用地"),
+        ("non-urban-transportation-land", "交通用地"), ("water-conservancy-land", "水利用地"),
+        ("national-land-conservation-land", "國土保安用地"), ("recreation-land", "遊憩用地"),
+        ("special-purpose-business-land", "特定目的事業用地"), ("mining-land", "礦業用地"),
+        ("kiln-industry-land", "窯業用地"), ("historic-preservation-land", "古蹟保存用地"),
+        ("ecological-protection-land", "生態保護用地"), ("funeral-facility-land", "殯葬用地"),
+        ("marine-area-land", "海域用地")]),
+    ("都市計畫公共設施用地", "urban-public-facility-land-types", "公共設施用地種類總覽", [
+        ("what-is-road-land-complete", "道路用地"), ("park-land", "公園用地"),
+        ("urban-green-land-guide", "綠地用地"), ("plaza-land", "廣場用地"),
+        ("children-playground-land", "兒童遊樂場用地"), ("parking-lot-land", "停車場用地"),
+        ("civil-airport-land", "民用航空站用地"), ("river-channel-land", "河道用地"),
+        ("port-land", "港埠用地"), ("school-land", "學校用地"),
+        ("social-education-facility-land", "社教機構用地"), ("social-welfare-facility-land", "社會福利設施用地"),
+        ("sports-field-land", "體育場用地"), ("market-land", "市場用地"),
+        ("medical-facility-land", "醫療衛生機構用地"), ("government-facility-land-guide", "機關用地"),
+        ("water-sewer-facility-land", "上下水道用地"), ("postal-land", "郵政用地"),
+        ("telecom-land", "電信用地"), ("substation-land", "變電所用地"),
+        ("public-facility-reserved-land-guide", "公共設施保留地")]),
+]
+
+
+def put_cluster(rel: str, html: str) -> str:
+    html = re.sub(r"\n?" + re.escape(CLUSTER_START) + r".*?" + re.escape(CLUSTER_END), "", html, flags=re.S)
+    slug = rel.rsplit("/", 1)[-1].removesuffix(".html")
+    for name, pillar, plabel, members in CLUSTERS:
+        slugs = [m for m, _ in members]
+        if slug != pillar and slug not in slugs:
+            continue
+        pcur = ' aria-current="page"' if slug == pillar else ""
+        items = [f'<li><a href="/blog/articles/{pillar}"{pcur}>{plabel}</a></li>']
+        for m, lab in members:
+            cur = ' aria-current="page"' if m == slug else ""
+            items.append(f'<li><a href="/blog/articles/{m}"{cur}>{lab}</a></li>')
+        block = (f'{CLUSTER_START}\n<nav class="bq-cluster" aria-label="{name}">'
+                 f'<p class="bq-cluster-h"><strong>{name}：同系列文章</strong></p><ul>{"".join(items)}</ul></nav>\n{CLUSTER_END}')
+        i = html.find(ABOUT_START)
+        if i < 0:
+            i = html.find(DISCLAIMER_START)
+        if i < 0:
+            return html
+        return html[:i] + block + "\n" + html[i:]
+    return html
 
 
 def put_about(html: str) -> str:

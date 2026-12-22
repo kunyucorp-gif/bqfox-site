@@ -1,0 +1,50 @@
+/* 寶璣建設 文章內計算機共用樣式（2026-12-22）
+   用法：<section class="bq-calc" data-bq-calc="…"> … </section>
+   顏色沿用 assets/article.css：米白閱讀區、金色 #b8923a／深金 #8a6520、墨色 #13100d。
+   長輩閱讀：字級至少 16px、按鈕與輸入框至少 44px、手機 375px 不橫向溢出。 */
+.bq-calc{background:#fff;border:1px solid #e6dcc6;border-top:4px solid var(--gold,#b8923a);border-radius:6px;padding:1.3rem 1.4rem 1.1rem;margin:1.6rem 0 2rem;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.bq-calc *,.bq-calc *::before,.bq-calc *::after{box-sizing:border-box}
+.art-body .bq-calc h2{margin-top:0}
+.bq-calc .bq-calc-lead{font-size:1.05rem;color:#3d3833;margin:0 0 1rem}
+.bq-calc form{margin:0}
+.bq-calc fieldset{border:0;margin:0 0 .6rem;padding:0;min-width:0}
+.bq-calc legend{font-size:1.05rem;font-weight:700;color:#13100d;padding:0;margin:0 0 .5rem}
+.bq-calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem 1.2rem;margin-bottom:1rem}
+@media(min-width:640px){.bq-calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bq-calc-field{display:flex;flex-direction:column;min-width:0}
+.bq-calc-field.wide{grid-column:1/-1}
+.bq-calc label,.bq-calc .bq-calc-label{font-size:max(16px,1rem);font-weight:700;color:#13100d;line-height:1.6;margin-bottom:.3rem}
+.bq-calc input[type=text],.bq-calc select{width:100%;min-width:0;min-height:48px;font-size:1.125rem;padding:.55rem .75rem;border:1px solid #cfc4ae;border-radius:4px;background:#fffdf8;color:#13100d;font-family:inherit}
+.bq-calc input[type=text]:focus,.bq-calc select:focus{outline:3px solid rgba(184,146,58,.45);outline-offset:1px;border-color:#8a6520}
+.bq-calc select{appearance:auto;line-height:1.5}
+.bq-calc .bq-calc-hint{font-size:max(16px,1rem);color:#5f574e;line-height:1.7;margin:.3rem 0 0}
+.bq-calc .bq-calc-share{display:flex;align-items:center;gap:.5rem}
+.bq-calc .bq-calc-share input{flex:1 1 0}
+.bq-calc .bq-calc-share span{font-size:1.125rem;color:#3d3833}
+.bq-calc-choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.bq-calc-choices label{display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.5rem 1rem;border:1px solid #cfc4ae;border-radius:4px;background:#fffdf8;font-weight:400;cursor:pointer;margin:0}
+.bq-calc-choices input{width:22px;height:22px;accent-color:#8a6520;margin:0}
+.bq-calc button[type=submit]{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:44px;padding:.7rem 1.8rem;font-size:1.125rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#8a6520,var(--gold,#b8923a));border:0;border-radius:4px;cursor:pointer;font-family:inherit}
+.bq-calc button[type=submit]:focus-visible{outline:3px solid #13100d;outline-offset:2px}
+.bq-calc-out{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed #e2ddd8}
+.bq-calc-out:focus{outline:none}
+.bq-calc-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;background:#fbf7ee;border-left:4px solid #8a6520;border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin-bottom:1rem}
+.bq-calc-total span{font-size:1.05rem;color:#3d3833}
+.bq-calc-total strong{font-size:1.6rem;color:#6b4f17;font-family:'Noto Serif TC',serif}
+.art-body .bq-calc table.bq-calc-sum{display:table;width:100%;margin:0 0 1rem}
+.art-body .bq-calc table.bq-calc-sum th{background:#f3ede2;color:#13100d;white-space:normal;width:42%}
+.art-body .bq-calc table.bq-calc-sum td{background:#fff}
+.art-body .bq-calc ol.bq-calc-steps{padding-left:1.5rem;margin:0 0 1rem}
+.art-body .bq-calc ol.bq-calc-steps li{font-size:1.05rem;margin-bottom:.6rem}
+.bq-calc .bq-calc-how{display:block;font-size:max(16px,1rem);color:#5f574e;line-height:1.7}
+.art-body .bq-calc .bq-calc-note{font-size:max(16px,1rem);color:#5f574e;margin:0}
+.art-body .bq-calc .bq-calc-err{color:#8a2a1f;font-weight:700;margin:0 0 .6rem}
+.bq-calc .bq-calc-law{font-size:max(16px,1rem);color:#5f574e;line-height:1.8;margin:1rem 0 0;padding-top:.8rem;border-top:1px solid #efe8da}
+.bq-calc [hidden]{display:none!important}
+/* 主題頁的「相關文章」與叢集文章的一句試算連結 */
+.bq-calc-related{background:#f3ede2;border-radius:6px;padding:1rem 1.3rem;margin:0 0 2rem}
+.art-body .bq-calc-related h3{margin:0 0 .5rem;font-size:1.1rem}
+.art-body .bq-calc-related ul{margin:0;padding-left:1.3rem}
+.art-body .bq-calc-related li{font-size:1.02rem;line-height:1.8;margin:0}
+.art-body p.bq-calc-link{background:#fbf7ee;border-left:4px solid var(--gold,#b8923a);border-radius:0 6px 6px 0;padding:.8rem 1.1rem}
+@media(max-width:480px){.bq-calc{padding:1.1rem .9rem 1rem}.bq-calc-total strong{font-size:1.4rem}.bq-calc button[type=submit]{width:100%}}

@@ -168,3 +168,10 @@ details.bq-toc[open] summary::after{content:"－"}
 .bq-about p{font-size:1rem;line-height:1.9;color:#3d3833;margin:0 0 .5rem}
 .bq-about a{color:#8a6520}
 @media(max-width:900px){details.bq-toc:not([data-keep]){padding:.7rem 1rem}.bq-about{margin:2rem 1rem 0}}
+
+/* 主題群互連（bq:cluster） */
+.bq-cluster{margin:2.5rem 0 1.5rem;padding:1.25rem 1.25rem 1rem;border:1px solid #e2d6b8;border-radius:6px;background:#fbf8f1}
+.bq-cluster-h{font-size:1.05rem;margin:0 0 .75rem}
+.bq-cluster ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.bq-cluster li a{display:inline-block;min-height:44px;line-height:44px;padding:0 .9rem;border:1px solid #d9c99f;border-radius:22px;text-decoration:none;font-size:1rem;color:#5a4520;background:#fff}
+.bq-cluster li a[aria-current="page"]{background:#c9a24d;color:#1a1208;border-color:#c9a24d}
