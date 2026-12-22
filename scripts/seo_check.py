@@ -367,6 +367,12 @@ def self_test(root: Path) -> bool:
                                text=True).stdout.split())
     clean = [a for a in art if a not in dirty] or art  # 剛改寫未提交的頁跟 HEAD 差很多，不能當「只改日期」樣本
 
+    plain = [a for a in art if DEPTH_MARK not in (root / a).read_text(encoding="utf-8")] or art  # 已是深度版的頁加標記不會變不達標
+
+    def shallow_depth(r):
+        p = r / plain[-1]
+        p.write_text(p.read_text(encoding="utf-8").replace("<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK, 1), encoding="utf-8")
+
     def fake_date(r):
         p = r / clean[0]
         h = p.read_text(encoding="utf-8")
@@ -386,7 +392,7 @@ def self_test(root: Path) -> bool:
         ("FAQ 沒有 FAQPage", no_faq_ld, "沒有 FAQPage"),
         ("拿掉免責聲明", no_disclaimer, "沒有免責聲明"),
         ("電話多一個 0", lambda r: edit(r, "</h1>", '</h1><a href="tel:00222746789">電話</a>'), "電話連結開頭是 00"),
-        ("深度版不達標", lambda r: edit(r, "<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK), "深度版"),
+        ("深度版不達標", shallow_depth, "深度版"),
         ("只改更新日期", fake_date, "不准只改日期"),
         ("外露 ** 粗體", md_bold, "Markdown："),
         ("內部檔沒擋", no_internal, "內部檔"),
