@@ -199,6 +199,62 @@ def add_tools_link(html: str) -> str:
     return html
 
 
+# ── 全站統一頁首選單、手機選單、頁尾（2026-12-22 寶璣：頁首頁尾優化）──
+SERVICES_STD = [
+    ("/pages/road-land", "道路用地買賣"), ("/pages/co-ownership", "持分土地買賣"),
+    ("/pages/floor-area-ratio", "容積移轉代辦"), ("/pages/tenancy-375", "三七五租約解約"),
+    ("/pages/ancestral-land", "祭祀公業"), ("/pages/joint-ownership", "公同共有處理"),
+    ("/pages/cross-strait-inheritance", "兩岸三地繼承"), ("/pages/rezoning-land", "重劃地買賣"),
+]
+GOV_LINKS = [
+    ("https://www.land.moi.gov.tw/", "內政部地政司"), ("https://www.judicial.gov.tw/tw/mp-1.html", "司法院"),
+    ("https://aomp109.judicial.gov.tw/judbp/wkw/WHD1A02.htm", "法院拍賣查詢"), ("https://www.tfasc.com.tw/Product/BuzRealEstate/", "金服拍賣查詢"),
+    ("https://www.laf.org.tw/", "法律扶助基金會"), ("https://www.mac.gov.tw/Default.aspx", "大陸委員會"),
+    ("https://www.sef.org.tw/masterpage-1", "海峽交流基金會"), ("https://www.boca.gov.tw/mp-1.html", "外交部領事事務局"),
+]
+_CHEV = '<svg class="ic-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="10" height="10" style="vertical-align:1px;margin-left:4px;opacity:0.7"><polyline points="3,5 8,11 13,5"/></svg>'
+NAV_UL_STD = ('<ul class="nav-menu" role="list">\n'
+    '    <li class="nav-item">\n      <a href="/#bqv4-services" class="nav-link">營業項目' + _CHEV + '</a>\n      <div class="nav-dd" role="menu">\n'
+    + "".join(f'        <a href="{h}" role="menuitem">{t}</a>\n' for h, t in SERVICES_STD)
+    + '      </div>\n    </li>\n'
+    '    <li class="nav-item"><a href="/blog/" class="nav-link">知識專欄</a></li>\n'
+    '    <li class="nav-item"><a href="/tools/" class="nav-link">稅費計算機</a></li>\n'
+    '    <li class="nav-item"><a href="/#bqv4-about" class="nav-link">關於我們</a></li>\n'
+    '    <li class="nav-item"><a href="/#bqv4-contact" class="nav-link">聯絡我們</a></li>\n  </ul>')
+MOB_STD = ('<div class="mob-menu" id="mobMenu" role="dialog" aria-label="選單">\n'
+    '  <button class="mob-close" id="mobClose" aria-label="關閉選單">×</button>\n'
+    '  <a href="/">首頁</a>\n  <a href="/blog/">知識專欄</a>\n  <a href="/tools/">稅費計算機</a>\n'
+    '  <p class="mob-h">營業項目</p>\n' + "".join(f'  <a href="{h}" class="sub">{t}</a>\n' for h, t in SERVICES_STD)
+    + '  <a href="/#bqv4-about">關於我們</a>\n  <a href="/#bqv4-contact">聯絡我們</a>\n</div>')
+FOOT_STD = ('<style id="bq-sitefoot-css">.mob-menu .mob-h{margin:1rem 0 .25rem;font-size:.9rem;color:#c9a24d;letter-spacing:.05em} .bq-sitefoot{background:#0a0a0a;color:#a8a29a;padding:3.5rem 1.5rem 2rem;border-top:1px solid #2a2824;font-size:1rem} .bq-sitefoot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 2.8fr;gap:3rem} .bq-sitefoot-name{font-family:\'Noto Serif TC\',serif;color:#c9a24d;font-size:1.2rem;margin:0 0 .75rem} .bq-sitefoot-brand p{line-height:1.9;margin:0 0 .75rem} .bq-sitefoot a{color:#d8d0c2;text-decoration:none} .bq-sitefoot a:hover{color:#c9a24d} .bq-sitefoot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem} .bq-sitefoot-h{color:#c9a24d;font-weight:600;margin:0 0 .75rem} .bq-sitefoot ul{list-style:none;margin:0;padding:0} .bq-sitefoot li a{display:inline-flex;align-items:center;min-height:44px} .bq-sitefoot-copy{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid #2a2824;text-align:center;font-size:.9rem} @media(max-width:900px){.bq-sitefoot-wrap{grid-template-columns:1fr;gap:2rem}} @media(max-width:768px){.bq-sitefoot{padding-bottom:6rem}.bq-sitefoot-cols{grid-template-columns:1fr;gap:1.5rem}.bq-sitefoot ul{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}}</style>\n<footer class="bq-sitefoot" role="contentinfo">\n  <div class="bq-sitefoot-wrap">\n'
+    '    <div class="bq-sitefoot-brand"><p class="bq-sitefoot-name">寶璣建設有限公司</p>'
+    '<p>道路用地、持分土地、容積移轉、三七五租約、祭祀公業、公同共有、兩岸繼承等特殊土地買賣與代辦。</p>'
+    '<p>新北市板橋區南雅南路二段 144 巷 73 號<br>週一至週五 08:00–17:00<br>'
+    '<a href="tel:0222746789">02-2274-6789</a>　<a href="https://lin.ee/wedzic3" rel="noopener">LINE 諮詢</a><br>統一編號 94157953</p></div>\n'
+    '    <nav class="bq-sitefoot-cols" aria-label="頁尾連結">\n'
+    '      <div><p class="bq-sitefoot-h">營業項目</p><ul>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES_STD) + '</ul></div>\n'
+    '      <div><p class="bq-sitefoot-h">土地知識</p><ul><li><a href="/blog/">知識專欄</a></li><li><a href="/tools/">不動產稅費計算機</a></li>'
+    '<li><a href="/blog/articles/non-urban-land-use-types-guide">非都市土地 19 種用地</a></li>'
+    '<li><a href="/blog/articles/urban-public-facility-land-types">公共設施用地總覽</a></li>'
+    '<li><a href="/blog/articles/land-value-tax-2026-complete-guide">土地增值稅</a></li>'
+    '<li><a href="/blog/articles/house-land-unified-tax-2026">房地合一稅</a></li></ul></div>\n'
+    '      <div><p class="bq-sitefoot-h">相關政府與公益網站</p><ul>' + "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{t}</a></li>' for h, t in GOV_LINKS) + '</ul></div>\n'
+    '    </nav>\n  </div>\n  <p class="bq-sitefoot-copy">© 2026 寶璣建設有限公司 保留所有權利</p>\n</footer>')
+
+
+def unify_chrome(html: str) -> str:
+    """頁首選單、手機選單、頁尾全站同一份（冪等）。只動有 nav-menu 的正式頁，不動轉址頁。"""
+    if 'http-equiv="refresh"' in html or '<ul class="nav-menu"' not in html:
+        return html
+    html = re.sub(r'<ul class="nav-menu" role="list">.*?</ul>', lambda m: NAV_UL_STD, html, count=1, flags=re.S)
+    if 'id="mobMenu"' in html:
+        html = re.sub(r'<div class="mob-menu" id="mobMenu"[^>]*>.*?</div>', lambda m: MOB_STD, html, count=1, flags=re.S)
+    html = re.sub(r'<style id="bq-sitefoot-css">.*?</style>\n?', '', html, flags=re.S)
+    html = re.sub(r'<footer\b[^>]*>.*?</footer>', lambda m: FOOT_STD, html, count=1, flags=re.S)
+    html = re.sub(r'\n?<!-- Mobile floating CTA -->\n<div class="ed-float-cta">.*?</div>\n', '\n', html, count=1, flags=re.S)
+    return html
+
+
 def set_article_count(html: str, n: int) -> str:
     """專欄首頁的文章總數跟著實際可收錄文章數走（原本寫死 143）。"""
     m = re.search(r"<em>(\d+) 篇</em>", html)
@@ -213,6 +269,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
     html = strip_english_name(html)
     html = add_mobile_nav(html)
     html = add_tools_link(html)
+    html = unify_chrome(html)
     # 首頁錨點改過名（bqv4-），舊連結點了只會停在首頁頂端
     html = re.sub(r'href="/#(contact|services|about)"', r'href="/#bqv4-\1"', html)
     # 電話連結多一個 0 會變成國際冠碼（122 篇舊文，2026-12-22 發現）
