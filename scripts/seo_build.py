@@ -367,6 +367,33 @@ def categories(root: Path, live: set[str], res: Resolver) -> tuple[dict[str, lis
     return cats, service, names
 
 
+BLOG_TOP_N = 6  # 專欄首頁每個分類先列幾篇，其餘收在「看全部」裡（連結仍在 HTML 裡，爬蟲讀得到）
+
+
+def blog_index_lists(html: str, cats: dict[str, list[str]], titles: dict[str, str]) -> str:
+    """專欄首頁每個分類的文章清單與篇數，依實際可收錄文章重產（轉址頁不會留在清單裡）。"""
+    def li(rel):
+        return f'<li><a href="{clean_url(rel)}">{titles[rel]}</a></li>'
+
+    def card(m):
+        cid, body = m.group(1), m.group(2)
+        lst = cats.get(cid)
+        if lst is None:
+            return m.group(0)
+        top, rest = lst[:BLOG_TOP_N], lst[BLOG_TOP_N:]
+        new = '<ul class="bq-cat-articles">\n' + "\n".join("        " + li(r) for r in top) + "\n    </ul>"
+        if rest:
+            new += (f'\n    <details class="bq-cat-more"><summary>看全部 {len(lst)} 篇</summary>\n'
+                    '    <ul class="bq-cat-articles">\n' + "\n".join("        " + li(r) for r in rest)
+                    + "\n    </ul>\n    </details>")
+        body = re.sub(r'<ul class="bq-cat-articles">.*?</ul>(?:\s*</details>)?(?=\s*<a [^>]*class="bq-cat-service-link")',
+                      lambda _: new, body, count=1, flags=re.S)
+        body = re.sub(r'(<p class="bq-cat-count">)\d+( 篇)', rf"\g<1>{len(lst)}\2", body, count=1)
+        return f'<div class="bq-cat-card" id="{cid}">' + body
+    return re.sub(r'<div class="bq-cat-card" id="(cat-[^"]+)">(.*?)(?=<div class="bq-cat-card"|<!-- bq:cat-grid end -->)',
+                  card, html, flags=re.S)
+
+
 def bigrams(s: str) -> set[str]:
     s = re.sub(r"[\s\W_]+", "", s)
     return {s[i: i + 2] for i in range(len(s) - 1)}
@@ -521,6 +548,8 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
         html = rewrite_urls(rel, html, res)
         if rel in live:
             html = fix_markdown_bold(html)
+        if rel == "blog/index.html":
+            html = blog_index_lists(html, cats, titles)
         if rel in rel_map:
             c = cat_of[rel]
             html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""), names.get(c, "")))

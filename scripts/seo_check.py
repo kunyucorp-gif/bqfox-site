@@ -367,11 +367,15 @@ def self_test(root: Path) -> bool:
                                text=True).stdout.split())
     clean = [a for a in art if a not in dirty] or art  # 剛改寫未提交的頁跟 HEAD 差很多，不能當「只改日期」樣本
 
-    plain = [a for a in art if DEPTH_MARK not in (root / a).read_text(encoding="utf-8")] or art  # 已是深度版的頁加標記不會變不達標
+    plain = [a for a in art if DEPTH_MARK not in (root / a).read_text(encoding="utf-8")]  # 已是深度版的頁加標記不會變不達標
 
     def shallow_depth(r):
-        p = r / plain[-1]
-        p.write_text(p.read_text(encoding="utf-8").replace("<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK, 1), encoding="utf-8")
+        if plain:  # 一般頁冒充深度版
+            p = r / plain[-1]
+            p.write_text(p.read_text(encoding="utf-8").replace("<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK, 1), encoding="utf-8")
+        else:  # 全站都是深度版（2026-12-23 起）：拿掉一篇的法規提醒區塊
+            p = r / art[-1]
+            p.write_text(p.read_text(encoding="utf-8").replace('class="bq-law"', 'class="bq-lawx"'), encoding="utf-8")
 
     def fake_date(r):
         p = r / clean[0]
