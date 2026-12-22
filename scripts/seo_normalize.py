@@ -332,6 +332,9 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
         html = ensure_faq_schema(html)
         html = put_updated(html, date_mod or date_pub)
         html = put_disclaimer(html)
+        if "<!-- bq:layout v1 -->" in html:
+            html = put_toc(html)
+            html = put_about(html)
     return html
 
 
@@ -405,3 +408,59 @@ def put_disclaimer(html: str) -> str:
         if i >= 0:
             return html[:i] + DISCLAIMER + "\n" + html[i:]
     return html
+
+# ───────── 2026-12-22：目錄與「關於寶璣建設」（範本：PassBiz 學習中心文章） ─────────
+TOC_START, TOC_END = "<!-- bq:toc start -->", "<!-- bq:toc end -->"
+ABOUT_START, ABOUT_END = "<!-- bq:about start -->", "<!-- bq:about end -->"
+ABOUT = (
+    ABOUT_START
+    + '\n<aside class="bq-about"><h2>關於寶璣建設</h2>'
+    "<p>寶璣建設有限公司（統一編號 94157953，新北市板橋區）專門處理特殊土地：道路用地、持分土地、公同共有、"
+    "三七五租約、祭祀公業、重劃地與容積移轉。本文由寶璣建設編輯部整理，引用的法規附全國法規資料庫出處。</p>"
+    "<p>文章是一般性說明；您的個案請與律師、地政士討論。寶璣建設初次諮詢免費，律師與地政士全程陪同，"
+    '5 個工作天內書面報價。<a href="/#bqv4-contact">聯絡我們</a></p></aside>\n'
+    + ABOUT_END
+)
+
+
+def put_toc(html: str) -> str:
+    """統一版型文章：依本文 h2 產生可收合目錄，放在重點摘要之後；h2 補 id。冪等。"""
+    html = re.sub(r"\n?" + re.escape(TOC_START) + r".*?" + re.escape(TOC_END), "", html, flags=re.S)
+    a = html.find('<article class="art-body">')
+    b = html.find("</article>", a)
+    if a < 0 or b < 0:
+        return html
+    body = html[a:b]
+    items = []
+
+    def tag(m):
+        attrs, inner = m.group(1), m.group(2)
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        if not text or text in ("延伸閱讀",):
+            return m.group(0)
+        idm = re.search(r'\bid="([^"]+)"', attrs)
+        hid = idm.group(1) if idm else f"sec-{len(items) + 1}"
+        items.append((hid, text))
+        if idm:
+            return m.group(0)
+        return f'<h2{attrs} id="{hid}">{inner}</h2>'
+
+    body = re.sub(r"<h2([^>]*)>(.*?)</h2>", tag, body, flags=re.S)
+    if len(items) < 4:
+        return html[:a] + body + html[b:]
+    lis = "".join(f'<li><a href="#{h}">{t}</a></li>' for h, t in items)
+    toc = (f'{TOC_START}\n<details class="bq-toc" open><summary>本文目錄（{len(items)} 節）</summary>'
+           f"<ol>{lis}</ol></details>\n{TOC_END}")
+    m = re.search(r'<div class="bq-summary".*?</div>', body, re.S)
+    i = m.end() if m else body.find(">") + 1
+    body = body[:i] + "\n" + toc + body[i:]
+    return html[:a] + body + html[b:]
+
+
+def put_about(html: str) -> str:
+    html = re.sub(re.escape(ABOUT_START) + r".*?" + re.escape(ABOUT_END) + r"\n?", "", html, flags=re.S)
+    i = html.find(DISCLAIMER_START)
+    if i < 0:
+        return html
+    return html[:i] + ABOUT + "\n" + html[i:]
+

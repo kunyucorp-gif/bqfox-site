@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -30,6 +31,81 @@ def body_links(html: str) -> list[str]:
     """正文區的連結：拿掉 nav／header／footer／aside 之後的 href"""
     h = re.sub(r"<(nav|header|footer|aside)\b.*?</\1>", "", html, flags=re.S | re.I)
     return re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\']', h, re.I)
+
+
+DEPTH_MARK = "<!-- bq:depth v2 -->"
+
+
+def article_text(html: str) -> str:
+    a = html.find('<article class="art-body">')
+    b = html.find("</article>", a)
+    body = html[a:b] if a >= 0 and b > a else html
+    body = re.sub(r"<!--.*?-->", "", re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S | re.I), flags=re.S)
+    body = re.sub(r'<details class="bq-toc".*?</details>', "", body, flags=re.S)
+    return re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", body))
+
+
+def depth_problems(html: str) -> list[str]:
+    out = []
+    t = article_text(html)
+    a = html.find('<article class="art-body">')
+    body = html[a:html.find("</article>", a)]
+    if len(t) < 6000:
+        out.append(f"本文只有 {len(t)} 字（至少 6,000）")
+    if body.count("<table") < 3:
+        out.append(f"表格只有 {body.count('<table')} 張（至少 3 張）")
+    if 'class="bq-law"' not in body:
+        out.append("沒有「法規提醒」區塊（bq-law）")
+    if 'class="bq-summary"' not in body:
+        out.append("沒有重點摘要")
+    for need in ("一句話答案", "適合閱讀對象", "常見錯誤", "常見問題", "結語", "參考資料"):
+        if need not in t:
+            out.append(f"缺「{need}」")
+    if "law.moj.gov.tw" not in body:
+        out.append("參考資料沒有連到全國法規資料庫")
+    faq = re.search(r"<h2[^>]*>常見問題.*?(?=<h2|$)", body, re.S)
+    if not faq or len(re.findall(r"<h3", faq.group(0))) < 5:
+        out.append("常見問題少於 5 題")
+    if len(re.findall(r'<a href="/blog/articles/[^"]+"', body)) < 3:
+        out.append("內文連到其他文章少於 3 處")
+    if len(re.findall(r"情境示意（假設）", t)) > 2:
+        out.append("情境示意超過 2 處")
+    return out
+
+
+def _date_mod(html: str) -> str:
+    m = re.search(r'"dateModified"\s*:\s*"([\d-]{10})', html)
+    return m.group(1) if m else ""
+
+
+def _title(html: str) -> str:
+    m = re.search(r"<title>(.*?)</title>", html, re.S)
+    return m.group(1) if m else ""
+
+
+def fake_refresh(root: Path, rel: str, html: str) -> str | None:
+    """跟上一個 commit 比：改了 dateModified 或把標題年份往後改，本文卻幾乎沒變 ⇒ 擋下。"""
+    try:
+        git_root = root if (root / ".git").exists() else B.ROOT  # 陽性對照的暫存複本沒有 .git
+        old = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=git_root, capture_output=True,
+                             text=True, timeout=30).stdout
+    except Exception:
+        return None
+    if not old:
+        return None
+    date_bumped = _date_mod(html) > _date_mod(old) != ""
+    yo, yn = re.findall(r"20\d\d", _title(old)), re.findall(r"20\d\d", _title(html))
+    year_bumped = bool(yn) and (not yo or max(yn) > max(yo))
+    if not (date_bumped or year_bumped):
+        return None
+    a, b = article_text(old), article_text(html)
+    import difflib
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    changed = sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
+    if changed < 300:
+        what = "更新日期" if date_bumped else "標題年份"
+        return f"改了{what}但本文只變動 {changed} 字（至少 300 字實質修改，不准只改日期或年份）"
+    return None
 
 
 def check(root: Path) -> list[str]:
@@ -160,6 +236,14 @@ def check(root: Path) -> list[str]:
                         errs.append(f"規範：{rel} 新文章缺「{need}」")
                 if re.search(r"實務案例|實戰案例", txt) and "假設" not in txt:
                     errs.append(f"規範：{rel} 新文章有案例但沒標「情境示意（假設）」")
+            # 2026-12-22 深度版（範本：PassBiz 學習中心）：標了 bq:depth v2 的文章要達到這些
+            if DEPTH_MARK in html:
+                for why in depth_problems(html):
+                    errs.append(f"規範：{rel} 深度版{why}")
+            # 2026-12-22 核心更新期：不准只改日期／年份（Google 評估指南列為低品質）
+            why = fake_refresh(root, rel, html)
+            if why:
+                errs.append(f"規範：{rel} {why}")
 
     # 6. _redirects
     rd = root / "_redirects"
@@ -276,6 +360,12 @@ def self_test(root: Path) -> bool:
         html = html.replace("</article>", "<h2>常見問題 FAQ</h2><h3>測試一？</h3><p>答案一。</p><h3>測試二？</h3><p>答案二。</p></article>", 1)
         p.write_text(html, encoding="utf-8")
 
+    def fake_date(r):
+        p = r / art[0]
+        h = p.read_text(encoding="utf-8")
+        h = re.sub(r'("dateModified"\s*:\s*")[\d-]{10}', r"\g<1>2099-01-01", h, count=1)
+        p.write_text(h, encoding="utf-8")
+
     def no_disclaimer(r):
         p = r / some
         p.write_text(re.sub(re.escape(N.DISCLAIMER_START) + r".*?" + re.escape(N.DISCLAIMER_END), "", p.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
@@ -288,6 +378,8 @@ def self_test(root: Path) -> bool:
         ("calc 沒空白", lambda r: edit(r, "</head>", "<style>.x{top:calc(var(--nav-h)+4rem)}</style></head>"), "CSS calc"),
         ("FAQ 沒有 FAQPage", no_faq_ld, "沒有 FAQPage"),
         ("拿掉免責聲明", no_disclaimer, "沒有免責聲明"),
+        ("深度版不達標", lambda r: edit(r, "<!-- bq:layout v1 -->", "<!-- bq:layout v1 -->" + DEPTH_MARK), "深度版"),
+        ("只改更新日期", fake_date, "不准只改日期"),
         ("外露 ** 粗體", md_bold, "Markdown："),
         ("內部檔沒擋", no_internal, "內部檔"),
         ("中文來源缺編碼版", no_encoded, "沒有編碼版"),

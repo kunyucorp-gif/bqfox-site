@@ -148,3 +148,23 @@ body{background:#faf7f2}
   .bq-summary{padding:1.1rem}
   .art-hero{padding-top:calc(var(--nav-h) + 2rem);padding-bottom:2.2rem}
 }
+
+/* 2026-12-22 目錄（可收合）、法規提醒、關於寶璣建設 —— 範本：PassBiz 學習中心 */
+details.bq-toc{background:#f3ede2;border-radius:6px;padding:.9rem 1.3rem;margin:0 0 2rem}
+details.bq-toc summary{cursor:pointer;font-weight:700;color:#13100d;font-size:1.05rem;list-style:none;min-height:44px;display:flex;align-items:center}
+details.bq-toc summary::-webkit-details-marker{display:none}
+details.bq-toc summary::after{content:"＋";margin-left:auto;color:#8a6520}
+details.bq-toc[open] summary::after{content:"－"}
+.art-body details.bq-toc ol{margin:.4rem 0 0;padding-left:1.4rem}
+.art-body details.bq-toc li{font-size:1.02rem;line-height:1.85;margin:0}
+.art-body details.bq-toc a{color:#3d3833;text-decoration:none}
+.art-body details.bq-toc a:hover{color:#8a6520;text-decoration:underline}
+.art-body h2[id]{scroll-margin-top:90px}
+.bq-law{background:#fbf7ee;border-left:4px solid #8a6520;border-radius:0 6px 6px 0;padding:1rem 1.3rem;margin:1.6rem 0}
+.art-body .bq-law h4{margin:0 0 .5rem;font-size:1.05rem;color:#6b4f17}
+.art-body .bq-law p{margin:0}
+.bq-about{max-width:760px;margin:2.5rem auto 0;padding:1.3rem 1.5rem;background:#fff;border:1px solid #e6dcc6;border-radius:6px}
+.bq-about h2{font-family:'Noto Serif TC',serif;font-size:1.15rem;margin:0 0 .6rem;color:#13100d}
+.bq-about p{font-size:1rem;line-height:1.9;color:#3d3833;margin:0 0 .5rem}
+.bq-about a{color:#8a6520}
+@media(max-width:900px){details.bq-toc:not([data-keep]){padding:.7rem 1rem}.bq-about{margin:2rem 1rem 0}}
