@@ -1994,46 +1994,47 @@ window.addEventListener('load', function() {
 <section class="bq-blog-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/city-aerial-wide.webp" srcset="/assets/img/photo/city-aerial-720.webp 720w, /assets/img/photo/city-aerial-800.webp 800w, /assets/img/photo/city-aerial-1080.webp 1080w, /assets/img/photo/city-aerial-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <h1>土地知識專欄 <em>281 篇</em> 文章</h1>
   <p>道路用地、持分土地、祭祀公業、三七五租約、繼承與土地稅費，依主題分類整理；法條與公告金額都標出處。要算稅，直接用下方 9 種稅費計算機。</p>
-  <nav class="bq-blog-jump" aria-label="主題分類">
-    <a href="#bq-calcs">稅費計算機</a>
-    <a href="#cat-road-land">道路用地</a>
-    <a href="#cat-public-reserved">公共設施保留地</a>
-    <a href="#cat-land-use">用地與使用分區</a>
-    <a href="#cat-co-ownership">持分土地</a>
-    <a href="#cat-rezoning-land">重劃地・其他</a>
-    <a href="#cat-ancestral-land">祭祀公業</a>
-    <a href="#cat-tenancy-375">三七五租約</a>
-    <a href="#cat-inheritance">繼承・跨境</a>
-    <a href="#cat-joint-ownership">公同共有</a>
-    <a href="#cat-floor-area-ratio">容積移轉</a>
-    <a href="#cat-tax-planning">土地節稅</a>
-    <a href="#cat-land-rights">土地權利與登記</a>
-    <a href="#cat-land-trade">土地買賣實務</a>
-  </nav>
+  <form class="bq-search" role="search" action="#" onsubmit="return false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="bq-q" placeholder="搜尋文章，例如：道路用地、持分、地價稅" aria-label="搜尋專欄文章" autocomplete="off">
+  </form>
+  <div class="bq-q-res" id="bq-q-res" hidden></div>
 </section>
 
-<!-- bq:blog-hubs start -->
-<section class="bq-blog-calcs" id="bq-calcs" aria-labelledby="bq-calcs-h">
-  <h2 id="bq-calcs-h">不動產稅費計算機</h2>
-  <p>輸入金額就能試算，每一步列出算式與法條，資料只在您的瀏覽器計算。</p>
-  <div class="bq-blog-calc-grid">
-    <a href="/tools/house-land-tax/">房地合一稅<span>計算機</span></a>
-    <a href="/tools/land-increment-tax/">土地增值稅<span>計算機</span></a>
-    <a href="/tools/land-value-tax/">地價稅<span>計算機</span></a>
-    <a href="/tools/house-tax/">房屋稅<span>計算機</span></a>
-    <a href="/tools/deed-tax/">契稅<span>計算機</span></a>
-    <a href="/tools/stamp-tax/">印花稅<span>計算機</span></a>
-    <a href="/tools/estate-tax/">遺產稅<span>計算機</span></a>
-    <a href="/tools/gift-tax/">贈與稅<span>計算機</span></a>
-    <a href="/tools/land-registration-fee/">土地登記規費<span>計算機</span></a>
-  </div>
-  <div class="bq-blog-overviews">
-    <a href="/blog/articles/non-urban-land-use-types-guide">非都市土地 19 種用地總覽</a>
-    <a href="/blog/articles/urban-public-facility-land-types">都市計畫公共設施用地 20 種總覽</a>
+
+<!-- bq:topicbar start -->
+<nav class="bq-topicbar" aria-label="主題分類"><div class="bq-topicbar-in">
+  <a href="#cat-road-land">道路用地</a>
+  <a href="#cat-public-reserved">公共設施保留地</a>
+  <a href="#cat-land-use">用地與使用分區</a>
+  <a href="#cat-co-ownership">持分土地</a>
+  <a href="#cat-rezoning-land">重劃地・其他</a>
+  <a href="#cat-ancestral-land">祭祀公業</a>
+  <a href="#cat-tenancy-375">三七五租約</a>
+  <a href="#cat-inheritance">繼承・跨境</a>
+  <a href="#cat-joint-ownership">公同共有</a>
+  <a href="#cat-floor-area-ratio">容積移轉</a>
+  <a href="#cat-tax-planning">土地節稅</a>
+  <a href="#cat-land-rights">土地權利與登記</a>
+  <a href="#cat-land-trade">土地買賣實務</a>
+  <a href="#bq-calcs">稅費計算機</a>
+</div></nav>
+<!-- bq:topicbar end -->
+<!-- bq:blog-featured start -->
+<section class="bq-featured" aria-labelledby="bq-feat-h">
+  <h2 id="bq-feat-h">先從這幾篇開始</h2>
+  <p>四大主題的完整總整理，看完再依問題往下找單篇。</p>
+  <div class="bq-feat-grid">
+    <a class="bq-feat-card" href="/blog/articles/what-is-road-land-complete"><img src="/assets/img/photo/tree-road-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="bq-feat-tag">道路用地・總整理</span><strong>道路用地是什麼？能蓋房子嗎？種類、價格、買賣、徵收與抵稅完整指南</strong></a>
+    <a class="bq-feat-card" href="/blog/articles/public-facility-reserved-land-guide"><img src="/assets/img/photo/city-sprawl-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="bq-feat-tag">公共設施保留地・總整理</span><strong>公共設施保留地是什麼？定義、種類、使用限制與 6 種處理方式</strong></a>
+    <a class="bq-feat-card" href="/blog/articles/partial-land-sale-complete-guide"><img src="/assets/img/photo/field-boundaries-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="bq-feat-tag">持分土地・總整理</span><strong>持分土地買賣流程：7個步驟、4種買方與稅費一次看懂</strong></a>
+    <a class="bq-feat-card" href="/blog/articles/non-urban-land-use-types-guide"><img src="/assets/img/photo/farm-plots-aerial-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><span class="bq-feat-tag">用地與使用分區・總整理</span><strong>非都市土地使用分區有哪些？11 種使用區與 19 種使用地編定對照表</strong></a>
   </div>
 </section>
-<!-- bq:blog-hubs end -->
+<!-- bq:blog-featured end -->
+
 <div class="bq-cat-grid">
+  <h2 class="bq-cat-grid-h">依主題找文章</h2>
 
   <div class="bq-cat-card" id="cat-road-land">
     <div class="bq-cat-header">
@@ -2498,9 +2499,8 @@ window.addEventListener('load', function() {
     <a href="/pages/rezoning-land" class="bq-cat-service-link">相關服務：重劃地買賣 →</a>
     <a href="/tools/" class="bq-cat-service-link">不動產稅費計算機（9 種）→</a>
   </div>
-</div>
 
-<div class="bq-cat-card" id="cat-land-rights">
+  <div class="bq-cat-card" id="cat-land-rights">
     <div class="bq-cat-header">
       <span class="bq-cat-icon"></span>
       <div>
@@ -2563,6 +2563,28 @@ window.addEventListener('load', function() {
   </div>
 
   <!-- bq:cat-grid end -->
+</div>
+<!-- bq:blog-hubs start -->
+<section class="bq-blog-calcs bq-calcs-band" id="bq-calcs" aria-labelledby="bq-calcs-h">
+  <h2 id="bq-calcs-h">不動產稅費計算機</h2>
+  <p>輸入金額就能試算，每一步列出算式與法條，資料只在您的瀏覽器計算。</p>
+  <div class="bq-blog-calc-grid">
+    <a href="/tools/house-land-tax/">房地合一稅<span>計算機</span></a>
+    <a href="/tools/land-increment-tax/">土地增值稅<span>計算機</span></a>
+    <a href="/tools/land-value-tax/">地價稅<span>計算機</span></a>
+    <a href="/tools/house-tax/">房屋稅<span>計算機</span></a>
+    <a href="/tools/deed-tax/">契稅<span>計算機</span></a>
+    <a href="/tools/stamp-tax/">印花稅<span>計算機</span></a>
+    <a href="/tools/estate-tax/">遺產稅<span>計算機</span></a>
+    <a href="/tools/gift-tax/">贈與稅<span>計算機</span></a>
+    <a href="/tools/land-registration-fee/">土地登記規費<span>計算機</span></a>
+  </div>
+  <div class="bq-blog-overviews">
+    <a href="/blog/articles/non-urban-land-use-types-guide">非都市土地 19 種用地總覽</a>
+    <a href="/blog/articles/urban-public-facility-land-types">都市計畫公共設施用地 20 種總覽</a>
+  </div>
+</section>
+<!-- bq:blog-hubs end -->
 <section style="padding: 5rem 4vw; background:#0a0a0a; border-top: 1px solid rgba(201,162,77,0.15); text-align:center;">
   <h2 style="font-family:'Noto Serif TC',serif; color:#f5f2ec; font-size:1.8rem; margin:0 0 1rem;">您有特殊土地案件需要處理嗎？</h2>
   <p style="color:rgba(245,242,236,0.7); font-size:1rem; margin:0 0 2rem;">律師與地政士一起看案，初次諮詢免費<br>帶資料來電或傳訊，5 個工作天內給書面報價。</p>
@@ -2572,6 +2594,38 @@ window.addEventListener('load', function() {
   </div>
 </section>
 
+<!-- bq:blog-js start -->
+<script>
+(function(){
+  var q=document.getElementById('bq-q'),box=document.getElementById('bq-q-res');
+  var seen={},items=[];
+  document.querySelectorAll('.bq-cat-card').forEach(function(card){
+    var h=card.querySelector('h2'),cat=h?h.textContent:'';
+    card.querySelectorAll('.bq-cat-articles a').forEach(function(a){
+      if(seen[a.href])return;seen[a.href]=1;items.push({t:a.textContent,h:a.getAttribute('href'),c:cat});
+    });
+  });
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function run(){
+    var v=q.value.trim();
+    if(!v){box.hidden=true;box.innerHTML='';return}
+    var ws=v.split(/\s+/),hit=items.filter(function(it){var s=it.t+it.c;return ws.every(function(w){return s.indexOf(w)>-1})});
+    box.innerHTML=hit.length?('<p class="bq-q-n">找到 '+hit.length+' 篇</p><ul>'+hit.slice(0,30).map(function(it){
+      return '<li><a href="'+esc(it.h)+'"><span>'+esc(it.c)+'</span>'+esc(it.t)+'</a></li>'}).join('')+'</ul>'+(hit.length>30?'<p class="bq-q-n">只列前 30 篇，請再加關鍵字縮小範圍</p>':''))
+      :'<p class="bq-q-n">沒有找到「'+esc(v)+'」，試試其他說法，或<a href="/#bqv4-contact">直接詢問我們</a></p>';
+    box.hidden=false;
+  }
+  if(q){q.addEventListener('input',run);q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}})}
+  var links=[].slice.call(document.querySelectorAll('.bq-topicbar a'));
+  if('IntersectionObserver' in window&&links.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(l){var on=l.getAttribute('href')==='#'+e.target.id;l.classList.toggle('is-on',on);if(on&&l.scrollIntoView&&l.parentNode.scrollWidth>l.parentNode.clientWidth){l.parentNode.scrollLeft=l.offsetLeft-l.parentNode.clientWidth/2+l.offsetWidth/2}});
+    }})},{rootMargin:'-140px 0px -60% 0px'});
+    links.forEach(function(l){var t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)});
+  }
+})();
+</script>
+<!-- bq:blog-js end -->
 </main>
 
 <style id="bq-sitefoot-css">.mob-menu .mob-h{margin:1rem 0 .25rem;font-size:.9rem;color:#c9a24d;letter-spacing:.05em} .bq-sitefoot{background:#0a0a0a;color:#a8a29a;padding:3.5rem 1.5rem 2rem;border-top:1px solid #2a2824;font-size:1rem} .bq-sitefoot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 2.8fr;gap:3rem} .bq-sitefoot-name{font-family:'Noto Serif TC',serif;color:#c9a24d;font-size:1.2rem;margin:0 0 .75rem} .bq-sitefoot-brand p{line-height:1.9;margin:0 0 .75rem} .bq-sitefoot a{color:#d8d0c2;text-decoration:none} .bq-sitefoot a:hover{color:#c9a24d} .bq-sitefoot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem} .bq-sitefoot-h{color:#c9a24d;font-weight:600;margin:0 0 .75rem} .bq-sitefoot ul{list-style:none;margin:0;padding:0} .bq-sitefoot li a{display:inline-flex;align-items:center;min-height:44px} .bq-sitefoot-copy{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid #2a2824;text-align:center;font-size:.9rem} @media(max-width:900px){.bq-sitefoot-wrap{grid-template-columns:1fr;gap:2rem}} @media(max-width:768px){.bq-sitefoot{padding-bottom:6rem}.bq-sitefoot-cols{grid-template-columns:1fr;gap:1.5rem}.bq-sitefoot ul{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}}</style>

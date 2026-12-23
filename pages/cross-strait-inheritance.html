@@ -1796,7 +1796,94 @@ html body .page-main .bq-law { background: #f4f1ea; border-left: 4px solid var(-
 html body .page-main .bq-law h4 { margin: 0 0 .45rem; font-size: 1.05rem; color: var(--s-copper-dk) !important; font-weight: 600; }
 html body .page-main .bq-law p { margin: 0; }
 html body .page-main .page-section ul { padding-left: 1.3rem; }
-html body .page-main .page-section li { margin: .35rem 0; line-height: 1.85; }</style><!-- /bq:css -->
+html body .page-main .page-section li { margin: .35rem 0; line-height: 1.85; }
+
+/* ── 土地知識專欄首頁改版（2026-12-23）──────────────────────── */
+html body .bq-blog-hero { min-height: 0 !important; padding: 7.5rem 5vw 4.5rem !important; text-align: center; }
+html body .bq-blog-hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem) !important; margin: 0 0 .9rem !important; letter-spacing: .04em; }
+html body .bq-blog-hero p { max-width: 720px; margin: 0 auto 2rem !important; font-size: 1.05rem !important; line-height: 1.9 !important; }
+html body .bq-search { position: relative; z-index: 3 !important; max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: .6rem; background: #fff; border-radius: 999px; padding: .35rem .5rem .35rem 1.3rem; box-shadow: 0 12px 40px rgba(0,0,0,.28); }
+html body .bq-search svg { color: var(--s-copper); flex: none; }
+html body .bq-search input { flex: 1; min-width: 0; border: 0 !important; outline: 0; background: transparent !important; font-size: 1.05rem; color: var(--s-ink) !important; padding: .8rem .2rem; box-shadow: none !important; }
+html body .bq-search input::placeholder { color: #7a868d; }
+html body .bq-search:focus-within { box-shadow: 0 0 0 3px rgba(233,200,150,.7), 0 12px 40px rgba(0,0,0,.28); }
+html body .bq-q-res { position: relative; z-index: 3 !important; max-width: 640px; margin: .7rem auto 0; background: #fff; border-radius: 18px; padding: .6rem .4rem; text-align: left; box-shadow: 0 12px 40px rgba(0,0,0,.28); max-height: 60vh; overflow-y: auto; }
+html body .bq-q-res ul { list-style: none; margin: 0; padding: 0; }
+html body .bq-q-res li a { display: block; padding: .65rem 1rem; border-radius: 10px; color: var(--s-ink) !important; text-decoration: none; line-height: 1.6; }
+html body .bq-q-res li a:hover, html body .bq-q-res li a:focus { background: #f4f1ea; }
+html body .bq-q-res li a span { display: inline-block; font-size: .78rem; color: var(--s-copper-dk); border: 1px solid #e2d6c4; border-radius: 999px; padding: 0 .55rem; margin-right: .5rem; vertical-align: 1px; }
+html body .bq-q-res .bq-q-n { margin: .3rem 1rem .4rem !important; font-size: .9rem !important; color: var(--s-muted) !important; text-align: left; }
+html body .bq-q-res .bq-q-n a { color: var(--s-copper) !important; }
+
+html body .bq-topicbar { position: sticky; top: 72px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--s-line); }
+html body .bq-topicbar-in { max-width: 1200px; margin: 0 auto; padding: .7rem 4vw; display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+html body .bq-topicbar-in::-webkit-scrollbar { display: none; }
+html body .bq-topicbar a { flex: none; padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--s-line); color: var(--s-text) !important; text-decoration: none; font-size: .95rem; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+html body .bq-topicbar a:hover { border-color: var(--s-copper); color: var(--s-copper) !important; }
+html body .bq-topicbar a.is-on { background: var(--s-band); border-color: var(--s-band); color: #fff !important; }
+
+html body .bq-featured { max-width: 1200px; margin: 0 auto; padding: 4rem 4vw 1rem; }
+html body .bq-featured h2, html body .bq-cat-grid-h, html body .bq-calcs-band h2 { font-size: clamp(1.5rem, 2.6vw, 2rem) !important; font-weight: 400 !important; color: var(--s-ink) !important; margin: 0 0 .5rem !important; letter-spacing: .04em; }
+html body .bq-featured > p { color: var(--s-muted) !important; margin: 0 0 1.8rem; }
+html body .bq-feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+html body .bq-feat-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--s-line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+html body .bq-feat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(8,32,45,.12); }
+html body .bq-feat-card img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; display: block; }
+html body .bq-feat-tag { margin: 1.1rem 1.2rem 0; font-size: .82rem; color: var(--s-copper-dk) !important; letter-spacing: .08em; }
+html body .bq-feat-card strong { margin: .45rem 1.2rem 1.4rem; font-weight: 500; font-size: 1.05rem; line-height: 1.65; color: var(--s-ink) !important; }
+
+html body .bq-cat-grid { display: block !important; max-width: 1200px !important; margin: 0 auto !important; padding: 3rem 4vw 4rem !important; grid-template-columns: none !important; }
+html body .bq-cat-grid-h { margin-bottom: 1.6rem !important; }
+html body .bq-cat-card { display: flow-root !important; padding: 2rem !important; margin: 0 0 1.5rem !important; border-radius: 18px !important; scroll-margin-top: 140px; }
+html body .bq-cat-card::before, html body .bq-cat-header, html body .bq-cat-desc, html body .bq-cat-service-link { float: left; clear: left; width: 330px !important; box-sizing: border-box; }
+html body .bq-cat-card::before { position: static !important; height: 190px !important; margin: 0 0 1.2rem !important; border-radius: 12px !important; }
+html body .bq-cat-icon, html body .bq-cat-en { display: none !important; }
+html body .bq-cat-header { margin: 0 0 .6rem !important; padding: 0 !important; border: 0 !important; }
+html body .bq-cat-header h2 { font-size: 1.6rem !important; font-weight: 500 !important; margin: 0 0 .25rem !important; }
+html body .bq-cat-count { font-size: .92rem !important; margin: 0 !important; }
+html body .bq-cat-desc { font-size: .98rem !important; line-height: 1.85 !important; margin: 0 0 1.2rem !important; }
+html body .bq-cat-service-link { width: auto !important; display: inline-block !important; padding: .55rem 1.2rem !important; font-size: .95rem !important; text-decoration: none !important; }
+html body .bq-cat-card > .bq-cat-articles, html body .bq-cat-card > details.bq-cat-more { margin: 0 0 0 363px !important; }
+html body .bq-cat-card > .bq-cat-articles { padding: 0 !important; list-style: none; columns: 2; column-gap: 2rem; }
+html body .bq-cat-card > details.bq-cat-more { margin-top: .5rem !important; }
+html body .bq-cat-more .bq-cat-articles { columns: 2; column-gap: 2rem; padding: 0 !important; margin: .4rem 0 0 !important; list-style: none; }
+html body .bq-cat-articles li { break-inside: avoid; border-bottom: 1px solid var(--s-line) !important; padding: 0 !important; margin: 0 !important; }
+html body .bq-cat-articles a { display: block; padding: .75rem 0 !important; font-size: 1rem !important; line-height: 1.65 !important; text-decoration: none !important; }
+html body .bq-cat-more summary { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 0; font-size: .98rem; cursor: pointer; list-style: none; }
+html body .bq-cat-more summary::-webkit-details-marker { display: none; }
+html body .bq-cat-more summary::after { content: "＋"; }
+html body .bq-cat-more[open] summary::after { content: "－"; }
+
+html body .bq-calcs-band { max-width: none !important; margin: 0 !important; padding: 4.5rem 5vw !important; background: var(--s-band) !important; text-align: center; scroll-margin-top: 130px; border: 0 !important; }
+html body .bq-calcs-band h2 { color: #fff !important; }
+html body .bq-calcs-band > p { color: var(--s-on-dark) !important; margin: 0 auto 2rem !important; }
+html body .bq-calcs-band .bq-blog-calc-grid { max-width: 1100px; margin: 0 auto !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 1rem !important; }
+html body .bq-calcs-band .bq-blog-calc-grid a { background: #12364a !important; border: 1px solid rgba(233,200,150,.16) !important; border-radius: 14px !important; color: #fff !important; padding: 1.2rem 1.4rem !important; text-align: left; font-size: 1.1rem !important; display: flex !important; justify-content: space-between; align-items: center; text-decoration: none !important; }
+html body .bq-calcs-band .bq-blog-calc-grid a span { color: var(--s-gold) !important; font-size: .9rem !important; }
+html body .bq-calcs-band .bq-blog-calc-grid a:hover { border-color: var(--s-gold) !important; transform: translateY(-2px); }
+html body .bq-calcs-band .bq-blog-overviews { margin-top: 1.8rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+html body .bq-calcs-band .bq-blog-overviews a { color: var(--s-gold) !important; border-bottom: 1px solid rgba(233,200,150,.4); text-decoration: none !important; }
+
+@media (max-width: 1024px) {
+  html body .bq-feat-grid { grid-template-columns: repeat(2, 1fr); }
+  html body .bq-cat-card::before, html body .bq-cat-header, html body .bq-cat-desc { width: 250px !important; }
+  html body .bq-cat-card > .bq-cat-articles, html body .bq-cat-card > details.bq-cat-more { margin-left: 280px !important; }
+  html body .bq-cat-card > .bq-cat-articles, html body .bq-cat-more .bq-cat-articles { columns: 1; }
+}
+@media (max-width: 900px) { html body .bq-topicbar { top: 60px; } }
+@media (max-width: 720px) {
+  html body .bq-blog-hero { padding: 6rem 1.2rem 3rem !important; }
+  html body .bq-search { padding-left: 1rem; }
+  html body .bq-search input { font-size: 1rem; }
+  html body .bq-feat-grid { grid-template-columns: 1fr; }
+  html body .bq-cat-card { padding: 1.3rem !important; }
+  html body .bq-cat-card::before, html body .bq-cat-header, html body .bq-cat-desc, html body .bq-cat-service-link { float: none; width: 100% !important; }
+  html body .bq-cat-service-link { width: auto !important; margin-bottom: .6rem !important; }
+  html body .bq-cat-card > .bq-cat-articles, html body .bq-cat-card > details.bq-cat-more { margin-left: 0 !important; }
+  html body .bq-cat-card::before { height: 150px !important; }
+  html body .bq-cat-service-link { margin-top: .4rem; }
+  html body .bq-calcs-band .bq-blog-calc-grid { grid-template-columns: 1fr 1fr !important; }
+}</style><!-- /bq:css -->
 </head>
 <body>
 <nav class="nav" id="nav" role="navigation" aria-label="主要導覽">
