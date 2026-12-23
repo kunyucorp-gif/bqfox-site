@@ -326,6 +326,7 @@ def page_title(html: str) -> str:
 
 
 BADGE_TO_CAT = {
+    "公共設施保留地": "cat-public-reserved", "公設保留地": "cat-public-reserved", "土地權利": "cat-land-rights",
     "道路": "cat-road-land", "容積": "cat-floor-area-ratio", "重劃": "cat-rezoning-land",
     "三七五": "cat-tenancy-375", "持份": "cat-co-ownership", "持分": "cat-co-ownership",
     "公同共有": "cat-joint-ownership", "祭祀": "cat-ancestral-land", "繼承": "cat-inheritance",
@@ -386,7 +387,7 @@ def blog_index_lists(html: str, cats: dict[str, list[str]], titles: dict[str, st
             new += (f'\n    <details class="bq-cat-more"><summary>看全部 {len(lst)} 篇</summary>\n'
                     '    <ul class="bq-cat-articles">\n' + "\n".join("        " + li(r) for r in rest)
                     + "\n    </ul>\n    </details>")
-        body = re.sub(r'<ul class="bq-cat-articles">.*?</ul>(?:\s*</details>)?(?=\s*<a [^>]*class="bq-cat-service-link")',
+        body = re.sub(r'<ul class="bq-cat-articles">.*?</ul>(?:\s*</details>)?(?=\s*(?:<a [^>]*class="bq-cat-service-link"|</div>))',
                       lambda _: new, body, count=1, flags=re.S)
         body = re.sub(r'(<p class="bq-cat-count">)\d+( 篇)', rf"\g<1>{len(lst)}\2", body, count=1)
         return f'<div class="bq-cat-card" id="{cid}">' + body
