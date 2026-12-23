@@ -48,3 +48,4 @@
 .art-body .bq-calc-related li{font-size:1.02rem;line-height:1.8;margin:0}
 .art-body p.bq-calc-link{background:#fbf7ee;border-left:4px solid var(--gold,#b8923a);border-radius:0 6px 6px 0;padding:.8rem 1.1rem}
 @media(max-width:480px){.bq-calc{padding:1.1rem .9rem 1rem}.bq-calc-total strong{font-size:1.4rem}.bq-calc button[type=submit]{width:100%}}
+.bq-calc .bq-calc-hint a{color:#7a5c12;text-decoration:underline;text-underline-offset:3px}
