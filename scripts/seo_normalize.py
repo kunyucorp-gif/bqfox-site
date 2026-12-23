@@ -264,9 +264,24 @@ def set_article_count(html: str, n: int) -> str:
     return re.sub(rf"(?<![\d.]){old}(?= ?篇|</span>)", str(n), html)
 
 
+GA_ID = "G-0VLX58FJ18"  # GA4（2026-12-23 寶璣給）
+GA_START, GA_END = "<!-- bq:ga4 -->", "<!-- /bq:ga4 -->"
+GA_SNIPPET = (GA_START + '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
+              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+              "gtag('js',new Date());gtag('config','" + GA_ID + "');</script>\n" + GA_END + "\n")
+
+
+def put_ga(html: str) -> str:
+    """每一頁可收錄頁的 <head> 放 GA4 標記（重跑不會重複）。"""
+    html = re.sub(re.escape(GA_START) + r".*?" + re.escape(GA_END) + r"\n?", "", html, flags=re.S)
+    i = html.find("</head>")
+    return html if i < 0 else html[:i] + GA_SNIPPET + html[i:]
+
+
 def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | None = None,
               date_mod: str | None = None, n_articles: int = 0) -> str:
     html = strip_english_name(html)
+    html = put_ga(html)
     html = add_mobile_nav(html)
     html = add_tools_link(html)
     html = unify_chrome(html)

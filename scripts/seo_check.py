@@ -169,6 +169,13 @@ def check(root: Path) -> list[str]:
         if inbound[rel] < MIN_INBOUND:
             errs.append(f"互連：{rel} 只被 {inbound[rel]} 頁連到（至少 {MIN_INBOUND}）")
 
+    # 4-1. GA4：每一頁可收錄頁都要有、而且只有一份
+    ga = "gtag/js?id=" + B.N.GA_ID
+    for rel in sorted(live):
+        n = B.read(root, rel).count(ga)
+        if n != 1:
+            errs.append(f"GA4：{rel} 標記 {n} 份（要剛好 1 份）")
+
     # 5. 文章結構化資料
     for rel in sorted(r for r in live if r.startswith("blog/articles/")):
         html = B.read(root, rel)
@@ -320,6 +327,11 @@ def self_test(root: Path) -> bool:
             if s2 != s:
                 p.write_text(s2, encoding="utf-8")
 
+    def no_ga(r):
+        p = r / some
+        s = p.read_text(encoding="utf-8")
+        p.write_text(re.sub(r"<!-- bq:ga4 -->.*?<!-- /bq:ga4 -->", "", s, flags=re.S), encoding="utf-8")
+
     def no_crumb(r):
         p = r / some
         p.write_text(p.read_text(encoding="utf-8").replace("BreadcrumbList", "Thing"), encoding="utf-8")
@@ -409,6 +421,7 @@ def self_test(root: Path) -> bool:
         ("站內 .html 連結", html_link, "會被轉址"),
         ("拿掉延伸閱讀連結", no_related, "互連："),
         ("拿掉麵包屑", no_crumb, "沒有麵包屑"),
+        ("拿掉 GA4", no_ga, "GA4："),
         ("轉址鏈", chain, "轉址鏈"),
         ("canonical 帶 .html", bad_canonical, "canonical："),
     ]
