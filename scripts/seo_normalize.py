@@ -233,7 +233,7 @@ FOOT_STD = ('<style id="bq-sitefoot-css">.mob-menu .mob-h{margin:1rem 0 .25rem;f
     '<a href="tel:0222746789">02-2274-6789</a>　<a href="https://lin.ee/wedzic3" rel="noopener">LINE 諮詢</a><br>統一編號 94157953</p></div>\n'
     '    <nav class="bq-sitefoot-cols" aria-label="頁尾連結">\n'
     '      <div><p class="bq-sitefoot-h">營業項目</p><ul>' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES_STD) + '</ul></div>\n'
-    '      <div><p class="bq-sitefoot-h">土地知識</p><ul><li><a href="/blog/">知識專欄</a></li><li><a href="/tools/">不動產稅費計算機</a></li>'
+    '      <div><p class="bq-sitefoot-h">土地知識</p><ul><li><a href="/blog/">知識專欄</a></li><li><a href="/blog/articles/what-is-road-land-complete">道路用地</a></li><li><a href="/blog/articles/public-facility-reserved-land-guide">公共設施保留地</a></li><li><a href="/tools/">不動產稅費計算機</a></li>'
     '<li><a href="/blog/articles/non-urban-land-use-types-guide">非都市土地 19 種用地</a></li>'
     '<li><a href="/blog/articles/urban-public-facility-land-types">公共設施用地總覽</a></li>'
     '<li><a href="/blog/articles/land-value-tax-2026-complete-guide">土地增值稅</a></li>'
@@ -575,6 +575,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
             html = put_toc(html)
             html = put_about(html)
             html = put_cluster(rel, html)
+        html = put_hub_links(rel, html)
     return html
 
 
@@ -756,3 +757,75 @@ def put_about(html: str) -> str:
         return html
     return html[:i] + ABOUT + "\n" + html[i:]
 
+
+
+# ───────── 向上連結承接頁（規範一之五之三第 2 項）─────────
+# 正文第一次出現大詞、且正文還沒連到該承接頁時，把那個詞連過去。
+# 只動 <article class="art-body"> 裡 <p>／<li>／<td> 的文字；標題、既有連結、目錄不動。
+HUBS = [  # (承接頁, 錨點詞（長的在前）)
+    ("what-is-road-land-complete", ["道路用地"]),
+    ("public-facility-reserved-land-guide", ["公共設施保留地", "公設保留地"]),
+    ("existing-road-landowner-rights", ["既成道路"]),
+    ("what-is-floor-area-transfer", ["容積移轉"]),
+    ("partial-land-sale-complete-guide", ["持分土地"]),
+    ("co-vs-joint-ownership-distinction", ["公同共有"]),
+    ("375-rent-reduction-easy-guide", ["三七五減租"]),
+    ("ancestral-land-complete-manual", ["祭祀公業"]),
+    ("rezoning-land-complete-buyers-guide", ["重劃地"]),
+    ("land-owner-lookup-guide", ["土地所有權人查詢"]),
+]
+HUB_MAX = 4
+_SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "nav", "script", "style",
+              "button", "figcaption", "th", "strong", "b", "code"}
+_OK_TAGS = {"p", "li", "td"}
+# 詞在法規名稱裡（例：祭祀公業條例、祭祀公業未能釐清權屬土地代為標售辦法）不連
+_LAW_NAME = re.compile(r"[^，。；、：（）「」《》\s]{0,16}?(?:條例|辦法|細則|規則|要點|法第|法》)")
+
+
+def put_hub_links(rel: str, html: str) -> str:
+    slug = rel.rsplit("/", 1)[-1].removesuffix(".html")
+    m = re.search(r'<article class="art-body">', html)
+    if not m:
+        return html
+    a = m.end()
+    b = html.find("</article>", a)
+    if b < 0:
+        return html
+    body = html[a:b]
+    added = 0
+    for hub, terms in HUBS:
+        if added >= HUB_MAX:
+            break
+        if slug == hub or re.search(r'href="[^"]*/' + re.escape(hub) + r'(?:\.html)?[#"]', body):
+            continue
+        parts = re.split(r"(<[^>]+>)", body)
+        stack: list[str] = []
+        done = False
+        for i, seg in enumerate(parts):
+            if seg.startswith("<"):
+                t = re.match(r"<(/?)([a-zA-Z0-9]+)", seg)
+                if not t or seg.startswith("<!--"):
+                    continue
+                name = t.group(2).lower()
+                if t.group(1):
+                    if name in stack:
+                        while stack and stack.pop() != name:
+                            pass
+                elif not seg.endswith("/>") and name not in ("br", "img", "hr", "meta", "input", "wbr"):
+                    stack.append(name)
+                continue
+            if done or not seg.strip():
+                continue
+            if any(x in _SKIP_TAGS for x in stack) or not any(x in _OK_TAGS for x in stack):
+                continue
+            hits = sorted((mm.start(), w) for w in terms for mm in re.finditer(re.escape(w), seg))
+            hits = [(j, w) for j, w in hits if not _LAW_NAME.match(seg[j + len(w):])]
+            if not hits:
+                continue
+            j, w = hits[0]
+            parts[i] = seg[:j] + f'<a href="/blog/articles/{hub}" class="bq-hub">{w}</a>' + seg[j + len(w):]
+            done = True
+        if done:
+            body = "".join(parts)
+            added += 1
+    return html[:a] + body + html[b:]
