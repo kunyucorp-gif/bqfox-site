@@ -25,6 +25,7 @@ NAV = """<nav class="nav" id="nav" role="navigation" aria-label="主要導覽">
   <ul class="nav-menu" role="list">
     <li class="nav-item"><a href="/#bqv4-services" class="nav-link">營業項目</a></li>
     <li class="nav-item"><a href="/blog/" class="nav-link active">知識專欄</a></li>
+    <li class="nav-item"><a href="/news/" class="nav-link">最新消息</a></li>
     <li class="nav-item"><a href="/#bqv4-contact" class="nav-link">聯絡我們</a></li>
   </ul>
   <div class="nav-actions">
@@ -49,6 +50,7 @@ MOB_MENU = """<div class="mob-menu" id="mobMenu" role="dialog" aria-label="選�
   <button class="mob-close" id="mobClose" aria-label="關閉選單">×</button>
   <a href="/">首頁</a>
 """ + "".join(f'  <a href="{u}" class="sub">{t}</a>\n' for u, t in SERVICES) + """  <a href="/blog/">知識專欄</a>
+  <a href="/news/">最新消息</a>
   <a href="/#bqv4-contact">聯絡我們</a>
   <a href="tel:0222746789">來電 02-2274-6789</a>
   <a href="https://lin.ee/wedzic3" rel="noopener">LINE 諮詢</a>
