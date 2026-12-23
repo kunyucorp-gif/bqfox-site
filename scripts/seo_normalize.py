@@ -266,9 +266,11 @@ def set_article_count(html: str, n: int) -> str:
 
 GA_ID = "G-0VLX58FJ18"  # GA4（2026-12-23 寶璣給）
 GA_START, GA_END = "<!-- bq:ga4 -->", "<!-- /bq:ga4 -->"
-GA_SNIPPET = (GA_START + '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
-              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-              "gtag('js',new Date());gtag('config','" + GA_ID + "');</script>\n" + GA_END + "\n")
+GA_SNIPPET = (GA_START + "\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+              "gtag('js',new Date());gtag('config','" + GA_ID + "');"
+              # 2026-12-23：等頁面載完才下載 GA 程式（約 200KB），不跟頁首大圖搶頻寬；事件先排隊，載入後照樣送出
+              "addEventListener('load',function(){var s=document.createElement('script');s.async=1;"
+              "s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';document.head.appendChild(s);});</script>\n" + GA_END + "\n")
 
 
 def put_ga(html: str) -> str:
