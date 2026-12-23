@@ -102,6 +102,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -154,7 +155,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/stone-building-wide.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地節稅</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>13 分鐘閱讀</span><span class="art-cat-badge">土地節稅</span></div>
@@ -182,7 +183,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="land-registration-fee-calculator" data-bq-calc="land-registration-fee" aria-labelledby="calc-land-registration-fee">
-<h2 id="calc-land-registration-fee">土地登記規費怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/city-sprawl.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="密集的城市住宅街廓" loading="lazy" decoding="async"><figcaption>密集的城市住宅街廓<span>圖片：Unsplash／@jeffma</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-land-registration-fee">土地登記規費怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">買賣、贈與、繼承等所有權移轉登記，登記費是申報地價或權利價值的千分之一，另加每張 80 元書狀費；逾期申請另有罰鍰。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><div class="bq-calc-field"><label for="lrf-landValue">土地申報地價總額（元）</label><input type="text" id="lrf-landValue" name="landValue" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="lrf-landValue-h"><p class="bq-calc-hint" id="lrf-landValue-h">申報地價 × 面積 × 持分（土地法第 76 條）。</p></div><div class="bq-calc-field"><label for="lrf-buildingValue">建物權利價值（元，選填）</label><input type="text" id="lrf-buildingValue" name="buildingValue" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="lrf-buildingValue-h"><p class="bq-calc-hint" id="lrf-buildingValue-h">申請書所填建物價值；建物第一次登記以使用執照工程造價為準（土地登記規則第 48 條）。</p></div><div class="bq-calc-field wide" ><div class="bq-calc-grid"><div class="bq-calc-field wide"><p class="bq-calc-hint"><strong>不知道申報地價總額？</strong>申報地價（元／平方公尺）× 面積 × 持分，地價謄本上有申報地價。算好按「加進欄位」。</p></div><div class="bq-calc-field"><label for="lrf-hUnit">申報地價（元／平方公尺）</label><input type="text" id="lrf-hUnit" name="hUnit" inputmode="decimal" autocomplete="off" data-money="int" value=""></div><div class="bq-calc-field"><label for="lrf-hArea">面積（平方公尺）</label><input type="text" id="lrf-hArea" name="hArea" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="lrf-hshare-l">持分</span><div class="bq-calc-share" role="group" aria-labelledby="lrf-hshare-l"><input type="text" name="hNum" inputmode="decimal" autocomplete="off" value="1" aria-label="持分分子"><span>／</span><input type="text" name="hDen" inputmode="decimal" autocomplete="off" value="1" aria-label="持分分母"></div></div><div class="bq-calc-field"><button type="button" data-helper-fill style="min-height:48px;font-size:1.05rem;padding:.5rem 1rem;border:1px solid #8a6520;background:#fffdf8;color:#6b4f17;border-radius:4px;cursor:pointer;font-family:inherit">加進欄位</button><p class="bq-calc-hint" data-helper-msg aria-live="polite"></p></div></div></div><div class="bq-calc-field"><label for="lrf-certs">書狀張數</label><input type="text" id="lrf-certs" name="certs" inputmode="numeric" autocomplete="off" value="1" aria-describedby="lrf-certs-h"><p class="bq-calc-hint" id="lrf-certs-h">每位取得權利的人每筆土地、每棟建物各一張，以地政事務所核發張數為準。</p></div><div class="bq-calc-field"><label for="lrf-lateMonths">逾期月數（選填）</label><input type="text" id="lrf-lateMonths" name="lateMonths" inputmode="numeric" autocomplete="off" value="0" aria-describedby="lrf-lateMonths-h"><p class="bq-calc-hint" id="lrf-lateMonths-h">權利變更後 1 個月內要申請；繼承登記為繼承開始後 6 個月內。填超過期限的月數，扣除不能歸責於您的期間。</p></div><fieldset class="bq-calc-field wide"><legend>是否屬免繳登記費的登記</legend><div class="bq-calc-choices"><label><input type="radio" name="exempt" value="0" checked>否（一般移轉、設定）</label><label><input type="radio" name="exempt" value="1">是：土地重劃、更正、消滅、塗銷、更名、住址變更、標示變更、限制登記</label></div></fieldset></div>
@@ -247,7 +248,7 @@
 <p class="bq-source">資料來源：土地法第65條、第66條、第76條；土地登記規則第46條、第48條、第49條；平均地權條例第16條（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 <div class="bq-law"><h4>法規提醒：過戶登記費是申報地價的千分之一，不是公告現值</h4><p>土地法第76條第1項規定，聲請土地權利變更登記，應由權利人按申報地價或權利價值千分之一繳納登記費。白話說：所有權移轉、設定抵押權等登記，登記費由取得權利的一方繳，土地部分用申報地價計算，與土地增值稅、贈與稅使用的公告土地現值不同。</p></div>
 
-<h2 id="sec-5">過戶規費要繳多少？買賣、贈與、繼承一次看</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/taipei-skyline.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="臺北市區的高樓與綠地" loading="lazy" decoding="async"><figcaption>臺北市區的高樓與綠地<span>圖片：Unsplash／@jcs_chen</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-5">過戶規費要繳多少？買賣、贈與、繼承一次看</h2>
 <p>過戶規費是所有權移轉登記時繳給地政事務所的登記費與書狀費。不論原因是買賣、贈與、繼承或拍賣，所有權移轉都屬土地權利變更登記，依土地法第76條按申報地價或權利價值千分之一計收登記費，再依發給的權狀張數每張繳 80 元書狀費，由權利人（買方、受贈人、繼承人）負擔。</p>
 <h3>用王小姐的例子試算</h3>
 <p>以下數字只是說明計算步驟的示例，不代表任何地區的地價。若王小姐受贈的土地面積 200 平方公尺，申報地價每平方公尺 5,000 元，父親贈與的權利範圍為全部：</p>

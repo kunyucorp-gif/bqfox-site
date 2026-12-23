@@ -1,0 +1,279 @@
+/* ═══════════════════════════════════════════════════════════════
+   寶璣建設 bqfox.com 全站主題（2026-12-23 改版：參考星宇航空的質感）
+   - 深石油藍取代純黑、香檳金點綴、細字無襯線、滿版實景照片、圓角照片卡
+   - 長文（文章、服務頁內文）放在暖白紙色上，長輩讀得清楚
+   - 載入順序：每頁 <head> 最後（scripts/seo_normalize.py put_theme）
+   - 照片由 put_photos 放入；來源與授權在 assets/img/photo/photos.json
+   - 要退回舊版：拿掉 put_theme、put_photos 兩行重建即可，舊樣式都沒刪
+   - 對比（WCAG）：深藍底白字 15:1、香檳金 9.4:1、紙色內文 13.4:1、銅色鈕白字 5.6:1
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --s-navy: #0c2a38;      /* 導覽列、頁首 */
+  --s-deep: #08202d;      /* 深色區塊 */
+  --s-band: #0f2d3c;      /* 交錯區塊 */
+  --s-foot: #061a24;      /* 頁尾 */
+  --s-gold: #e9c896;      /* 香檳金：深色底上的點綴字 */
+  --s-copper: #8a5e44;    /* 主要按鈕、淺色底上的點綴字 */
+  --s-copper-dk: #734c36;
+  --s-on-dark: #c9d6dc;   /* 深色底上的內文 */
+  --s-on-dark-2: #9fb3bd; /* 深色底上的次要字 */
+  --s-paper: #f7f4ef;     /* 長文底色 */
+  --s-card: #ffffff;
+  --s-ink: #1d2a31;       /* 淺色底標題 */
+  --s-text: #33424b;      /* 淺色底內文 */
+  --s-muted: #4a5963;
+  --s-line: #e4ddd2;
+  --s-line-dk: rgba(233,200,150,.18);
+  --s-radius: 10px;
+  --s-shadow: 0 10px 30px rgba(8,32,45,.10);
+  --s-font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif;
+
+  /* 首頁 bqv4 變數：深色系改成石油藍 */
+  --bqv4-black: var(--s-deep);
+  --bqv4-black-soft: var(--s-band);
+  --bqv4-black-card: #12364a;
+  --bqv4-gold: var(--s-gold);
+  --bqv4-gold-bright: #f3dcb6;
+  --bqv4-white: #ffffff;
+  --bqv4-white-muted: var(--s-on-dark);
+  --bqv4-white-dim: var(--s-on-dark-2);
+  --bqv4-divider: var(--s-line-dk);
+  /* style.css 變數 */
+  --serif: var(--s-font);
+  --ink: var(--s-navy);
+  --gold: var(--s-copper);
+  --gold-lt: var(--s-gold);
+  --gold-dk: var(--s-copper-dk);
+}
+
+/* ── 字體：全站細字無襯線 ─────────────────────────── */
+html body, html body *, html body #bqv4-home, html body #bqv4-home *, html body #bq-related-articles * { font-family: var(--s-font) !important; }
+html body h1, html body h2 { font-weight: 300 !important; letter-spacing: .04em !important; }
+html body h3 { font-weight: 500 !important; }
+html body { background: var(--s-paper) !important; color: var(--s-text) !important; }
+
+/* ── 導覽列：深石油藍 ─────────────────────────────── */
+html body nav.nav, html body nav.nav.scrolled {
+  background: var(--s-navy) !important; border-bottom: 1px solid var(--s-line-dk) !important; box-shadow: none !important;
+}
+html body .nav .nav-logo-text strong, html body .nav-logo-text strong { color: #fff !important; font-weight: 500 !important; }
+html body .nav .nav-logo-text small { color: var(--s-gold) !important; }
+html body .nav .nav-menu .nav-link, html body .nav .nav-link, html body nav.nav ul li a { color: #e6edf0 !important; font-weight: 400 !important; }
+html body .nav .nav-menu .nav-link:hover, html body .nav .nav-link:hover, html body .nav .nav-link.active { color: var(--s-gold) !important; }
+html body .nav .nav-tel, html body .nav a[href^="tel:"] { color: var(--s-gold) !important; }
+html body .nav .hamburger span, html body .nav .hamburger[aria-expanded="true"] span { background: #fff !important; }
+html body .nav .nav-dd, html body ul.nav-dd-menu { background: var(--s-navy) !important; border: 1px solid var(--s-line-dk) !important; box-shadow: var(--s-shadow) !important; }
+html body .nav .nav-dd > a, html body .nav .nav-dd a, html body .nav-dd a, html body .nav-dd-menu a {
+  background: var(--s-navy) !important; color: #e6edf0 !important; border-color: var(--s-line-dk) !important;
+}
+html body .nav .nav-dd > a:first-child, html body .nav .nav-dd a[role="menuitem"]:first-child { border-top: 2px solid var(--s-gold) !important; }
+html body .nav .nav-dd > a:hover, html body .nav-dd a:hover, html body .nav-dd a.cur { background: var(--s-band) !important; color: var(--s-gold) !important; }
+html body .nav .nav-menu.open, html body ul.nav-menu.open, html body .nav .nav-menu.open li, html body ul.nav-menu.open li,
+html body .nav .nav-menu.open li > a, html body ul.nav-menu.open li a {
+  background: var(--s-navy) !important; color: #fff !important; border-color: var(--s-line-dk) !important;
+}
+@media (max-width: 1024px) {
+  html body .nav .nav-menu { background: var(--s-navy) !important; }
+  html body .nav .nav-menu .nav-dd a, html body nav .nav-menu.open .nav-dd > a { background: var(--s-deep) !important; color: var(--s-on-dark) !important; }
+}
+html body .mob-menu { background: var(--s-navy) !important; }
+html body .mob-menu a { color: #fff !important; border-bottom-color: var(--s-line-dk) !important; }
+html body .mob-menu .mob-h { color: var(--s-gold) !important; }
+/* LINE：較深的 LINE 綠，白字讀得清楚 */
+html body .nav .nav-line-btn, html body .nav-line-btn, html body .bq-mbar a.line { background: #06893a !important; border-color: #06893a !important; color: #fff !important; }
+
+/* ── 按鈕：銅色實心＋白色框線 ─────────────────────── */
+html body .bqv4-btn-primary, html body .bs-cta a:not(.outline), html body .btn-g, html body button[type=submit], html body .bqv4-contact-form button {
+  background: var(--s-copper) !important; background-image: none !important; color: #fff !important;
+  border: 1px solid var(--s-copper) !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 500 !important;
+}
+html body .bqv4-btn-primary:hover, html body .bs-cta a:not(.outline):hover, html body .btn-g:hover, html body button[type=submit]:hover {
+  background: var(--s-copper-dk) !important; border-color: var(--s-copper-dk) !important; color: #fff !important;
+}
+html body .bqv4-btn-ghost, html body .bqv4-btn-outline, html body .btn-o {
+  background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.7) !important; border-radius: 999px !important;
+}
+html body .bqv4-btn-ghost:hover, html body .bqv4-btn-outline:hover, html body .btn-o:hover { background: rgba(255,255,255,.12) !important; }
+
+/* ── 滿版照片頁首（首頁、專欄、文章、服務頁、計算機） ── */
+html body .bq-hero-img {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  object-fit: cover !important; z-index: 0 !important; pointer-events: none !important; display: block !important;
+}
+html body #bqv4-hero, html body .art-hero, html body .page-hero, html body .bq-blog-hero, html body #bqv4-quote {
+  position: relative !important; overflow: hidden !important; background: var(--s-deep) !important; isolation: isolate !important;
+}
+html body #bqv4-hero::after, html body .art-hero::after, html body .page-hero::after, html body .bq-blog-hero::after, html body #bqv4-quote::after {
+  content: "" !important; position: absolute !important; inset: 0 !important; z-index: 1 !important; pointer-events: none !important; display: block !important;
+  width: auto !important; height: auto !important; transform: none !important; opacity: 1 !important;
+  background: linear-gradient(90deg, rgba(6,26,36,.88) 0%, rgba(6,26,36,.62) 45%, rgba(6,26,36,.25) 100%) !important;
+}
+html body .page-hero::after, html body .bq-blog-hero::after, html body #bqv4-quote::after {
+  background: linear-gradient(180deg, rgba(6,26,36,.55) 0%, rgba(6,26,36,.78) 100%) !important;
+}
+html body #bqv4-hero > *:not(.bq-hero-img), html body .art-hero > *:not(.bq-hero-img), html body .page-hero > *:not(.bq-hero-img),
+html body .bq-blog-hero > *:not(.bq-hero-img), html body #bqv4-quote > *:not(.bq-hero-img) { position: relative !important; z-index: 2 !important; }
+html body #bqv4-hero::before, html body .page-hero::before, html body #bqv4-quote::before { display: none !important; }
+
+html body #bqv4-hero h1, html body #bqv4-hero h1 > span, html body .art-hero h1, html body .page-hero h1, html body .bq-blog-hero h1 {
+  color: #fff !important; font-weight: 300 !important; text-shadow: 0 2px 18px rgba(0,0,0,.25) !important;
+}
+html body #bqv4-hero h1 em, html body #bqv4-hero h1 em span, html body .bq-blog-hero h1 em { color: var(--s-gold) !important; font-style: normal !important; }
+html body .bqv4-eyebrow, html body .bqv4-hero-eyebrow { color: var(--s-gold) !important; }
+html body .bqv4-hero-lead, html body .page-hero p, html body .bq-blog-hero p, html body .art-hero p { color: #e6edf0 !important; }
+html body .bqv4-hours-note { color: var(--s-on-dark) !important; }
+html body .bq-hero-quick span { color: var(--s-gold) !important; }
+html body .bq-hero-quick a { color: #fff !important; background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.45) !important; backdrop-filter: blur(4px) !important; }
+html body .bq-hero-quick a:hover { background: rgba(255,255,255,.22) !important; }
+html body .art-crumb, html body .art-crumb a { color: #e6edf0 !important; }
+html body .art-crumb a:hover { color: var(--s-gold) !important; }
+html body .art-hero span, html body .art-hero time, html body .art-hero .art-meta, html body .art-hero .art-meta * { color: #dfe7ea !important; }
+html body .art-hero .art-cat-badge, html body .art-cat-badge { color: var(--s-deep) !important; background: var(--s-gold) !important; border: 0 !important; border-radius: 999px !important; padding: .2rem .8rem !important; }
+html body .art-hero { padding-top: calc(var(--nav-h, 72px) + 3.5rem) !important; padding-bottom: 3.5rem !important; }
+html body .page-hero { padding-top: calc(var(--nav-h, 72px) + 4.5rem) !important; padding-bottom: 4.5rem !important; }
+html body .bq-blog-stat { background: rgba(255,255,255,.10) !important; border-color: rgba(255,255,255,.3) !important; }
+html body .bq-blog-stat .num { color: var(--s-gold) !important; }
+html body .bq-blog-stat .label { color: #e6edf0 !important; }
+
+/* ── 首頁各區塊：石油藍交錯，照片卡 ───────────────── */
+html body main#bqv4-home { background: var(--s-deep) !important; }
+html body #bqv4-hero { min-height: min(86vh, 760px) !important; }
+html body #bqv4-stats { background: var(--s-band) !important; border-top: 1px solid var(--s-line-dk) !important; border-bottom: 1px solid var(--s-line-dk) !important; }
+html body .bqv4-stat-num { color: var(--s-gold) !important; font-weight: 200 !important; }
+html body .bqv4-stat-label, html body .bqv4-stat-label .zh { color: var(--s-on-dark) !important; }
+html body #bqv4-services, html body #bqv4-geo, html body #bqv4-contact { background: var(--s-deep) !important; }
+html body #bqv4-process, html body #bqv4-about, html body #bqv4-faq { background: var(--s-band) !important; }
+html body #bqv4-home h2 { color: #fff !important; }
+html body #bqv4-home h2 em { color: var(--s-gold) !important; font-style: normal !important; }
+html body .bqv4-services-grid, html body .bqv4-service-grid { gap: 1.5rem !important; border: 0 !important; background: transparent !important; }
+html body .bqv4-service-card {
+  background: #12364a !important; border: 0 !important; border-radius: var(--s-radius) !important; overflow: hidden !important;
+  padding: 0 1.5rem 1.75rem !important; box-shadow: 0 12px 30px rgba(0,0,0,.18) !important;
+}
+html body .bqv4-service-card::before { display: none !important; }
+html body .bq-card-img { display: block !important; width: calc(100% + 3rem) !important; max-width: none !important; margin-left: -1.5rem !important; margin-right: -1.5rem !important; aspect-ratio: 3 / 2 !important; height: auto !important; object-fit: cover !important; margin-top: 0 !important; margin-bottom: 1.25rem !important; transition: transform .6s ease !important; }
+html body .bqv4-service-card:hover .bq-card-img { transform: scale(1.04) !important; }
+html body .bqv4-service-card h3 { color: #fff !important; font-weight: 400 !important; }
+html body .bqv4-service-card p { color: var(--s-on-dark) !important; }
+html body .bqv4-service-card [class*="num"] { color: var(--s-gold) !important; }
+html body .bqv4-service-card [class*="link"], html body .bqv4-service-card [class*="more"] { color: var(--s-gold) !important; }
+html body .bqv4-process-step, html body .bqv4-faq-item, html body .bqv4-company-card {
+  background: rgba(255,255,255,.04) !important; border-color: var(--s-line-dk) !important; border-radius: var(--s-radius) !important;
+}
+html body .bqv4-faq-item summary { color: #fff !important; }
+html body .bqv4-faq-answer { color: var(--s-on-dark) !important; }
+html body .bqv4-faq-answer a { color: var(--s-gold) !important; text-decoration: underline !important; }
+html body #bqv4-quote { padding-top: clamp(6rem, 12vw, 10rem) !important; padding-bottom: clamp(6rem, 12vw, 10rem) !important; }
+html body #bqv4-quote blockquote, html body #bqv4-quote p { color: #fff !important; font-weight: 300 !important; }
+html body #bqv4-contact::before { display: none !important; }
+html body .bqv4-contact-form, html body #bqv4-contact form {
+  background: var(--s-card) !important; border: 0 !important; border-radius: 14px !important; box-shadow: 0 20px 50px rgba(0,0,0,.25) !important;
+}
+html body .bqv4-contact-form h3, html body #bqv4-contact form h3 { color: var(--s-ink) !important; }
+html body .bqv4-contact-form p, html body .bqv4-form-privacy { color: var(--s-muted) !important; }
+html body .bqv4-form-label { color: var(--s-ink) !important; }
+html body .bqv4-form-label em, html body .bqv4-contact-form em { color: #a3341f !important; }
+html body .bqv4-contact-form input, html body .bqv4-contact-form select, html body .bqv4-contact-form textarea, html body .bqv4-contact-form select option {
+  background: #fff !important; color: var(--s-ink) !important; border: 1px solid #cdd5d9 !important; border-radius: 8px !important;
+}
+html body .bqv4-contact-form input::placeholder, html body .bqv4-contact-form textarea::placeholder { color: #6f7d85 !important; }
+html body .bqv4-contact-form input:focus, html body .bqv4-contact-form textarea:focus, html body .bqv4-contact-form select:focus {
+  outline: 3px solid rgba(138,94,68,.3) !important; border-color: var(--s-copper) !important;
+}
+
+/* ── 長文：暖白紙色、照片配圖 ─────────────────────── */
+html body .art-body, html body .page-main { color: var(--s-text) !important; }
+html body .art-body h2, html body .page-main h2 { color: var(--s-ink) !important; font-weight: 400 !important; }
+html body .art-body h3, html body .page-main h3 { color: var(--s-ink) !important; }
+html body .art-body a, html body .page-main a:not(.btn-g):not(.btn-o) { color: var(--s-copper) !important; }
+html body .art-body table th, html body table th { background: var(--s-navy) !important; color: #fff !important; }
+html body .bq-fig { margin: 2.25rem 0 !important; }
+html body .bq-fig img { display: block !important; width: 100% !important; height: auto !important; border-radius: var(--s-radius) !important; box-shadow: var(--s-shadow) !important; background: #e9e4da !important; }
+html body .bq-fig figcaption { margin-top: .7rem !important; font-size: .95rem !important; line-height: 1.6 !important; color: var(--s-muted) !important; }
+html body .bq-fig figcaption span { display: block !important; font-size: .8rem !important; color: #6b7780 !important; }
+html body .page-main .bq-fig { max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; }
+
+/* 側欄、頁底諮詢框：深藍卡片 */
+html body .bs-cta, html body .page-cta { background: var(--s-navy) !important; border: 0 !important; border-radius: 14px !important; }
+html body .bs-cta p, html body .page-cta p { color: var(--s-on-dark) !important; }
+html body .bs-cta h3, html body .bs-cta h4, html body .page-cta h2 { color: #fff !important; }
+html body .bs-cta a.outline, html body .page-cta .btn-o { color: #fff !important; border-color: rgba(255,255,255,.6) !important; background: transparent !important; }
+html body .step-num { background: var(--s-navy) !important; color: var(--s-gold) !important; }
+
+/* ── 專欄首頁：分類卡加照片條 ─────────────────────── */
+html body .bq-cat-card, html body .bq-tool-card, html body .bq-blog-calc-grid a {
+  background: var(--s-card) !important; border: 1px solid var(--s-line) !important; border-radius: var(--s-radius) !important; box-shadow: none !important; overflow: hidden !important;
+}
+html body .bq-cat-card:hover, html body .bq-tool-card:hover, html body .bq-blog-calc-grid a:hover { box-shadow: var(--s-shadow) !important; border-color: #d6cbb9 !important; }
+html body .bq-cat-card h2, html body .bq-tool-card strong, html body .bq-blog-calc-grid a { color: var(--s-ink) !important; }
+html body .bq-cat-en, html body .bq-cat-count { color: var(--s-copper) !important; }
+html body .bq-cat-desc, html body .bq-blog-calc-grid a span, html body .bq-tool-card span, html body .bq-tool-card p { color: var(--s-muted) !important; }
+html body .bq-cat-articles li { border-bottom-color: var(--s-line) !important; }
+html body .bq-cat-articles a { color: var(--s-text) !important; }
+html body .bq-cat-articles a:hover, html body .bq-cat-more summary { color: var(--s-copper) !important; }
+html body .bq-cat-service-link { color: var(--s-copper) !important; border: 1px solid var(--s-copper) !important; border-radius: 999px !important; background: transparent !important; }
+html body .bq-cat-service-link:hover { background: var(--s-copper) !important; color: #fff !important; }
+html body .bq-cat-card::before {
+  content: "" !important; display: block !important; height: 140px !important; margin: -1px -1px 1.25rem !important;
+  background-size: cover !important; background-position: center !important; background-color: #d9d2c5 !important;
+}
+html body #cat-road-land::before { background-image: url(/assets/img/photo/tree-road-720.webp) !important; }
+html body #cat-public-reserved::before { background-image: url(/assets/img/photo/city-sprawl-720.webp) !important; }
+html body #cat-land-use::before { background-image: url(/assets/img/photo/rice-canal-720.webp) !important; }
+html body #cat-co-ownership::before { background-image: url(/assets/img/photo/field-boundaries-720.webp) !important; }
+html body #cat-rezoning-land::before { background-image: url(/assets/img/photo/subdivision-aerial-720.webp) !important; }
+html body #cat-ancestral-land::before { background-image: url(/assets/img/photo/temple-hall-720.webp) !important; }
+html body #cat-tenancy-375::before { background-image: url(/assets/img/photo/farm-plots-aerial-720.webp) !important; }
+html body #cat-inheritance::before { background-image: url(/assets/img/photo/old-mansion-720.webp) !important; }
+html body #cat-joint-ownership::before { background-image: url(/assets/img/photo/hillside-houses-720.webp) !important; }
+html body #cat-floor-area-ratio::before { background-image: url(/assets/img/photo/taipei-skyline-720.webp) !important; }
+html body #cat-tax-planning::before { background-image: url(/assets/img/photo/stone-building-720.webp) !important; }
+html body #cat-land-rights::before { background-image: url(/assets/img/photo/boundary-stone-720.webp) !important; }
+html body #cat-land-trade::before { background-image: url(/assets/img/photo/rail-fields-720.webp) !important; }
+html body .bq-blog-jump a { color: #fff !important; border-color: rgba(255,255,255,.45) !important; background: rgba(255,255,255,.08) !important; border-radius: 999px !important; }
+html body .bq-blog-jump a:first-child { background: var(--s-gold) !important; color: var(--s-deep) !important; border-color: var(--s-gold) !important; }
+html body .bq-blog-jump a:hover { background: rgba(255,255,255,.2) !important; }
+html body .bq-blog-jump a:first-child:hover { background: #f3dcb6 !important; }
+
+/* ── 服務頁「深入了解」：深藍帶 ─────────────────────── */
+html body #bq-related-articles { background: var(--s-deep) !important; }
+html body #bq-related-articles h2 { color: #fff !important; }
+html body #bq-related-articles h2 em, html body #bq-related-articles span[style] { color: var(--s-gold) !important; }
+html body #bq-related-articles p { color: var(--s-on-dark) !important; }
+html body #bq-related-articles .bq-related-article { background: #12364a !important; border-color: var(--s-line-dk) !important; border-radius: var(--s-radius) !important; }
+html body #bq-related-articles .bq-related-article:hover { background: #174159 !important; }
+html body #bq-related-articles .bq-related-article h4 { color: #fff !important; }
+html body #bq-related-articles .bq-related-article::before { background: var(--s-gold) !important; }
+html body a[style*="color:#c9a24d"], html body a[style*="color: #c9a24d"] { color: var(--s-gold) !important; }
+/* 專欄首頁底部諮詢帶 */
+html body section[style*="background:#0a0a0a"] { background: var(--s-navy) !important; border-top: 0 !important; }
+html body section[style*="background:#0a0a0a"] a[href^="tel:"] { background: var(--s-copper) !important; color: #fff !important; border-radius: 999px !important; }
+html body section[style*="background:#0a0a0a"] a[href*="lin.ee"] { border-color: var(--s-gold) !important; color: var(--s-gold) !important; border-radius: 999px !important; }
+
+/* ── 頁尾 ───────────────────────────────────────────── */
+html body .bq-sitefoot { background: var(--s-foot) !important; color: var(--s-on-dark-2) !important; border-top: 0 !important; }
+html body .bq-sitefoot a { color: var(--s-on-dark) !important; }
+html body .bq-sitefoot a:hover { color: var(--s-gold) !important; }
+html body .bq-sitefoot-name, html body .bq-sitefoot-h { color: var(--s-gold) !important; }
+html body .bq-sitefoot-copy { border-top-color: rgba(255,255,255,.1) !important; }
+
+/* ── 手機底部固定列 ─────────────────────────────────── */
+html body .bq-mbar { background: var(--s-navy) !important; border-top: 0 !important; }
+html body .bq-mbar a:not(.line) { background: var(--s-copper) !important; color: #fff !important; }
+
+@media (max-width: 760px) {
+  html body #bqv4-hero { min-height: 0 !important; }
+  html body .bq-cat-card::before { height: 110px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .bq-card-img { transition: none !important; }
+}
+
+/* ── 對比掃描修正 ───────────────────────────────────── */
+/* 首頁「土地知識與稅費試算」區塊是淺底：標籤改銅色、標題深色 */
+html body #bqv4-knowledge { background: var(--s-paper) !important; }
+html body #bqv4-knowledge .bqv4-eyebrow { color: var(--s-copper) !important; }
+html body #bqv4-home #bqv4-knowledge h2 { color: var(--s-ink) !important; }
+html body #bqv4-home #bqv4-knowledge h2 em { color: var(--s-copper) !important; }
+html body .bqv4-form-sub { color: var(--s-muted) !important; }
+html body .bq-disclaimer, html body .bq-disclaimer strong { color: var(--s-muted) !important; }

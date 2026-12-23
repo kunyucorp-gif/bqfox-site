@@ -101,6 +101,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -153,7 +154,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/stone-building-wide.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地節稅</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>13 分鐘閱讀</span><span class="art-cat-badge">土地節稅</span></div>
@@ -181,7 +182,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="deed-tax-calculator" data-bq-calc="deed-tax" aria-labelledby="calc-deed-tax">
-<h2 id="calc-deed-tax">契稅怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/city-sprawl.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="密集的城市住宅街廓" loading="lazy" decoding="async"><figcaption>密集的城市住宅街廓<span>圖片：Unsplash／@jeffma</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-deed-tax">契稅怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">契稅只課房屋。選移轉方式、填房屋評定標準價格，算出應納契稅與逾期申報的怠報金。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><div class="bq-calc-field wide"><label for="dtx-type">移轉方式</label><select id="dtx-type" name="type"><option value="buy">買賣 6%</option><option value="gift">贈與 6%</option><option value="dian">設定典權 4%</option><option value="exchange">交換 2%</option><option value="partition">分割 2%</option><option value="possession">占有取得 6%</option></select></div><div class="bq-calc-field"><label for="dtx-value">房屋評定標準價格（契價，元）</label><input type="text" id="dtx-value" name="value" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="dtx-value-h"><p class="bq-calc-hint" id="dtx-value-h">房屋課稅現值加免稅現值（例如騎樓），可看房屋稅籍證明或向稅務局查詢（契稅條例第 13 條）。不是買賣成交價。</p></div><div class="bq-calc-field wide" data-buy-box hidden><div class="bq-calc-grid"><div class="bq-calc-field"><label for="dtx-auctionPrice">法院拍賣或標購公產的價格（元，選填）</label><input type="text" id="dtx-auctionPrice" name="auctionPrice" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="dtx-auctionPrice-h"><p class="bq-calc-hint" id="dtx-auctionPrice-h">低於標準價格時以它為契價。</p></div><div class="bq-calc-field"><label for="dtx-dianPaid">原已繳典權契稅（元，選填）</label><input type="text" id="dtx-dianPaid" name="dianPaid" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="dtx-dianPaid-h"><p class="bq-calc-hint" id="dtx-dianPaid-h">先典後賣、典權人與買主是同一人時可抵繳（第 10 條）。</p></div></div></div><div class="bq-calc-field wide" data-ex-box hidden><div class="bq-calc-grid"><div class="bq-calc-field wide"><label for="dtx-diff">交換時給付的差額價款（元，選填）</label><input type="text" id="dtx-diff" name="diff" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="dtx-diff-h"><p class="bq-calc-hint" id="dtx-diff-h">差額按買賣稅率 6% 另計（第 6 條第 2 項）。</p></div></div></div><div class="bq-calc-field"><label for="dtx-lateDays">逾期申報日數（選填）</label><input type="text" id="dtx-lateDays" name="lateDays" inputmode="numeric" autocomplete="off" value="0" aria-describedby="dtx-lateDays-h"><p class="bq-calc-hint" id="dtx-lateDays-h">契約成立日起 30 日內要申報；超過的天數。</p></div></div>
@@ -228,7 +229,7 @@
 <p>交換的稅率雖然只有百分之二，但若交換雙方的房屋價值不同、有一方補貼差額價款，契稅條例第6條第2項規定差額價款要依買賣契稅稅率（百分之六）課徵。先典後賣的情形，第10條允許以原繳的典權契稅額抵繳買賣契稅，但限於典權人和買主是同一人。</p>
 <p>以信託方式移轉不動產，契稅條例第14條之1列出 5 種信託關係人間移轉不課契稅的情形，例如因信託行為成立時委託人與受託人間的移轉。但第7條之1規定，受託人依信託本旨把信託財產移轉給委託人以外的歸屬權利人時，應由歸屬權利人申報繳納贈與契稅。</p>
 
-<h2 id="sec-4">契稅怎麼算？契價、評定標準價格與計算公式</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/taipei-skyline.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="臺北市區的高樓與綠地" loading="lazy" decoding="async"><figcaption>臺北市區的高樓與綠地<span>圖片：Unsplash／@jcs_chen</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-4">契稅怎麼算？契價、評定標準價格與計算公式</h2>
 <p>契稅怎麼算：應納契稅＝契價×契稅稅率。契稅條例第13條規定，契價以當地不動產評價委員會評定的標準價格為準，不是買賣雙方約定的成交價；只有向政府標購或領買公產、向法院標購拍賣的不動產，移轉價格低於評定標準價格時，才從其移轉價格。所以契稅的金額通常和房價差距很大。</p>
 <h3>評定標準價格去哪裡查？</h3>
 <p>房屋的評定標準價格由各縣市不動產評價委員會評定，可以向房屋所在地的地方稅務局查詢，房屋稅繳款書上也有房屋課稅現值的資料可供參考。實際契價以稅務局受理申報後核定為準；第18條規定，稽徵機關收到申報後應於 15 日內審查完竣、查定應納稅額並發單通知。</p>

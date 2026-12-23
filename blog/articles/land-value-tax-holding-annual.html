@@ -86,6 +86,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -138,7 +139,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/taipei-skyline-wide.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地稅務規劃</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>13 分鐘閱讀</span><span class="art-cat-badge">土地稅務規劃</span></div>
@@ -169,7 +170,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="house-tax-calculator" data-bq-calc="house-tax" aria-labelledby="calc-house-tax">
-<h2 id="calc-house-tax">房屋稅怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/stone-building.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="古典石造建築的立面" loading="lazy" decoding="async"><figcaption>古典石造建築的立面<span>圖片：Unsplash／@winstonchen</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-house-tax">房屋稅怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">房屋稅＝房屋課稅現值×稅率。填稅單上的課稅現值、選用途，就能算出一年的房屋稅；沒有稅單也可以用核定單價推算現值。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><fieldset class="bq-calc-field wide"><legend>房屋課稅現值怎麼填</legend><div class="bq-calc-choices"><label><input type="radio" name="mode" value="simple" checked>照稅單上的課稅現值</label><label><input type="radio" name="mode" value="adv">用核定單價推算（進階）</label></div></fieldset><div class="bq-calc-field wide" data-mode-simple><label for="hst-value">房屋課稅現值（元）</label><input type="text" id="hst-value" name="value" inputmode="decimal" autocomplete="off" data-money="int" aria-describedby="hst-value-h"><p class="bq-calc-hint" id="hst-value-h">房屋稅繳款書或房屋稅籍證明上的「課稅現值」。</p></div><div class="bq-calc-field wide" data-mode-adv hidden><div class="bq-calc-grid"><div class="bq-calc-field"><label for="hst-unitPrice">核定單價（元／平方公尺）</label><input type="text" id="hst-unitPrice" name="unitPrice" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="hst-unitPrice-h"><p class="bq-calc-hint" id="hst-unitPrice-h">稅單或房屋稅籍證明上的核定單價。</p></div><div class="bq-calc-field"><label for="hst-area">面積（平方公尺）</label><input type="text" id="hst-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="hst-area-h"><p class="bq-calc-hint" id="hst-area-h">以使用執照或建物測量成果圖所載面積為準，各縣市另有規定者從其規定。</p></div><div class="bq-calc-field"><label for="hst-depRate">折舊率（%／年）</label><input type="text" id="hst-depRate" name="depRate" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="hst-depRate-h"><p class="bq-calc-hint" id="hst-depRate-h">依房屋構造別，由縣市公告的折舊標準表查得，例如 1 代表每年 1%。</p></div><div class="bq-calc-field"><label for="hst-depYears">折舊經歷年數</label><input type="text" id="hst-depYears" name="depYears" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="hst-depYears-h"><p class="bq-calc-hint" id="hst-depYears-h">自建築完成之年起算的年數。各縣市另有折舊年數上限與殘值規定。</p></div><div class="bq-calc-field"><label for="hst-roadRate">街路等級調整率（%）</label><input type="text" id="hst-roadRate" name="roadRate" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="hst-roadRate-h"><p class="bq-calc-hint" id="hst-roadRate-h">又稱路段率，例如 290% 填 290。</p></div></div></div><div class="bq-calc-field wide"><label for="hst-use">房屋用途</label><select id="hst-use" name="use"><option value="self">自住（其他符合自住條件者）：1.2%</option><option value="self-single">自住，全國僅持有一戶且現值在縣市訂定的金額以下：1%</option><option value="other-home">其他住家用（非自住住家）：2%～4.8%，依縣市</option><option value="rent-inherit">出租申報租賃所得達一般租金標準，或繼承取得的共有房屋：1.5%～2.4%，依縣市</option><option value="builder">起造人待銷售的住家房屋（起課 2 年內）：2%～3.6%，依縣市</option><option value="business">非住家用：營業、私人醫院、診所、自由職業事務所：3%～5%，依縣市</option><option value="non-business">非住家用：人民團體等非營業使用：1.5%～2.5%，依縣市</option></select><p class="bq-calc-hint" data-rate-hint>法定稅率 1.2%（房屋稅條例第 5 條第 1 項第 1 款第 1 目）。</p></div><div class="bq-calc-field" data-rate-box hidden><label for="hst-rate">所在縣市的稅率（%）</label><input type="text" id="hst-rate" name="rate" inputmode="decimal" autocomplete="off" data-money="dec" aria-describedby="hst-rate-h"><p class="bq-calc-hint" id="hst-rate-h">看稅單上的稅率，或所在縣市稅務局公告的房屋稅徵收率。</p></div></div>
@@ -223,7 +224,7 @@
 <p class="bq-source">資料來源：房屋稅條例第5條、第6條、第10條、第11條（查證日 2026-12-22）；財政部稅務入口網「房屋稅節稅手冊—參、房屋稅的稅率與計算」（114-05-19 更新）；寶璣建設整理（2026-12）</p>
 <p>如果對核定的房屋現值有異議，房屋稅條例第10條第2項規定，納稅義務人可在接到現值核定通知書之日起 30 日內檢附證件，申請重行核計。舊屋若有高度不足、無牆壁、無衛生設備等簡陋情形，財政部節稅手冊也說明可依縣市規定申請按較低比例核計標準單價。</p>
 
-<h2 id="sec-4">房屋稅 2.0 稅率是多少？住家與非住家用 8 種情形對照</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/city-sprawl.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="密集的城市住宅街廓" loading="lazy" decoding="async"><figcaption>密集的城市住宅街廓<span>圖片：Unsplash／@jeffma</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-4">房屋稅 2.0 稅率是多少？住家與非住家用 8 種情形對照</h2>
 <p>房屋稅 2.0 的稅率規定在房屋稅條例第5條：住家用房屋自住 1.2%、全國單一自住 1%，出租申報租賃所得達租金標準或繼承取得的共有房屋 1.5% 至 2.4%，起造人待銷售房屋起課 2 年內 2% 至 3.6%，其他住家用 2% 至 4.8%；非住家用的營業類 3% 至 5%，非營業類 1.5% 至 2.5%。</p>
 <p>有範圍的稅率，由直轄市、縣（市）政府在範圍內訂定徵收率，並經當地議會通過、報財政部備查（房屋稅條例第6條）。因此同樣是非自住住家用，不同縣市、不同持有戶數適用的稅率可能不同，實際稅率要看稅單或地方稅務局公告。</p>
 <table>

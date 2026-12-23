@@ -102,6 +102,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -154,7 +155,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/city-sprawl-wide.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地節稅</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>14 分鐘閱讀</span><span class="art-cat-badge">土地節稅</span></div>
@@ -182,7 +183,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="gift-tax-calculator" data-bq-calc="gift-tax" aria-labelledby="calc-gift-tax">
-<h2 id="calc-gift-tax">贈與稅怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/taipei-skyline.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="臺北市區的高樓與綠地" loading="lazy" decoding="async"><figcaption>臺北市區的高樓與綠地<span>圖片：Unsplash／@jcs_chen</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-gift-tax">贈與稅怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">填同一位贈與人當年度的贈與總額，套用財政部公告的免稅額與級距，算出應納贈與稅。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><div class="bq-calc-field wide"><label for="gft-year">贈與年度</label><select id="gft-year" name="year"><option value="116">2027 年（民國 116 年）發生</option><option value="115" selected>2026 年（民國 115 年）發生</option><option value="114">2025 年（民國 114 年）發生</option><option value="113">2024 年（民國 113 年）發生</option><option value="custom">其他年度：自填金額</option></select><p class="bq-calc-hint">免稅額以每位贈與人、每個曆年（1 月 1 日至 12 月 31 日）計算。</p></div><div class="bq-calc-field wide" data-custom-box hidden><div class="bq-calc-grid"><div class="bq-calc-field"><label for="gft-cExempt">免稅額（元）</label><input type="text" id="gft-cExempt" name="cExempt" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="gft-cExempt-h"><p class="bq-calc-hint" id="gft-cExempt-h">條文原始金額 220 萬元，請以財政部公告為準。</p></div><div class="bq-calc-field"><label for="gft-cB1">10% 級距上限（元）</label><input type="text" id="gft-cB1" name="cB1" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="gft-cB1-h"><p class="bq-calc-hint" id="gft-cB1-h">條文原始金額 2,500 萬元。</p></div><div class="bq-calc-field"><label for="gft-cB2">15% 級距上限（元）</label><input type="text" id="gft-cB2" name="cB2" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="gft-cB2-h"><p class="bq-calc-hint" id="gft-cB2-h">條文原始金額 5,000 萬元。</p></div></div></div><div class="bq-calc-field wide"><label for="gft-total">當年度贈與總額（元，含本次）</label><input type="text" id="gft-total" name="total" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="gft-total-h"><p class="bq-calc-hint" id="gft-total-h">同一贈與人當年所有贈與合計（第 19 條第 2 項）。土地按公告土地現值、房屋按評定標準價格計算（第 10 條）。</p></div><div class="bq-calc-field"><label for="gft-excluded">不計入贈與總額（元，選填）</label><input type="text" id="gft-excluded" name="excluded" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="gft-excluded-h"><p class="bq-calc-hint" id="gft-excluded-h">第 20 條：配偶相互贈與、父母於子女婚嫁時贈與 100 萬元以內、扶養義務人支付的生活教育醫藥費等。</p></div><div class="bq-calc-field"><label for="gft-burden">受贈人負擔的部分（元，選填）</label><input type="text" id="gft-burden" name="burden" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="gft-burden-h"><p class="bq-calc-hint" id="gft-burden-h">附有負擔的贈與，例如受贈人承接的房貸（第 21 條）。</p></div><div class="bq-calc-field"><label for="gft-paid">同年度先前贈與已繳的贈與稅（元，選填）</label><input type="text" id="gft-paid" name="paid" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="gft-paid-h"><p class="bq-calc-hint" id="gft-paid-h">第 19 條第 2 項。</p></div></div>
@@ -258,7 +259,7 @@
 </ul>
 <p>同樣的贈與如果發生在 116 年，免稅額改為 273 萬元，課稅贈與淨額變成 2,197 萬元，應納贈與稅為 219.7 萬元。再舉一個跨級距的例子：課稅贈與淨額 3,500 萬元時，應納稅額＝3,500 萬元×15%－140.55 萬元＝384.45 萬元，與逐級計算（2,811 萬元×10%＋689 萬元×15%）結果相同。</p>
 
-<h2 id="sec-5">贈與稅免稅額是多少？財政部每年怎麼公告？</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/stone-building.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="古典石造建築的立面" loading="lazy" decoding="async"><figcaption>古典石造建築的立面<span>圖片：Unsplash／@winstonchen</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-5">贈與稅免稅額是多少？財政部每年怎麼公告？</h2>
 <p>贈與稅免稅額是每位贈與人每年可以從贈與總額中減除的金額。遺產及贈與稅法第22條原文寫的是 220 萬元，但依第12條之1，免稅額會隨消費者物價指數調整並由財政部公告：民國 115 年發生的贈與適用 244 萬元；財政部 2026 年 12 月 1 日公告，116 年發生的贈與案件免稅額調為 273 萬元。</p>
 <p>第12條之1的調整機制是：免稅額、課稅級距金額等項目，每遇消費者物價指數較上次調整時累計上漲 10% 以上，自次年起按上漲程度調整，調整金額以萬元為單位，未達萬元者按千元數四捨五入。財政部要在每年 12 月底前計算並公告次年適用的金額。財政部 2026 年 12 月 1 日的新聞稿說明，免稅額上次調整為 111 年，116 年適用的物價指數與 111 年相較上漲 11.91%，已達調整標準，所以調高；課稅級距上次調整為 114 年，未達標準，所以不調。</p>
 <table>

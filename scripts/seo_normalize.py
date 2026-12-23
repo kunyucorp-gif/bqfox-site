@@ -278,10 +278,127 @@ def put_ga(html: str) -> str:
     return html if i < 0 else html[:i] + GA_SNIPPET + html[i:]
 
 
+THEME_TAG = '<link rel="stylesheet" href="/assets/theme.css">'  # 2026-12-23 米白＋深綠改版
+
+
+def put_theme(html: str) -> str:
+    """主題樣式放在 </head> 前最後一個（要蓋過各頁 inline style）；重跑不重複。"""
+    html = re.sub(r'<link rel="stylesheet" href="/assets/theme\.css[^"]*">\n?', "", html)
+    i = html.find("</head>")
+    return html if i < 0 else html[:i] + THEME_TAG + "\n" + html[i:]
+
+
+
+# ── 實景照片（2026-12-23 改版；來源與授權記在 assets/img/photo/photos.json） ──
+PHOTO_DIR = "/assets/img/photo/"
+PHOTO_POOL = {
+    "cat-road-land": ["tree-road", "mountain-road", "ridge-road", "interchange", "new-roads", "city-aerial"],
+    "cat-public-reserved": ["city-sprawl", "new-roads", "taipei-skyline", "subdivision-aerial"],
+    "cat-land-use": ["rice-canal", "farm-plots-aerial", "rail-fields", "field-boundaries", "green-valley"],
+    "cat-co-ownership": ["field-boundaries", "boundary-stone", "city-sprawl", "hillside-houses"],
+    "cat-rezoning-land": ["subdivision-aerial", "new-lots", "new-roads", "construction"],
+    "cat-ancestral-land": ["temple-hall", "temple-mountain", "old-mansion"],
+    "cat-tenancy-375": ["rice-canal", "farm-plots-aerial", "green-valley", "rail-fields"],
+    "cat-inheritance": ["old-mansion", "hillside-houses", "tea-mountains", "stone-building"],
+    "cat-joint-ownership": ["old-mansion", "boundary-stone", "field-boundaries", "hillside-houses"],
+    "cat-floor-area-ratio": ["taipei-skyline", "construction", "city-aerial"],
+    "cat-tax-planning": ["stone-building", "city-sprawl", "taipei-skyline"],
+    "cat-land-rights": ["boundary-stone", "surveyor", "surveyor2", "stone-building"],
+    "cat-land-trade": ["rail-fields", "city-aerial", "new-lots", "field-boundaries"],
+    "tools": ["city-aerial", "stone-building", "taipei-skyline"],
+    "default": ["rice-canal", "city-aerial", "field-boundaries", "mountain-river"],
+}
+PAGE_CAT = {"road-land": "cat-road-land", "co-ownership": "cat-co-ownership", "joint-ownership": "cat-joint-ownership",
+            "ancestral-land": "cat-ancestral-land", "tenancy-375": "cat-tenancy-375", "rezoning-land": "cat-rezoning-land",
+            "floor-area-ratio": "cat-floor-area-ratio", "cross-strait-inheritance": "cat-inheritance"}
+_PHOTOS = None
+
+
+def _photos() -> dict:
+    global _PHOTOS
+    if _PHOTOS is None:
+        import json
+        from pathlib import Path
+        _PHOTOS = json.loads((Path(__file__).resolve().parent.parent / "assets/img/photo/photos.json").read_text(encoding="utf-8"))
+    return _PHOTOS
+
+
+def _fig(name: str) -> str:
+    m = _photos()[name]
+    cap = m["caption"]
+    return ('<!-- bq:fig --><figure class="bq-fig"><img src="' + PHOTO_DIR + name + '.webp" srcset="' + PHOTO_DIR + name
+            + '-720.webp 720w, ' + PHOTO_DIR + name + '.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="'
+            + cap + '" loading="lazy" decoding="async"><figcaption>' + cap + '<span>圖片：' + m["credit"]
+            + '</span></figcaption></figure><!-- /bq:fig -->')
+
+
+def _hero(name: str) -> str:
+    return ('<!-- bq:photo --><img class="bq-hero-img" src="' + PHOTO_DIR + name + '-wide.webp" srcset="' + PHOTO_DIR + name
+            + '-720.webp 720w, ' + PHOTO_DIR + name + '-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->')
+
+
+def put_photos(html: str, rel: str, cat: str | None) -> str:
+    """頁首大圖＋內文配圖；重跑不重複（先拿掉舊的再放）。"""
+    import zlib
+    html = re.sub(r"<!-- bq:(photo|fig) -->.*?<!-- /bq:\1 -->", "", html, flags=re.S)
+    if rel.startswith("blog/articles/"):
+        key, hero_re, body_re = (cat or "default"), r'<header class="art-hero">', r'<article class="art-body"'
+    elif rel.startswith("tools/"):
+        key, hero_re, body_re = "tools", r'<header class="art-hero">', r'<article class="art-body"'
+    elif rel.startswith("pages/"):
+        key = PAGE_CAT.get(rel.split("/")[-1][:-5], "default")
+        hero_re, body_re = r'<section class="page-hero">', r'<main class="page-main">'
+    elif rel == "index.html":
+        home_card = {"road-land": "tree-road", "floor-area-ratio": "taipei-skyline", "tenancy-375": "rice-canal",
+                     "co-ownership": "field-boundaries", "joint-ownership": "old-mansion", "ancestral-land": "temple-hall",
+                     "cross-strait-inheritance": "tea-mountains", "rezoning-land": "subdivision-aerial"}
+        def card(m):
+            n = home_card.get(m.group(1))
+            if not n:
+                return m.group(0)
+            return (m.group(0) + '<!-- bq:photo --><img class="bq-card-img" src="' + PHOTO_DIR + n + '-720.webp" width="720" height="480" alt="'
+                    + _photos()[n]["caption"] + '" loading="lazy" decoding="async"><!-- /bq:photo -->')
+        html = re.sub(r'<a href="/pages/([\w-]+)" class="bqv4-service-card">', card, html)
+        hm = re.search(r'<section id="bqv4-hero">', html)
+        if hm:
+            html = html[:hm.end()] + _hero("rice-canal") + html[hm.end():]
+        qm = re.search(r'<section id="bqv4-quote">', html)
+        if qm:
+            html = html[:qm.end()] + _hero("farm-plots-aerial").replace('fetchpriority="high"', 'loading="lazy"') + html[qm.end():]
+        return html
+    elif rel == "blog/index.html":
+        hm = re.search(r'<section class="bq-blog-hero"[^>]*>', html)
+        if hm:
+            html = html[:hm.end()] + _hero("city-aerial") + html[hm.end():]
+        return html
+    else:
+        return html
+    pool = [n for n in PHOTO_POOL.get(key, PHOTO_POOL["default"]) if n in _photos()]
+    i = zlib.crc32(rel.encode()) % len(pool)
+    hero, f1, f2 = pool[i], pool[(i + 1) % len(pool)], pool[(i + 2) % len(pool)]
+    hm = re.search(hero_re, html)
+    if hm:
+        html = html[:hm.end()] + _hero(hero) + html[hm.end():]
+    bm = re.search(body_re, html)
+    if not bm or rel.startswith("tools/"):
+        return html
+    region = html[bm.end():]
+    stop = min([i for i in (region.find("</article>"), region.find('class="page-cta"'), region.find("</main>")) if i >= 0] or [len(region)])
+    h2 = [m.start() for m in re.finditer(r"<h2[ >]", region[:stop])]
+    picks = [(1, f1)] + ([(4, f2)] if len(h2) > 5 else [])
+    for idx, name in sorted(picks, reverse=True):
+        if idx < len(h2):
+            at = bm.end() + h2[idx]
+            html = html[:at] + _fig(name) + html[at:]
+    return html
+
+
 def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | None = None,
               date_mod: str | None = None, n_articles: int = 0) -> str:
     html = strip_english_name(html)
     html = put_ga(html)
+    html = put_theme(html)
+    html = put_photos(html, rel, cat)
     html = add_mobile_nav(html)
     html = add_tools_link(html)
     html = unify_chrome(html)

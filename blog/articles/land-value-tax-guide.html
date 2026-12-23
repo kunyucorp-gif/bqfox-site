@@ -101,6 +101,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -153,7 +154,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/taipei-skyline-wide.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地節稅</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>17 分鐘閱讀</span><span class="art-cat-badge">土地節稅</span></div>
@@ -181,7 +182,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="land-value-tax-calculator" data-bq-calc="land-value-tax" aria-labelledby="calc-land-value-tax">
-<h2 id="calc-land-value-tax">地價稅怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/stone-building.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="古典石造建築的立面" loading="lazy" decoding="async"><figcaption>古典石造建築的立面<span>圖片：Unsplash／@winstonchen</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-land-value-tax">地價稅怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">填同一縣市內您名下土地的課稅地價（申報地價總額）與該縣市的累進起點地價，算出一般用地累進稅額，以及自用住宅、公設保留地、事業用地的特別稅率。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><div class="bq-calc-field"><label for="lvt-general">一般用地課稅地價總額（元）</label><input type="text" id="lvt-general" name="general" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="lvt-general-h"><p class="bq-calc-hint" id="lvt-general-h">同一直轄市或縣（市）內，不適用特別稅率的土地申報地價合計（土地稅法第 15 條）。地價稅繳款書上有「課稅地價」。</p></div><div class="bq-calc-field"><label for="lvt-start">累進起點地價（元）</label><input type="text" id="lvt-start" name="start" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="lvt-start-h"><p class="bq-calc-hint" id="lvt-start-h">各縣市不同，等於該縣市 7 公畝的平均地價（土地稅法第 16 條第 2 項），每次重新規定地價後由縣市稅務局公告；可在縣市稅務局網站搜尋「累進起點地價」。</p></div><div class="bq-calc-field"><label for="lvt-selfUse">自用住宅用地課稅地價（元，選填）</label><input type="text" id="lvt-selfUse" name="selfUse" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="lvt-selfUse-h"><p class="bq-calc-hint" id="lvt-selfUse-h">按 2‰。只算都市土地 3 公畝、非都市土地 7 公畝以內的部分（土地稅法第 17 條）。</p></div><div class="bq-calc-field"><label for="lvt-reserved">公共設施保留地課稅地價（元，選填）</label><input type="text" id="lvt-reserved" name="reserved" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="lvt-reserved-h"><p class="bq-calc-hint" id="lvt-reserved-h">保留期間仍為建築使用、非自用住宅的部分，按 6‰（土地稅法第 19 條）。</p></div><div class="bq-calc-field"><label for="lvt-business">特定事業用地課稅地價（元，選填）</label><input type="text" id="lvt-business" name="business" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="lvt-business-h"><p class="bq-calc-hint" id="lvt-business-h">工業、礦業、私立公園、寺廟、經核准的加油站與公眾停車場等直接使用，按 10‰（土地稅法第 18 條）。</p></div><div class="bq-calc-field wide" ><div class="bq-calc-grid"><div class="bq-calc-field wide"><p class="bq-calc-hint"><strong>不知道課稅地價？</strong>用公告地價推算：公告地價 × 面積 × 持分 × 申報比例（沒有自行申報地價的以 80% 計，平均地權條例第 16 條）。算好按「加進欄位」。</p></div><div class="bq-calc-field"><label for="lvt-hUnit">公告地價（元／平方公尺）</label><input type="text" id="lvt-hUnit" name="hUnit" inputmode="decimal" autocomplete="off" data-money="int" value=""></div><div class="bq-calc-field"><label for="lvt-hArea">面積（平方公尺）</label><input type="text" id="lvt-hArea" name="hArea" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="lvt-hshare-l">持分</span><div class="bq-calc-share" role="group" aria-labelledby="lvt-hshare-l"><input type="text" name="hNum" inputmode="decimal" autocomplete="off" value="1" aria-label="持分分子"><span>／</span><input type="text" name="hDen" inputmode="decimal" autocomplete="off" value="1" aria-label="持分分母"></div></div><div class="bq-calc-field"><label for="lvt-hPct">申報地價占公告地價（%）</label><input type="text" id="lvt-hPct" name="hPct" inputmode="decimal" autocomplete="off" data-money="dec" value="80"></div><div class="bq-calc-field"><label for="lvt-hTarget">加進哪一欄</label><select id="lvt-hTarget" name="hTarget"><option value="general">一般用地</option><option value="selfUse">自用住宅用地</option><option value="reserved">公共設施保留地</option><option value="business">特定事業用地</option></select></div><div class="bq-calc-field"><button type="button" data-helper-fill style="min-height:48px;font-size:1.05rem;padding:.5rem 1rem;border:1px solid #8a6520;background:#fffdf8;color:#6b4f17;border-radius:4px;cursor:pointer;font-family:inherit">加進欄位</button><p class="bq-calc-hint" data-helper-msg aria-live="polite"></p></div></div></div></div>
@@ -243,7 +244,7 @@
 <p>上表的「超過 5 倍」等級距，條文用語是以累進起點地價為基準計算超過的倍數。速算公式只是把逐級計算合併成一行，算出來的結果和逐級相加相同。若您名下同時有自用住宅用地或其他特別稅率土地，那些土地要先拿出來另外計算，剩下的一般用地才套用這張表。</p>
 <p>回到假設情境：假設王太太那筆空地的地價為 1,500 萬元、所在縣市的累進起點地價假設為 1,000 萬元，地價總額超過累進起點地價但未達 5 倍。逐級計算是 1,000 萬元×10‰＝10 萬元，加上超過的 500 萬元×15‰＝7.5 萬元，合計 17.5 萬元；用速算公式 1,500 萬元×15‰－1,000 萬元×0.005＝22.5 萬－5 萬＝17.5 萬元，結果相同。這些金額全是為了示範算法的假設數字。</p>
 
-<h2 id="sec-4">地價稅自用住宅用地要符合哪 5 個條件？</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/city-sprawl.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="密集的城市住宅街廓" loading="lazy" decoding="async"><figcaption>密集的城市住宅街廓<span>圖片：Unsplash／@jeffma</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-4">地價稅自用住宅用地要符合哪 5 個條件？</h2>
 <p>地價稅自用住宅用地要同時符合 5 個條件，才能按千分之二計徵：本人、配偶或直系親屬在該地辦竣戶籍登記；沒有出租或供營業使用；地上房屋屬本人、配偶或直系親屬所有；都市土地 3 公畝、非都市土地 7 公畝以內；本人、配偶與未成年受扶養親屬合計以一處為限。條件不齊或未申請，就回到一般稅率。</p>
 <table>
 <thead><tr><th>條件</th><th>具體內容</th><th>法源</th><th>常見卡關點</th></tr></thead>

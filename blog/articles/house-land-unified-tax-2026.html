@@ -86,6 +86,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VLX58FJ18"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VLX58FJ18');</script>
 <!-- /bq:ga4 -->
+<link rel="stylesheet" href="/assets/theme.css">
 </head>
 <body>
 <!-- bq:layout v1 -->
@@ -138,7 +139,7 @@
   <a href="/#bqv4-about">關於我們</a>
   <a href="/#bqv4-contact">聯絡我們</a>
 </div>
-<header class="art-hero">
+<header class="art-hero"><!-- bq:photo --><img class="bq-hero-img" src="/assets/img/photo/stone-building-wide.webp" srcset="/assets/img/photo/stone-building-720.webp 720w, /assets/img/photo/stone-building-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->
   <div class="wrap">
     <nav class="art-crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/blog/">知識專欄</a><span>›</span>土地稅務規劃</nav>
     <div class="art-meta"><span>寶璣建設編輯部</span><span class="bq-updated">最後更新 2026-12-22</span><span>14 分鐘閱讀</span><span class="art-cat-badge">土地稅務規劃</span></div>
@@ -166,7 +167,7 @@
 <!-- bq:calc start -->
 <link rel="stylesheet" href="/assets/calc/calc.css">
 <section class="bq-calc" id="house-land-tax-calculator" data-bq-calc="house-land-tax" aria-labelledby="calc-house-land-tax">
-<h2 id="calc-house-land-tax">房地合一稅怎麼算？線上試算計算機</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/city-sprawl.webp" srcset="/assets/img/photo/city-sprawl-720.webp 720w, /assets/img/photo/city-sprawl.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="密集的城市住宅街廓" loading="lazy" decoding="async"><figcaption>密集的城市住宅街廓<span>圖片：Unsplash／@jeffma</span></figcaption></figure><!-- /bq:fig --><h2 id="calc-house-land-tax">房地合一稅怎麼算？線上試算計算機</h2>
 <p class="bq-calc-lead">輸入取得日、交易日、成交價與成本，依持有期間判斷稅率，逐步算出課稅所得與應納稅額。計算只在您的瀏覽器裡進行，資料不會送出或保存。</p>
 <form novalidate>
 <div class="bq-calc-grid"><div class="bq-calc-field"><label for="hlt-acqDate">取得日</label><input type="text" id="hlt-acqDate" name="acqDate" inputmode="numeric" autocomplete="off" placeholder="例：2021-07-01 或 110/7/1" value="" aria-describedby="hlt-acqDate-h"><p class="bq-calc-hint" id="hlt-acqDate-h">買賣以完成所有權移轉登記日為準；繼承以繼承開始日（被繼承人死亡日）為準。可填西元或民國。</p></div><div class="bq-calc-field"><label for="hlt-saleDate">交易日</label><input type="text" id="hlt-saleDate" name="saleDate" inputmode="numeric" autocomplete="off" placeholder="例：2021-07-01 或 110/7/1" value="" aria-describedby="hlt-saleDate-h"><p class="bq-calc-hint" id="hlt-saleDate-h">出售的所有權移轉登記日。本計算機適用 2021 年 7 月 1 日以後的交易。</p></div><div class="bq-calc-field"><label for="hlt-price">成交價額（元）</label><input type="text" id="hlt-price" name="price" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="hlt-price-h"><p class="bq-calc-hint" id="hlt-price-h">買賣契約的實際成交價。</p></div><div class="bq-calc-field"><label for="hlt-cost">取得成本（元）</label><input type="text" id="hlt-cost" name="cost" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="hlt-cost-h"><p class="bq-calc-hint" id="hlt-cost-h">買進價格；可加計取得時的契稅、印花稅、代書費、規費與改良支出。繼承或受贈取得者，填繼承或受贈時的房屋評定現值加公告土地現值，按物價指數調整後的金額。</p></div><div class="bq-calc-field"><label for="hlt-expenses">出售費用（元，選填）</label><input type="text" id="hlt-expenses" name="expenses" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="hlt-expenses-h"><p class="bq-calc-hint" id="hlt-expenses-h">仲介費、廣告費等移轉費用。留空時，依所得稅法第 14 條之 6 以成交價 3%、上限 30 萬元推計。</p></div><div class="bq-calc-field"><label for="hlt-landGain">土地漲價總數額（元）</label><input type="text" id="hlt-landGain" name="landGain" inputmode="decimal" autocomplete="off" data-money="int" value="0" aria-describedby="hlt-landGain-h"><p class="bq-calc-hint" id="hlt-landGain-h">土地增值稅繳款書上的「土地漲價總數額」，可自所得中減除；沒有填 0。</p></div><fieldset class="bq-calc-field wide"><legend>身分</legend><div class="bq-calc-choices"><label><input type="radio" name="resident" value="1" checked>中華民國境內居住的個人</label><label><input type="radio" name="resident" value="0">非境內居住的個人</label></div></fieldset><div class="bq-calc-field wide"><label for="hlt-source">取得方式</label><select id="hlt-source" name="source"><option value="buy">買賣等出價取得</option><option value="gift">受贈取得</option><option value="inherit">繼承取得</option><option value="bequest">受遺贈取得</option></select></div><div class="bq-calc-field wide" data-dec-box hidden><div class="bq-calc-grid"><div class="bq-calc-field wide"><label for="hlt-decedentAcqDate">被繼承人（遺贈人）取得日（選填）</label><input type="text" id="hlt-decedentAcqDate" name="decedentAcqDate" inputmode="numeric" autocomplete="off" placeholder="例：2021-07-01 或 110/7/1" value="" aria-describedby="hlt-decedentAcqDate-h"><p class="bq-calc-hint" id="hlt-decedentAcqDate-h">填了就依所得稅法第 14 條之 4 第 4 項合併計算持有期間；被繼承人在 2015 年 12 月 31 日以前取得的，不屬房地合一範圍。</p></div></div></div><fieldset class="bq-calc-field wide"><legend>是否符合自住房地優惠（400 萬元免稅、超過部分 10%）</legend><div class="bq-calc-choices"><label><input type="radio" name="selfUse" value="0" checked>不符合或不確定</label><label><input type="radio" name="selfUse" value="1">符合：本人、配偶或未成年子女設籍並居住連續滿 6 年，6 年內無出租營業，且 6 年內未用過</label></div></fieldset><div class="bq-calc-field wide"><label for="hlt-special">是否屬 5 年以下適用 20% 的情形</label><select id="hlt-special" name="special"><option value="">都不是</option><option value="involuntary">因財政部公告的調職、非自願離職或其他非自願性因素出售</option><option value="coop">以自有土地與營利事業合建，自土地取得日起 5 年內完成並銷售</option><option value="urban">參與都市更新或危老重建，完成後第一次移轉</option></select><p class="bq-calc-hint">只適用境內居住的個人，且持有 5 年以下。</p></div><div class="bq-calc-field wide"><label for="hlt-exempt">是否屬免稅土地</label><select id="hlt-exempt" name="exempt"><option value="">都不是</option><option value="farm">符合農業發展條例可申請不課徵土地增值稅的農業用地</option><option value="expropriated">被徵收或徵收前協議價購的土地</option><option value="reserved">尚未被徵收前移轉的公共設施保留地</option></select></div></div>
@@ -243,7 +244,7 @@
 </ul>
 <p>如果她符合自住條件，計算方式會不一樣，下面「自住 400 萬元免稅」一節會接著算。</p>
 
-<h2 id="sec-5">房地合一稅率是多少？持有期間稅率表</h2>
+<!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/taipei-skyline.webp" srcset="/assets/img/photo/taipei-skyline-720.webp 720w, /assets/img/photo/taipei-skyline.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="臺北市區的高樓與綠地" loading="lazy" decoding="async"><figcaption>臺北市區的高樓與綠地<span>圖片：Unsplash／@jcs_chen</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-5">房地合一稅率是多少？持有期間稅率表</h2>
 <p>房地合一稅率依所得稅法第14條之4第3項，按「持有期間」與「是否為境內居住者」決定。境內居住的個人：持有 2 年以內 45%，超過 2 年未逾 5 年 35%，超過 5 年未逾 10 年 20%，超過 10 年 15%；非境內居住的個人：持有 2 年以內 45%，超過 2 年 35%。另有 20% 與 10% 的例外稅率。</p>
 <table>
 <thead><tr><th>對象與情形</th><th>持有期間</th><th>稅率</th><th>依據（所得稅法第14條之4第3項）</th></tr></thead>
