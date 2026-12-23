@@ -97,8 +97,9 @@ def problems_of(d: dict) -> list[str]:
     srcs = [s for s in d["sources"] if str(s.get("url", "")).startswith("https://")]
     if not srcs:
         bad.append("沒有官方出處網址")
+    plain = H.unescape(body)
     for s in srcs:
-        if s["url"] not in body:
+        if H.unescape(s["url"]) not in plain:
             bad.append(f"參考資料沒列出出處 {s['url']}")
     if "案例" in body and "情境示意（假設）" not in body:
         bad.append("有案例但沒標「情境示意（假設）」")
@@ -285,6 +286,8 @@ def selftest() -> int:
         "壞連結": ({**good, "body": good_body.replace("/tools/", "/no-such-page-x")}, True),
         "禁用詞": ({**good, "title": good["title"] + "保證"}, True),
         "出處沒列": ({**good, "sources": [{"url": "https://www.mof.gov.tw/y"}]}, True),
+        "出處網址含 &amp; 應通過": ({**good, "body": good_body.replace("https://www.moi.gov.tw/x", "https://www.moi.gov.tw/x?a=1&amp;b=2"),
+                                  "sources": [{"url": "https://www.moi.gov.tw/x?a=1&b=2"}]}, False),
         "有 script": ({**good, "body": good_body + "<script>x</script>"}, True),
     }
     ok = True
