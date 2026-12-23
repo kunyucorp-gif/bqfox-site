@@ -313,7 +313,10 @@ def self_test(root: Path) -> bool:
         for rel in B.html_files(r):
             p = r / rel
             s = p.read_text(encoding="utf-8")
-            s2 = re.sub(r'<li[^>]*><a href="' + re.escape(B.clean_url(some)) + r'"[^>]*>.*?</a></li>', "", s)
+            # 拿掉所有連到樣本頁的連結（只留文字）：清單卡片之外，正文段落裡的連結也算互連
+            u = re.escape(B.clean_url(some))
+            s2 = re.sub(r'<li[^>]*><a href="' + u + r'"[^>]*>.*?</a></li>', "", s)
+            s2 = re.sub(r'<a href="(?:https://bqfox\.com)?' + u + r'(?:\.html)?(?:#[^"]*)?"[^>]*>(.*?)</a>', r"\1", s2, flags=re.S)
             if s2 != s:
                 p.write_text(s2, encoding="utf-8")
 

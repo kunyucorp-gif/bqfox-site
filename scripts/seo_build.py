@@ -326,7 +326,7 @@ def page_title(html: str) -> str:
 
 
 BADGE_TO_CAT = {
-    "公共設施保留地": "cat-public-reserved", "公設保留地": "cat-public-reserved", "土地權利": "cat-land-rights",
+    "公共設施保留地": "cat-public-reserved", "公設保留地": "cat-public-reserved", "土地權利": "cat-land-rights", "土地買賣": "cat-land-trade",
     "道路": "cat-road-land", "容積": "cat-floor-area-ratio", "重劃": "cat-rezoning-land",
     "三七五": "cat-tenancy-375", "持份": "cat-co-ownership", "持分": "cat-co-ownership",
     "公同共有": "cat-joint-ownership", "祭祀": "cat-ancestral-land", "繼承": "cat-inheritance",
