@@ -7,7 +7,7 @@ v3 升級重點(相對於 v2):
   ✅ SYS_PROMPT 重寫:加入 9 大強規範(GEO、案例、FAQ、字數)
   ✅ 字數從 1200-1500 提升到 3500-4000
   ✅ max_tokens 從 2500 提升到 6000
-  ✅ 必須包含實戰案例(化名)、FAQ 5 題、具體地名/數字
+  ✅ 假設情境（標「情境示意（假設）」）、FAQ 5 題、具體地名/數字
   ✅ 結尾金句、行家口吻、寶璣具體承諾(1–3 個工作天書面報價)
 
 v2 既有功能(完全保留):
@@ -879,7 +879,7 @@ def update_blog_index(cat_blog_id, article_id, title):
     content = content.replace(m.group(0), ul_head + new_body + ul_tail)
 
     # 更新該分類的「X 篇專業文章」計數
-    count_pattern = rf'(id="{re.escape(cat_blog_id)}".*?<p class="bq-cat-count">)(\d+)( 篇專業文章</p>)'
+    count_pattern = rf'(id="{re.escape(cat_blog_id)}".*?<p class="bq-cat-count">)(\d+)( 篇(?:專業)?文章</p>)'
     cm = re.search(count_pattern, content, re.DOTALL)
     if cm:
         old_count = int(cm.group(2))
@@ -996,18 +996,11 @@ def wrap_article(cat, title, body, article_id, desc=None):
   <div>
     <article class="art-body" role="main">{body}</article>
     <div class="art-cta">
-      <h3>有 {cat['name']} 相關問題?歡迎免費諮詢寶璣建設</h3>
-      <p>我們提供初次諮詢完全免費服務,由專業律師及地政士為您評估個案,提供適合您情況的處理建議。</p>
+      <h3>有{cat['name']}相關問題？歡迎與寶璣建設聯絡</h3>
+      <p>初次諮詢免費，律師與地政士全程陪同，1–3 個工作天內書面報價。</p>
       <div class="art-cta-btns">
-        <a href="../../index.html#contact" class="btn-g">傳送諮詢訊息</a>
-        <a href="tel:0222746789" class="btn-o">☎ 02-2274-6789</a>
-      </div>
-    </div>
-    <div class="related">
-      <h3>延伸閱讀</h3>
-      <div class="related-grid">
-        <div class="rel-card"><span class="rel-cat">{cat['name']}服務</span><h4>{cat['name']}專業服務說明</h4><a href="{cat['page']}">了解服務詳情 →</a></div>
-        <div class="rel-card"><span class="rel-cat">免費諮詢</span><h4>您的案件需要專業協助嗎?</h4><a href="../../index.html#contact">立即預約諮詢 →</a></div>
+        <a href="/#bqv4-contact" class="btn-g">傳送諮詢訊息</a>
+        <a href="tel:0222746789" class="btn-o">02-2274-6789</a>
       </div>
     </div>
   </div>
