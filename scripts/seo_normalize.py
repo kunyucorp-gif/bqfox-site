@@ -281,11 +281,31 @@ def put_ga(html: str) -> str:
 THEME_TAG = '<link rel="stylesheet" href="/assets/theme.css">'  # 2026-12-23 米白＋深綠改版
 
 
-def put_theme(html: str) -> str:
-    """主題樣式放在 </head> 前最後一個（要蓋過各頁 inline style）；重跑不重複。"""
+INLINE_CSS_PAGES = ("index.html", "pages/")  # 首頁與服務頁：樣式內嵌，省掉兩個阻斷首次顯示的請求（2026-12-23 PageSpeed）
+_CSS_CACHE: dict = {}
+
+
+from pathlib import Path
+
+
+def _css(name: str) -> str:
+    if name not in _CSS_CACHE:
+        _CSS_CACHE[name] = (Path(__file__).resolve().parent.parent / "assets" / name).read_text(encoding="utf-8").strip()
+    return _CSS_CACHE[name]
+
+
+def put_theme(html: str, rel: str = "") -> str:
+    """主題樣式放在 </head> 前最後一個（要蓋過各頁 inline style）；重跑不重複。
+    首頁與服務頁改為內嵌 style.css／theme.css（位置不變，所以疊放順序不變）。"""
+    html = re.sub(r'<!-- bq:css (?:style|theme) -->.*?<!-- /bq:css -->\n?', lambda m: '<link rel="stylesheet" href="/assets/style.css">' if 'bq:css style' in m.group(0) else "", html, flags=re.S)
     html = re.sub(r'<link rel="stylesheet" href="/assets/theme\.css[^"]*">\n?', "", html)
+    inline = rel == INLINE_CSS_PAGES[0] or rel.startswith(INLINE_CSS_PAGES[1])
+    if inline:
+        html = re.sub(r'<link rel="stylesheet" href="/?assets/style\.css">', lambda m: "<!-- bq:css style --><style>" + _css("style.css") + "</style><!-- /bq:css -->", html, count=1)
+        html = re.sub(r'<link rel="(?:preconnect|dns-prefetch)" href="https://fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\n?', "", html)
+    tag = ("<!-- bq:css theme --><style>" + _css("theme.css") + "</style><!-- /bq:css -->") if inline else THEME_TAG
     i = html.find("</head>")
-    return html if i < 0 else html[:i] + THEME_TAG + "\n" + html[i:]
+    return html if i < 0 else html[:i] + tag + "\n" + html[i:]
 
 
 
@@ -397,7 +417,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
               date_mod: str | None = None, n_articles: int = 0) -> str:
     html = strip_english_name(html)
     html = put_ga(html)
-    html = put_theme(html)
+    html = put_theme(html, rel)
     html = put_photos(html, rel, cat)
     html = add_mobile_nav(html)
     html = add_tools_link(html)
