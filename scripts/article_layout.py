@@ -23,7 +23,6 @@ NAV = """<nav class="nav" id="nav" role="navigation" aria-label="主要導覽">
     <div class="nav-logo-text"><strong>寶璣建設有限公司</strong></div>
   </a>
   <ul class="nav-menu" role="list">
-    <li class="nav-item"><a href="/#bqv4-about" class="nav-link">關於我們</a></li>
     <li class="nav-item"><a href="/#bqv4-services" class="nav-link">營業項目</a></li>
     <li class="nav-item"><a href="/blog/" class="nav-link active">知識專欄</a></li>
     <li class="nav-item"><a href="/#bqv4-contact" class="nav-link">聯絡我們</a></li>

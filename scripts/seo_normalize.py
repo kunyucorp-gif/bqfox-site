@@ -219,13 +219,12 @@ NAV_UL_STD = ('<ul class="nav-menu" role="list">\n'
     + '      </div>\n    </li>\n'
     '    <li class="nav-item"><a href="/blog/" class="nav-link">知識專欄</a></li>\n'
     '    <li class="nav-item"><a href="/tools/" class="nav-link">稅費計算機</a></li>\n'
-    '    <li class="nav-item"><a href="/#bqv4-about" class="nav-link">關於我們</a></li>\n'
     '    <li class="nav-item"><a href="/#bqv4-contact" class="nav-link">聯絡我們</a></li>\n  </ul>')
 MOB_STD = ('<div class="mob-menu" id="mobMenu" role="dialog" aria-label="選單">\n'
     '  <button class="mob-close" id="mobClose" aria-label="關閉選單">×</button>\n'
     '  <a href="/">首頁</a>\n  <a href="/blog/">知識專欄</a>\n  <a href="/tools/">稅費計算機</a>\n'
     '  <p class="mob-h">營業項目</p>\n' + "".join(f'  <a href="{h}" class="sub">{t}</a>\n' for h, t in SERVICES_STD)
-    + '  <a href="/#bqv4-about">關於我們</a>\n  <a href="/#bqv4-contact">聯絡我們</a>\n</div>')
+    + '  <a href="/#bqv4-contact">聯絡我們</a>\n</div>')
 FOOT_STD = ('<style id="bq-sitefoot-css">.mob-menu .mob-h{margin:1rem 0 .25rem;font-size:.9rem;color:#c9a24d;letter-spacing:.05em} .bq-sitefoot{background:#0a0a0a;color:#a8a29a;padding:3.5rem 1.5rem 2rem;border-top:1px solid #2a2824;font-size:1rem} .bq-sitefoot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 2.8fr;gap:3rem} .bq-sitefoot-name{font-family:\'Noto Serif TC\',serif;color:#c9a24d;font-size:1.2rem;margin:0 0 .75rem} .bq-sitefoot-brand p{line-height:1.9;margin:0 0 .75rem} .bq-sitefoot a{color:#d8d0c2;text-decoration:none} .bq-sitefoot a:hover{color:#c9a24d} .bq-sitefoot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem} .bq-sitefoot-h{color:#c9a24d;font-weight:600;margin:0 0 .75rem} .bq-sitefoot ul{list-style:none;margin:0;padding:0} .bq-sitefoot li a{display:inline-flex;align-items:center;min-height:44px} .bq-sitefoot-copy{max-width:1200px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid #2a2824;text-align:center;font-size:.9rem} @media(max-width:900px){.bq-sitefoot-wrap{grid-template-columns:1fr;gap:2rem}} @media(max-width:768px){.bq-sitefoot{padding-bottom:6rem}.bq-sitefoot-cols{grid-template-columns:1fr;gap:1.5rem}.bq-sitefoot ul{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}}</style>\n<footer class="bq-sitefoot" role="contentinfo">\n  <div class="bq-sitefoot-wrap">\n'
     '    <div class="bq-sitefoot-brand"><p class="bq-sitefoot-name">寶璣建設有限公司</p>'
     '<p>道路用地、持分土地、容積移轉、三七五租約、祭祀公業、公同共有、兩岸繼承等特殊土地買賣與代辦。</p>'

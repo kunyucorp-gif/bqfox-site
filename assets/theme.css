@@ -284,3 +284,20 @@ html body #bqv4-knowledge p { color: var(--s-on-dark) !important; }
 html body #bqv4-knowledge p a { color: var(--s-gold) !important; text-decoration: none !important; border-bottom: 1px solid rgba(233,200,150,.35); }
 html body .bqv4-form-sub { color: var(--s-muted) !important; }
 html body .bq-disclaimer, html body .bq-disclaimer strong { color: var(--s-muted) !important; }
+
+/* ── 服務頁主力介紹（2026-12-23 bq:service v2）────────────── */
+html body .page-main .bq-summary { background: #fff; border: 1px solid var(--s-line); border-top: 4px solid var(--s-copper); border-radius: 12px; padding: 1.4rem 1.6rem; margin: 0 0 1rem; }
+html body .page-main .bq-summary ul { margin: .6rem 0 .8rem 1.2rem; }
+html body .page-main .bq-summary li { margin: .35rem 0; line-height: 1.85; }
+html body .page-main .bq-summary p:last-child { margin: 0; padding-top: .7rem; border-top: 1px dashed var(--s-line); color: var(--s-muted); }
+html body .page-main .bq-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.2rem 0 .4rem; border: 1px solid var(--s-line); border-radius: 10px; background: #fff; }
+html body .page-main .bq-table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .98rem; }
+html body .page-main .bq-table-wrap th { background: var(--s-band); color: #fff; font-weight: 500; text-align: left; padding: .7rem .9rem; white-space: nowrap; }
+html body .page-main .bq-table-wrap td { padding: .7rem .9rem; border-top: 1px solid var(--s-line); vertical-align: top; line-height: 1.75; color: var(--s-text); }
+html body .page-main .bq-table-wrap tbody tr:nth-child(even) td { background: #faf8f4; }
+html body .page-main .bq-source { font-size: .9rem; color: var(--s-muted) !important; margin: .2rem 0 1.4rem; }
+html body .page-main .bq-law { background: #f4f1ea; border-left: 4px solid var(--s-copper); border-radius: 0 10px 10px 0; padding: 1rem 1.3rem; margin: 1.4rem 0; }
+html body .page-main .bq-law h4 { margin: 0 0 .45rem; font-size: 1.05rem; color: var(--s-copper-dk) !important; font-weight: 600; }
+html body .page-main .bq-law p { margin: 0; }
+html body .page-main .page-section ul { padding-left: 1.3rem; }
+html body .page-main .page-section li { margin: .35rem 0; line-height: 1.85; }
