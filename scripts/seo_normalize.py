@@ -334,7 +334,7 @@ def _fig(name: str) -> str:
 
 def _hero(name: str) -> str:
     return ('<!-- bq:photo --><img class="bq-hero-img" src="' + PHOTO_DIR + name + '-wide.webp" srcset="' + PHOTO_DIR + name
-            + '-720.webp 720w, ' + PHOTO_DIR + name + '-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->')
+            + '-720.webp 720w, ' + PHOTO_DIR + name + '-1080.webp 1080w, ' + PHOTO_DIR + name + '-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->')
 
 
 def put_photos(html: str, rel: str, cat: str | None) -> str:

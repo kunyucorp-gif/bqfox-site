@@ -271,9 +271,16 @@ html body .bq-mbar a:not(.line) { background: var(--s-copper) !important; color:
 
 /* ── 對比掃描修正 ───────────────────────────────────── */
 /* 首頁「土地知識與稅費試算」區塊是淺底：標籤改銅色、標題深色 */
-html body #bqv4-knowledge { background: var(--s-paper) !important; }
-html body #bqv4-knowledge .bqv4-eyebrow { color: var(--s-copper) !important; }
-html body #bqv4-home #bqv4-knowledge h2 { color: var(--s-ink) !important; }
-html body #bqv4-home #bqv4-knowledge h2 em { color: var(--s-copper) !important; }
+/* 首頁「先查用地、再算稅費」：與其他區塊同為深藍，卡片同服務卡 */
+html body #bqv4-knowledge { background: var(--s-band) !important; }
+html body #bqv4-knowledge .bqv4-eyebrow { color: var(--s-gold) !important; }
+html body #bqv4-home #bqv4-knowledge h2, html body #bqv4-knowledge h2 { color: #fff !important; }
+html body #bqv4-knowledge h2 em { color: var(--s-gold) !important; }
+html body #bqv4-knowledge a[style*="display:block"] { background: #12364a !important; border: 1px solid rgba(233,200,150,.14) !important; border-radius: 14px !important; color: var(--s-on-dark) !important; transition: border-color .2s, transform .2s; }
+html body #bqv4-knowledge a[style*="display:block"]:hover { border-color: var(--s-gold) !important; transform: translateY(-2px); }
+html body #bqv4-knowledge a[style*="display:block"] strong { color: var(--s-gold) !important; font-weight: 500 !important; }
+html body #bqv4-knowledge a[style*="display:block"] span { color: var(--s-on-dark) !important; }
+html body #bqv4-knowledge p { color: var(--s-on-dark) !important; }
+html body #bqv4-knowledge p a { color: var(--s-gold) !important; text-decoration: none !important; border-bottom: 1px solid rgba(233,200,150,.35); }
 html body .bqv4-form-sub { color: var(--s-muted) !important; }
 html body .bq-disclaimer, html body .bq-disclaimer strong { color: var(--s-muted) !important; }
