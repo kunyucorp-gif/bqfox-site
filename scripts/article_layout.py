@@ -90,7 +90,7 @@ FOOTER = """<footer class="bq-foot" role="contentinfo">
       <a href="/">回首頁</a>
     </div>
   </div>
-  <div class="bq-foot-bottom">© 2026 寶璣建設有限公司 保留所有權利</div>
+  <div class="bq-foot-bottom">© 2026 寶璣建設有限公司 保留所有權利　・　<a href="/privacy/">隱私權政策</a></div>
 </footer>
 <script src="/assets/main.js"></script>"""
 

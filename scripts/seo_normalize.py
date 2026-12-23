@@ -239,7 +239,7 @@ FOOT_STD = ('<style id="bq-sitefoot-css">.mob-menu .mob-h{margin:1rem 0 .25rem;f
     '<li><a href="/blog/articles/land-value-tax-2026-complete-guide">土地增值稅</a></li>'
     '<li><a href="/blog/articles/house-land-unified-tax-2026">房地合一稅</a></li></ul></div>\n'
     '      <div><p class="bq-sitefoot-h">相關政府與公益網站</p><ul>' + "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{t}</a></li>' for h, t in GOV_LINKS) + '</ul></div>\n'
-    '    </nav>\n  </div>\n  <p class="bq-sitefoot-copy">© 2026 寶璣建設有限公司 保留所有權利</p>\n</footer>')
+    '    </nav>\n  </div>\n  <p class="bq-sitefoot-copy">© 2026 寶璣建設有限公司 保留所有權利　・　<a href="/privacy/">隱私權政策</a></p>\n</footer>')
 
 
 def unify_chrome(html: str) -> str:
@@ -658,7 +658,7 @@ ABOUT = (
     "<p>寶璣建設有限公司（統一編號 94157953，新北市板橋區）專門處理特殊土地：道路用地、持分土地、公同共有、"
     "三七五租約、祭祀公業、重劃地與容積移轉。本文由寶璣建設編輯部整理，引用的法規附全國法規資料庫出處。</p>"
     "<p>文章是一般性說明；您的個案請與律師、地政士討論。寶璣建設初次諮詢免費，律師與地政士全程陪同，"
-    '5 個工作天內書面報價。<a href="/#bqv4-contact">聯絡我們</a></p></aside>\n'
+    '1–3 個工作天內書面報價。<a href="/#bqv4-contact">聯絡我們</a></p></aside>\n'
     + ABOUT_END
 )
 

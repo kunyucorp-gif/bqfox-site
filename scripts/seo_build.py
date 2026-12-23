@@ -395,6 +395,32 @@ def blog_index_lists(html: str, cats: dict[str, list[str]], titles: dict[str, st
                   card, html, flags=re.S)
 
 
+SVC_TOP_N = 12  # 服務頁「相關專業文章」列幾篇（依專欄分類順序，去重；標題用文章現在的標題）
+
+
+def svc_articles(rel: str, html: str, cats, service, titles) -> str:
+    """服務頁的相關文章區：由專欄分類產生（2026-12-23 起；舊的是手寫的農場式標題且有重複）。"""
+    url = "/" + rel[:-5]
+    cids = [c for c in cats if service.get(c) == url]
+    if not cids:
+        return html
+    picks: list[str] = []
+    for c in cids:
+        for a in cats[c]:
+            if a not in picks:
+                picks.append(a)
+    total = len(picks)
+    cards = "".join(
+        f'\n    <a href="{clean_url(a)}" class="bq-related-article">\n      <h4>{titles[a]}</h4>\n    </a>'
+        for a in picks[:SVC_TOP_N])
+    pat = re.compile(r'(<div style="display:grid;grid-template-columns:repeat\(auto-fit,minmax\(280px,1fr\)\);[^"]*">)(.*?)(\n    </div>\n    <div style="text-align:center;margin-top:3rem;">)', re.S)
+    if not pat.search(html):
+        return html
+    html = pat.sub(lambda m: m.group(1) + cards + m.group(3), html, count=1)
+    html = re.sub(r"親撰的 \d+ 篇專業文章", f"親撰的 {total} 篇專業文章", html, count=1)
+    return html
+
+
 def bigrams(s: str) -> set[str]:
     s = re.sub(r"[\s\W_]+", "", s)
     return {s[i: i + 2] for i in range(len(s) - 1)}
@@ -551,6 +577,8 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
             html = fix_markdown_bold(html)
         if rel == "blog/index.html":
             html = blog_index_lists(html, cats, titles)
+        if rel.startswith("pages/") and rel in live:
+            html = svc_articles(rel, html, cats, service, titles)
         if rel in rel_map:
             c = cat_of[rel]
             html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""), names.get(c, "")))

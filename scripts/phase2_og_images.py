@@ -68,7 +68,7 @@ COMMON_FOOTER = '''
 <!-- Footer bar with phone -->
 <g transform="translate(80, 530)">
   <text fill="#d4aa52" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="22" font-weight="500" letter-spacing="2">BAU QI CONSTRUCTION · 寶璣建設有限公司</text>
-  <text y="34" fill="#c4b594" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="19">新北市板橋區 · 深耕 10 年 · 律師與地政士全程陪同</text>
+  <text y="34" fill="#c4b594" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="19">新北市板橋區 · 負責人土地實務 20 年 · 律師與地政士全程陪同</text>
 </g>
 <g transform="translate(880, 530)">
   <rect x="0" y="0" width="240" height="62" rx="6" fill="#b8923a"/>
@@ -124,14 +124,14 @@ files.append(make_og(
     "og-home.svg",
     "台灣特殊土地全方位代辦",
     "道路用地・容積移轉・祭祀公業・持份土地・兩岸繼承",
-    "律師與地政士全程陪同 · 初次諮詢免費 · 5個工作天書面報價",
+    "律師與地政士全程陪同 · 初次諮詢免費 · 1–3 個工作天書面報價",
 ))
 
 files.append(make_og(
     "og-road-land.svg",
     "道路用地買賣",
     "全台高價收購 · 公設保留地 · 既成道路",
-    "建商直接收購 · 不經仲介層層剝皮 · 5日書面報價",
+    "建商直接收購 · 不經仲介層層剝皮 · 1–3 工作天書面報價",
     accent_tag="高價收購",
 ))
 
