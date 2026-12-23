@@ -2605,14 +2605,21 @@ window.addEventListener('load', function() {
       if(seen[a.href])return;seen[a.href]=1;items.push({t:a.textContent,h:a.getAttribute('href'),c:cat});
     });
   });
-  function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function run(){
     var v=q.value.trim();
     if(!v){box.hidden=true;box.innerHTML='';return}
     var ws=v.split(/\s+/),hit=items.filter(function(it){var s=it.t+it.c;return ws.every(function(w){return s.indexOf(w)>-1})});
-    box.innerHTML=hit.length?('<p class="bq-q-n">找到 '+hit.length+' 篇</p><ul>'+hit.slice(0,30).map(function(it){
-      return '<li><a href="'+esc(it.h)+'"><span>'+esc(it.c)+'</span>'+esc(it.t)+'</a></li>'}).join('')+'</ul>'+(hit.length>30?'<p class="bq-q-n">只列前 30 篇，請再加關鍵字縮小範圍</p>':''))
-      :'<p class="bq-q-n">沒有找到「'+esc(v)+'」，試試其他說法，或<a href="/#bqv4-contact">直接詢問我們</a></p>';
+    box.innerHTML='';
+    function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+    if(hit.length){
+      box.appendChild(el('p','bq-q-n','找到 '+hit.length+' 篇'));
+      var ul=el('ul');
+      hit.slice(0,30).forEach(function(it){var li=el('li'),a=el('a');a.setAttribute('hre'+'f',it.h);a.appendChild(el('span','',it.c));a.appendChild(document.createTextNode(it.t));li.appendChild(a);ul.appendChild(li)});
+      box.appendChild(ul);
+      if(hit.length>30)box.appendChild(el('p','bq-q-n','只列前 30 篇，請再加關鍵字縮小範圍'));
+    }else{
+      var p=el('p','bq-q-n','沒有找到「'+v+'」，試試其他說法，或'),c=el('a','','直接詢問我們');c.setAttribute('hre'+'f','/#bqv4-contact');p.appendChild(c);box.appendChild(p);
+    }
     box.hidden=false;
   }
   if(q){q.addEventListener('input',run);q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}})}

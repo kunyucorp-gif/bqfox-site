@@ -303,7 +303,8 @@ def put_theme(html: str, rel: str = "") -> str:
     inline = rel == INLINE_CSS_PAGES[0] or rel.startswith(INLINE_CSS_PAGES[1])
     if inline:
         html = re.sub(r'<link rel="stylesheet" href="/?assets/style\.css">', lambda m: "<!-- bq:css style --><style>" + _css("style.css") + "</style><!-- /bq:css -->", html, count=1)
-        html = re.sub(r'<link rel="(?:preconnect|dns-prefetch)" href="https://fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\n?', "", html)
+    # 全站已不載 Google Fonts（字型由 theme.css 統一），預先連線只會多開一條連線
+    html = re.sub(r'<link rel="(?:preconnect|dns-prefetch)" href="https://fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\n?', "", html)
     tag = ("<!-- bq:css theme --><style>" + _css("theme.css") + "</style><!-- /bq:css -->") if inline else THEME_TAG
     i = html.find("</head>")
     return html if i < 0 else html[:i] + tag + "\n" + html[i:]
