@@ -1,0 +1,86 @@
+{
+ "20261223-cbc-rate-hike-mortgage-easing-2026": {
+  "title": "央行升息半碼並放寬房貸管制：第二戶成數上限取消、餘屋貸款提高至4成",
+  "date": "2026-12-23",
+  "topic": "不動產貸款管制",
+  "description": "中央銀行2026年12月17日宣布升息0.125個百分點，並自12月18日起取消自然人第2戶房貸成數上限，公司法人、高價住宅、第3戶以上與餘屋貸款上限由3成調為4成，工業區閒置土地抵押貸款規定刪除。",
+  "sources": [
+   {
+    "name": "中央銀行〈中央銀行理監事聯席會議決議〉",
+    "url": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html"
+   }
+  ]
+ },
+ "20261223-house-land-tax-loss-filing-reminder": {
+  "title": "房地合一稅虧損也要申報：國稅局提醒過戶後30日內申報，逾期可處罰鍰",
+  "date": "2026-12-23",
+  "topic": "房地合一",
+  "description": "出售房地即使虧損，仍要申報房地合一所得稅。財政部北區國稅局提醒，應於完成移轉登記次日起30日內申報，未依限申報可處3,000元以上3萬元以下罰鍰。",
+  "sources": [
+   {
+    "name": "財政部北區國稅局〈出售房地即使虧損也別忘了申報房地合一所得稅〉",
+    "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=2bcf9991294545bcbf0558382a1b9864"
+   },
+   {
+    "name": "全國法規資料庫〈所得稅法第14條之5〉",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=14-5"
+   },
+   {
+    "name": "全國法規資料庫〈所得稅法第108條之2〉",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=108-2"
+   }
+  ]
+ },
+ "20261223-tainan-announced-land-value-2027": {
+  "title": "臺南市116年公告土地現值平均調升1.75％，新光三越新天地店蟬聯地王",
+  "date": "2026-12-23",
+  "topic": "土地稅",
+  "description": "臺南市116年公告土地現值全市平均調升1.75％，將於116年1月1日公告。地王仍是新光三越新天地店坐落土地，每平方公尺35萬4千元。本文整理各區調幅、對土地增值稅的影響與地主的查詢步驟。",
+  "sources": [
+   {
+    "name": "臺南市政府地政局〈臺南市116年公告土地現值出爐　平均調升1.75％　新光三越新天地店蟬連地王寶座！〉",
+    "url": "https://land.tainan.gov.tw/News_Content.aspx?n=29646&s=8852318"
+   },
+   {
+    "name": "全國法規資料庫〈平均地權條例第46條〉",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060009&flno=46"
+   }
+  ]
+ },
+ "20261223-new-taipei-2027-land-current-value": {
+  "title": "新北市116年公告土地現值上漲2.75%，公告地價未調整地價稅不增加",
+  "date": "2026-12-23",
+  "topic": "土地稅",
+  "description": "新北市116年公告土地現值將於1月1日公告，總額較115年上漲2.75%，影響土地移轉時的土地增值稅；116年公告地價沒有調整，地價稅不會因此增加。",
+  "sources": [
+   {
+    "name": "新北市政府地政局〈新北116年地價出爐 價格走揚全市現值上漲2.75%〉",
+    "url": "https://www.land.ntpc.gov.tw/News_Content.aspx?n=2&s=742311"
+   },
+   {
+    "name": "全國法規資料庫〈平均地權條例第46條〉",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0060009&flno=46"
+   },
+   {
+    "name": "全國法規資料庫〈土地稅法第30條〉",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340096&flno=30"
+   }
+  ]
+ },
+ "20261223-new-taipei-375-tenancy-renewal-2027": {
+  "title": "三七五租約新北445件年底到期，116年1月1日至2月15日受理續訂或收回",
+  "date": "2026-12-23",
+  "topic": "三七五租約",
+  "description": "新北市445件三七五耕地租約115年底屆滿，各區公所116年1月1日至2月15日受理續訂或收回申請；期限內雙方都沒申請的，區公所將逕為辦理租約註銷登記。本文整理時程、法條與申請步驟。",
+  "sources": [
+   {
+    "name": "新北市政府地政局〈新北445件三七五租約年底屆期　明年1月起受理續訂或收回申請〉",
+    "url": "https://www.land.ntpc.gov.tw/News_Content.aspx?n=2&s=742316"
+   },
+   {
+    "name": "全國法規資料庫《耕地三七五減租條例》",
+    "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060008"
+   }
+  ]
+ }
+}
