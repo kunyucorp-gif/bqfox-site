@@ -147,7 +147,7 @@ const LEGACY_FILE_REDIRECTS = {
   '/inh-06.html': '/blog/articles/inheritance-tax-savings-strategies.html',
 
   // ─── 其他舊 URL ───
-  '/what-is-road-land.html': '/pages/road-land.html',
+  '/what-is-road-land.html': '/blog/articles/what-is-road-land-complete.html',
 };
 
 // ============================================
