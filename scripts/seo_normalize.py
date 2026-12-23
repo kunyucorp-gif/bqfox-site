@@ -357,6 +357,18 @@ def _hero(name: str) -> str:
             + '-720.webp 720w, ' + PHOTO_DIR + name + '-1080.webp 1080w, ' + PHOTO_DIR + name + '-wide.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"><!-- /bq:photo -->')
 
 
+def put_preload(html: str) -> str:
+    """頁首大圖預先載入：放在 <meta charset> 後，讓手機不必等讀完內嵌樣式才發現圖片；重跑不重複。"""
+    html = re.sub(r"<!-- bq:preload -->.*?<!-- /bq:preload -->\n?", "", html, flags=re.S)
+    m = re.search(r'<img class="bq-hero-img" src="([^"]+)" srcset="([^"]+)" sizes="([^"]+)"[^>]*fetchpriority="high"', html)
+    c = re.search(r"<meta charset=[^>]*>", html, flags=re.I)
+    if not m or not c:
+        return html
+    tag = ('<!-- bq:preload --><link rel="preload" as="image" href="' + m.group(1) + '" imagesrcset="' + m.group(2)
+           + '" imagesizes="' + m.group(3) + '" fetchpriority="high"><!-- /bq:preload -->\n')
+    return html[:c.end()] + tag + html[c.end():]
+
+
 def put_photos(html: str, rel: str, cat: str | None) -> str:
     """頁首大圖＋內文配圖；重跑不重複（先拿掉舊的再放）。"""
     import zlib
@@ -419,6 +431,7 @@ def normalize(rel: str, html: str, *, cat: str | None = None, date_pub: str | No
     html = put_ga(html)
     html = put_theme(html, rel)
     html = put_photos(html, rel, cat)
+    html = put_preload(html)
     html = add_mobile_nav(html)
     html = add_tools_link(html)
     html = unify_chrome(html)
