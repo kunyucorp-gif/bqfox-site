@@ -1673,6 +1673,16 @@ html body .bqv4-contact-form input, html body .bqv4-contact-form select, html bo
   background: #fff !important; color: var(--s-ink) !important; border: 1px solid #cdd5d9 !important; border-radius: 8px !important;
 }
 html body .bqv4-contact-form input::placeholder, html body .bqv4-contact-form textarea::placeholder { color: #6f7d85 !important; }
+/* 白底表單卡：#bqv4-contact p 的淺色字（給深底用）權重較高，這裡用同樣的 id 蓋回深色（12/24 首頁表單副標看不到） */
+html body #bqv4-contact .bqv4-contact-form { border-top: 4px solid var(--s-copper) !important; padding-top: 2.6rem !important; }
+html body #bqv4-contact .bqv4-contact-form .bqv4-form-title { color: var(--s-ink) !important; font-weight: 600 !important; margin-bottom: .9rem !important; }
+html body #bqv4-contact .bqv4-contact-form .bqv4-form-title::after { content: "" !important; display: block !important; width: 48px !important; height: 2px !important; margin: .8rem auto 0 !important; background: var(--s-copper) !important; }
+html body #bqv4-contact .bqv4-contact-form .bqv4-form-sub {
+  color: var(--s-muted) !important; font-size: 1rem !important; font-weight: 400 !important; line-height: 1.8 !important;
+  max-width: 34em !important; margin: 0 auto 2rem auto !important; padding: .75rem 1rem !important;
+  background: #f4f1ec !important; border-radius: 8px !important;
+}
+html body #bqv4-contact .bqv4-contact-form .bqv4-form-label { font-weight: 500 !important; }
 html body .bqv4-contact-form input:focus, html body .bqv4-contact-form textarea:focus, html body .bqv4-contact-form select:focus {
   outline: 3px solid rgba(138,94,68,.3) !important; border-color: var(--s-copper) !important;
 }
