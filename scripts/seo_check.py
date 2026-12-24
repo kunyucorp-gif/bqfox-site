@@ -181,6 +181,13 @@ def check(root: Path) -> list[str]:
         html = B.read(root, rel)
         if "BreadcrumbList" not in html:
             errs.append(f"結構化資料：{rel} 沒有麵包屑")
+        # 麵包屑中間層沒有 item，Google 判為無效項目（2026-12-24 GSC 導覽標記 11 筆無效）
+        for blk in re.findall(r'"BreadcrumbList".*?"itemListElement"\s*:\s*\[(.*?)\]\s*\}', html, re.S):
+            els = re.findall(r'\{[^{}]*"ListItem"[^{}]*\}', blk)
+            for el in els[:-1]:
+                if '"item"' not in el:
+                    errs.append(f"結構化資料：{rel} 麵包屑中間層缺 item")
+                    break
         pub, mod = B.page_dates(html)
         if not mod:
             errs.append(f"結構化資料：{rel} 沒有 dateModified")
@@ -336,6 +343,10 @@ def self_test(root: Path) -> bool:
         p = r / some
         p.write_text(p.read_text(encoding="utf-8").replace("BreadcrumbList", "Thing"), encoding="utf-8")
 
+    def crumb_no_item(r):
+        p = r / some
+        p.write_text(re.sub(r'("position":\s*2,\s*"name":\s*"[^"]*"),\s*"item":\s*"[^"]*"', r"\1", p.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+
     def chain(r):
         p = r / "_redirects"
         p.write_text(p.read_text(encoding="utf-8") + "/zz-old /pages/road-land.html 301\n", encoding="utf-8")
@@ -421,6 +432,7 @@ def self_test(root: Path) -> bool:
         ("站內 .html 連結", html_link, "會被轉址"),
         ("拿掉延伸閱讀連結", no_related, "互連："),
         ("拿掉麵包屑", no_crumb, "沒有麵包屑"),
+        ("麵包屑中間層缺 item", crumb_no_item, "麵包屑中間層缺 item"),
         ("拿掉 GA4", no_ga, "GA4："),
         ("轉址鏈", chain, "轉址鏈"),
         ("canonical 帶 .html", bad_canonical, "canonical："),
