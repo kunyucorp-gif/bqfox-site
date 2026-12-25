@@ -150,6 +150,16 @@ def worker_tables(root: Path) -> list[tuple[str, str]]:
 # 不在 _worker.js 裡、後來查到的錯網址 → 正確頁（不帶 .html）
 EXTRA_REDIRECTS = {
     "/blog/articles/road-land-existing-road-rights": "/blog/articles/existing-road-landowner-rights",
+    # 2026-12-25 GSC「找不到網頁 (404)」：外部連結截斷的網址
+    "/blog/articles/low-price-offe": "/blog/articles/low-price-offer-fraud-warning",
+    "/blog/articles/partial-land-s": "/blog/articles/partial-land-sale-complete-guide",
+    # 2026-12-25 GSC：舊文章原本落到 /f/* 收尾規則（只到 /blog/），改指主題相同的文章
+    "/f/持分土地要怎麼定價？影響價格的關鍵因素一次看": "/blog/articles/co-ownership-pricing",
+    "/f/未徵收道路用地該怎麼辦？三大解法教你合法自保，避免權益受損！": "/blog/articles/unacquired-road-land-solutions",
+    "/首頁/f/道路用地節稅全攻略》地政專家教你「合法免繳土增稅」的3大關鍵7個實戰案例": "/blog/articles/auto-20261121-00",
+    "/f/持分土地好脫手嗎": "/blog/articles/partial-land-hard-to-sell-solutions",
+    "/f/土地買賣注意事項全解析：承買人必看的完整指南": "/blog/articles/land-sale-process",
+    "/首頁/f/家族共有土地如何避免紛爭？專家傳授-5-個協商技巧": "/blog/articles/co-ownership-partition-guide",
 }
 
 
