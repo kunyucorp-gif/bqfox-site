@@ -200,10 +200,10 @@ def add_tools_link(html: str) -> str:
 
 
 # ── 全站統一頁首選單、手機選單、頁尾（2026-12-22 寶璣：頁首頁尾優化）──
-SERVICES_STD = [
+SERVICES_STD = [  # 2026-12-29：「祭祀公業」改「祭祀公業土地」——選單 300 多頁都用裸詞「祭祀公業」連服務頁，GSC「祭祀公業」主頁與服務頁各排 11.1／11.8 互搶；裸詞讓給 ancestral-land-complete-manual
     ("/pages/road-land", "道路用地買賣"), ("/pages/co-ownership", "持分土地買賣"),
     ("/pages/floor-area-ratio", "容積移轉代辦"), ("/pages/tenancy-375", "三七五租約解約"),
-    ("/pages/ancestral-land", "祭祀公業"), ("/pages/joint-ownership", "公同共有處理"),
+    ("/pages/ancestral-land", "祭祀公業土地"), ("/pages/joint-ownership", "公同共有處理"),
     ("/pages/cross-strait-inheritance", "兩岸三地繼承"), ("/pages/rezoning-land", "重劃地買賣"),
 ]
 GOV_LINKS = [
