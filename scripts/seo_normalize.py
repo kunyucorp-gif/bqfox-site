@@ -773,7 +773,29 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("ancestral-land-complete-manual", ["祭祀公業"]),
     ("rezoning-land-complete-buyers-guide", ["重劃地"]),
     ("land-owner-lookup-guide", ["土地所有權人查詢"]),
+    # 2026-12-28：使用分區與常見名詞專頁（全站提到很多次、連入卻很少；排在大詞之後，HUB_MAX 先讓給大詞）
+    ("slope-land-conservation-zone", ["山坡地保育區"]),
+    ("general-agricultural-zone", ["一般農業區"]),
+    ("special-agricultural-zone", ["特定農業區"]),
+    ("special-use-zone", ["特定專用區"]),
+    ("residential-zone", ["住宅區"]),
+    ("commercial-zone", ["商業區"]),
+    ("protection-zone", ["保護區"]),
+    ("scenic-zone", ["風景區"]),
+    ("urban-renewal-landowner", ["都市更新"]),
+    ("non-urban-land-use-change", ["變更編定"]),
+    ("odd-lot-land", ["畸零地"]),
+    ("advance-notice-registration", ["預告登記"]),
+    ("statutory-open-space", ["法定空地"]),
+    ("private-access-road", ["私設通路"]),
 ]
+# 詞前面緊接這些字時不連：意思不同（自然保護區、國家風景區）或是「第一種住宅區」這類細分名稱
+HUB_PREV_DENY = {
+    "保護區": re.compile(r"(?:自然|動物|沿海|水量|水源|野生|生態|海洋|國家|森林|景觀|地質|資源|漁業)$"),
+    "風景區": re.compile(r"(?:國家|觀光|特定)$"),
+    "住宅區": re.compile(r"種$"),
+    "商業區": re.compile(r"種$"),
+}
 HUB_MAX = 4
 _SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "nav", "script", "style",
               "button", "figcaption", "th", "strong", "b", "code"}
@@ -819,7 +841,8 @@ def put_hub_links(rel: str, html: str) -> str:
             if any(x in _SKIP_TAGS for x in stack) or not any(x in _OK_TAGS for x in stack):
                 continue
             hits = sorted((mm.start(), w) for w in terms for mm in re.finditer(re.escape(w), seg))
-            hits = [(j, w) for j, w in hits if not _LAW_NAME.match(seg[j + len(w):])]
+            hits = [(j, w) for j, w in hits if not _LAW_NAME.match(seg[j + len(w):])
+                    and not (w in HUB_PREV_DENY and HUB_PREV_DENY[w].search(seg[:j]))]
             if not hits:
                 continue
             j, w = hits[0]
