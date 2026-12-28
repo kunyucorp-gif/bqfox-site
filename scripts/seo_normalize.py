@@ -814,6 +814,12 @@ def put_hub_links(rel: str, html: str) -> str:
     if b < 0:
         return html
     body = html[a:b]
+    # 先拿掉上一次建置加的自動連結再重新分配：上限 HUB_MAX 才是「每頁總數」，建置跑幾次結果都一樣
+    # （2026-12-28 以前只算單次新加的數量，連跑三次的頁面疊到 13 個）
+    # 只拿掉本函式自己產生的（承接頁＋該頁的錨點詞）；手寫的 class="bq-hub" 連結（例：既成道路→existing-road-definition）不動
+    _own = {(h, w) for h, ws in HUBS for w in ws}
+    body = re.sub(r'<a href="/blog/articles/([^"]+)" class="bq-hub">([^<]*)</a>',
+                  lambda mm: mm.group(2) if (mm.group(1), mm.group(2)) in _own else mm.group(0), body)
     added = 0
     for hub, terms in HUBS:
         if added >= HUB_MAX:
