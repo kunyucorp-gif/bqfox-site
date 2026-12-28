@@ -765,7 +765,10 @@ def put_about(html: str) -> str:
 HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("what-is-road-land-complete", ["道路用地"]),
     ("public-facility-reserved-land-guide", ["公共設施保留地", "公設保留地"]),
-    ("existing-road-landowner-rights", ["既成道路"]),
+    # 2026-12-29：「既成道路」改連 12/27 新建的定義主頁（全站手寫連結已改連它，自動連結原本還連地主權利頁＝訊號打架）；
+    # 地主權利頁改承接自己的詞，排在前面，讓「既成道路地主」先比對到長詞
+    ("existing-road-landowner-rights", ["既成道路地主", "公用地役關係"]),
+    ("existing-road-definition", ["既成道路"]),
     # 2026-12-28：道路群（規範一之五之二：道路用地群最優先），排在既成道路之後
     ("designated-building-line", ["建築線"]),
     ("road-types-distinction", ["計畫道路"]),
