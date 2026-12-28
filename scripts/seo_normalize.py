@@ -766,6 +766,10 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("what-is-road-land-complete", ["道路用地"]),
     ("public-facility-reserved-land-guide", ["公共設施保留地", "公設保留地"]),
     ("existing-road-landowner-rights", ["既成道路"]),
+    # 2026-12-28：道路群（規範一之五之二：道路用地群最優先），排在既成道路之後
+    ("designated-building-line", ["建築線"]),
+    ("road-types-distinction", ["計畫道路"]),
+    ("existing-lane-guide", ["現有巷道", "既成巷道"]),
     ("what-is-floor-area-transfer", ["容積移轉"]),
     ("partial-land-sale-complete-guide", ["持分土地"]),
     ("co-vs-joint-ownership-distinction", ["公同共有"]),
@@ -795,6 +799,10 @@ HUB_PREV_DENY = {
     "風景區": re.compile(r"(?:國家|觀光|特定)$"),
     "住宅區": re.compile(r"種$"),
     "商業區": re.compile(r"種$"),
+}
+# 詞後面緊接這些字時不連（法規名稱裡有括號，_LAW_NAME 抓不到）
+HUB_NEXT_DENY = {
+    "建築線": re.compile(r"^指(?:示|定)(?:（定）)?(?:辦法|規則|作業)"),
 }
 HUB_MAX = 4
 _SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "nav", "script", "style",
@@ -848,7 +856,8 @@ def put_hub_links(rel: str, html: str) -> str:
                 continue
             hits = sorted((mm.start(), w) for w in terms for mm in re.finditer(re.escape(w), seg))
             hits = [(j, w) for j, w in hits if not _LAW_NAME.match(seg[j + len(w):])
-                    and not (w in HUB_PREV_DENY and HUB_PREV_DENY[w].search(seg[:j]))]
+                    and not (w in HUB_PREV_DENY and HUB_PREV_DENY[w].search(seg[:j]))
+                    and not (w in HUB_NEXT_DENY and HUB_NEXT_DENY[w].match(seg[j + len(w):]))]
             if not hits:
                 continue
             j, w = hits[0]
