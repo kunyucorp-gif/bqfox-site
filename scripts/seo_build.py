@@ -160,6 +160,13 @@ EXTRA_REDIRECTS = {
     "/f/持分土地好脫手嗎": "/blog/articles/partial-land-hard-to-sell-solutions",
     "/f/土地買賣注意事項全解析：承買人必看的完整指南": "/blog/articles/land-sale-process",
     "/首頁/f/家族共有土地如何避免紛爭？專家傳授-5-個協商技巧": "/blog/articles/co-ownership-partition-guide",
+    # 2026-12-29 GSC 404 清單再查：仍落到 /f/* 收尾（只到 /blog/）的 3 篇，改指主題相同的頁
+    "/f/如何避免兩岸繼承官司？實務經驗分享": "/pages/cross-strait-inheritance",
+    "/首頁/f/如何避免兩岸繼承官司？實務經驗分享": "/pages/cross-strait-inheritance",
+    "/f/地籍清理條例施行前未經民政機關備查之神明會土地，如逾公告之申報期間無人申報，會如何處理？": "/blog/articles/shrine-association-land-trading",
+    "/首頁/f/地籍清理條例施行前未經民政機關備查之神明會土地，如逾公告之申報期間無人申報，會如何處理？": "/blog/articles/shrine-association-land-trading",
+    "/f/農地買賣也有詐！如何避免成為非法交易的代罪羔羊": "/blog/articles/partial-land-scam-7-patterns-alert",
+    "/首頁/f/農地買賣也有詐！如何避免成為非法交易的代罪羔羊": "/blog/articles/partial-land-scam-7-patterns-alert",
 }
 
 
