@@ -50,7 +50,7 @@ const EXACT_REDIRECTS = {
   '/各種持份土地買賣': '/pages/co-ownership.html',
   '/重劃地買賣': '/pages/rezoning-land.html',
   '/兩岸三地繼承': '/pages/cross-strait-inheritance.html',
-  '/日據繼承': '/pages/cross-strait-inheritance.html',
+  '/日據繼承': '/blog/articles/japanese-era-inheritance.html',
   '/浮覆地復權': '/blog/articles/river-channel-land.html',
   '/未辦繼承': '/blog/articles/inheritance-land-73-forced-sale.html',
   '/未辦繼承處理': '/blog/articles/inheritance-land-73-forced-sale.html',
