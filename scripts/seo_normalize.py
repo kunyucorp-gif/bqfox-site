@@ -767,8 +767,9 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("public-facility-reserved-land-guide", ["公共設施保留地", "公設保留地"]),
     # 2026-12-29：「既成道路」改連 12/27 新建的定義主頁（全站手寫連結已改連它，自動連結原本還連地主權利頁＝訊號打架）；
     # 地主權利頁改承接自己的詞，排在前面，讓「既成道路地主」先比對到長詞
-    ("existing-road-landowner-rights", ["既成道路地主", "公用地役關係"]),
-    ("existing-road-definition", ["既成道路"]),
+    ("existing-road-landowner-rights", ["既成道路地主"]),
+    # 2026-12-30：「公用地役關係」改連定義主頁（定義、與不動產役權差別、釋字第 400／255 號、要件、補償、廢止都在那一頁；地主權利頁只講地主能做什麼）
+    ("existing-road-definition", ["既成道路", "公用地役關係"]),
     # 2026-12-28：道路群（規範一之五之二：道路用地群最優先），排在既成道路之後
     ("designated-building-line", ["建築線"]),
     # 2026-12-30：「計畫道路」改連新建的計畫道路承接頁 planned-road-guide（比較頁 road-types-distinction 只留「差在哪」）
@@ -798,7 +799,7 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("private-access-road", ["私設通路"]),
 ]
 # 已改連別頁的舊配對（承接頁, 錨點詞）：建置時仍拿掉它們之前加的自動連結，再依 HUBS 重新分配
-HUB_RETIRED = {("road-types-distinction", "計畫道路")}
+HUB_RETIRED = {("road-types-distinction", "計畫道路"), ("existing-road-landowner-rights", "公用地役關係")}
 # 詞前面緊接這些字時不連：意思不同（自然保護區、國家風景區）或是「第一種住宅區」這類細分名稱
 HUB_PREV_DENY = {
     "保護區": re.compile(r"(?:自然|動物|沿海|水量|水源|野生|生態|海洋|國家|森林|景觀|地質|資源|漁業)$"),
