@@ -771,7 +771,8 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("existing-road-definition", ["既成道路"]),
     # 2026-12-28：道路群（規範一之五之二：道路用地群最優先），排在既成道路之後
     ("designated-building-line", ["建築線"]),
-    ("road-types-distinction", ["計畫道路"]),
+    # 2026-12-30：「計畫道路」改連新建的計畫道路承接頁 planned-road-guide（比較頁 road-types-distinction 只留「差在哪」）
+    ("planned-road-guide", ["計畫道路"]),
     ("existing-lane-guide", ["現有巷道", "既成巷道"]),
     ("what-is-floor-area-transfer", ["容積移轉"]),
     ("partial-land-sale-complete-guide", ["持分土地"]),
@@ -796,6 +797,8 @@ HUBS = [  # (承接頁, 錨點詞（長的在前）)
     ("statutory-open-space", ["法定空地"]),
     ("private-access-road", ["私設通路"]),
 ]
+# 已改連別頁的舊配對（承接頁, 錨點詞）：建置時仍拿掉它們之前加的自動連結，再依 HUBS 重新分配
+HUB_RETIRED = {("road-types-distinction", "計畫道路")}
 # 詞前面緊接這些字時不連：意思不同（自然保護區、國家風景區）或是「第一種住宅區」這類細分名稱
 HUB_PREV_DENY = {
     "保護區": re.compile(r"(?:自然|動物|沿海|水量|水源|野生|生態|海洋|國家|森林|景觀|地質|資源|漁業)$"),
@@ -829,6 +832,7 @@ def put_hub_links(rel: str, html: str) -> str:
     # （2026-12-28 以前只算單次新加的數量，連跑三次的頁面疊到 13 個）
     # 只拿掉本函式自己產生的（承接頁＋該頁的錨點詞）；手寫的 class="bq-hub" 連結（例：既成道路→existing-road-definition）不動
     _own = {(h, w) for h, ws in HUBS for w in ws}
+    _own |= HUB_RETIRED  # 改連別頁的舊配對，也要拿掉上一次建置留下的連結
     body = re.sub(r'<a href="/blog/articles/([^"]+)" class="bq-hub">([^<]*)</a>',
                   lambda mm: mm.group(2) if (mm.group(1), mm.group(2)) in _own else mm.group(0), body)
     added = 0
