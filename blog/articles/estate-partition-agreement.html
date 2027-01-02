@@ -305,6 +305,22 @@
 </ul>
 <p>先辦公同共有登記後，各繼承人對遺產的權利及於全部、沒有個別持分，處分要依土地法第34條之1或全體同意，公同共有的權利限制與轉為分別共有的方法，可參考<a href="/blog/articles/joint-ownership-inheritance-complete-guide">公同共有繼承</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-9">常見錯誤與風險</h2>
 <ul>
 <li><strong>漏列繼承人：</strong>沒有查清代位繼承（民法第1140條）或繼承人在分割前死亡的再轉繼承，協議書少一人簽名就無法登記，已登記的也可能被請求回復（民法第1146條）。</li>

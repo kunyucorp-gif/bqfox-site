@@ -197,6 +197,22 @@
 <p>代入公式：G＝200 ×（1－2 × 0.15）×（1－0.1）＝200 × 0.7 × 0.9＝126平方公尺。面積從200平方公尺變成126平方公尺，但單價是原來的2倍，換算價值是原來的1.26倍。這就是重劃「面積變少、地價上漲」的道理：負擔的土地拿去開闢道路、公園，以及折價抵付工程與重劃費用，留下的土地因公共設施完備而增值。</p>
 <p>同一條公式也說明為什麼分回好位置的地主負擔較重：A 越大，A×B 越大，扣掉的面積越多。重劃負擔與抵費地的來龍去脈，可參考<a href="/blog/articles/auto-20260531-02">市地重劃後土地減少的原因與抵費地規定</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <!-- bq:fig --><figure class="bq-fig"><img src="/assets/img/photo/new-lots.webp" srcset="/assets/img/photo/new-lots-720.webp 720w, /assets/img/photo/new-lots.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" width="1200" height="800" alt="新開發區已劃設的建築用地" loading="lazy" decoding="async"><figcaption>新開發區已劃設的建築用地<span>圖片：Unsplash／@photoken123</span></figcaption></figure><!-- /bq:fig --><h2 id="sec-5">分多分少，差額地價怎麼找補？</h2>
 <p>重劃後實際分到的面積很少剛好等於應分配面積，差額依市地重劃實施辦法第52條與第53條，以評定重劃後地價找補，共有 3 種：分多的繳納差額地價、分少的領取差額地價、應分配面積未達最小分配面積標準二分之一而不能分配土地的，改發現金補償。</p>
 <table>

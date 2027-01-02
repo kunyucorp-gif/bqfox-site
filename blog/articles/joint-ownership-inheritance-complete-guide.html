@@ -226,6 +226,22 @@
 <p>依民法第828條第2項準用第826條之1，共有人間關於使用、管理的約定或多數決決定，登記後對受讓人具有效力。家族若對使用方式有共識，可以考慮辦理登記。公同共有土地的出售程序，可參考<a href="/blog/articles/joint-ownership-single-owner-sale">公同共有土地買賣與多數決出售</a>；未分割前想以土地設定抵押借款，可參考<a href="/blog/articles/auto-20261001-05">公同共有遺產設定抵押的條件</a>。</p>
 <p>債務方面，民法第1148條第2項規定繼承人對被繼承人的債務，以因繼承所得遺產為限負清償責任；第1153條規定以所得遺產為限負連帶責任，繼承人相互間原則按應繼分比例負擔。公同共有期間的地價稅由誰繳、怎麼分擔，可參考<a href="/blog/articles/auto-20260721-05">公同共有土地的地價稅由誰繳</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">公同共有怎麼轉成分別共有或單獨所有？</h2>
 <p>公同共有要轉成分別共有或單獨所有，有三種方法：全體繼承人同意辦分別共有登記、全體繼承人協議分割遺產，或由任何一位繼承人依民法第1164條向法院請求裁判分割。前兩種需要全體同意，第三種不需要，但要經家事調解與訴訟程序。</p>
 <ol>

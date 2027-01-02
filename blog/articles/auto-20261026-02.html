@@ -208,6 +208,22 @@
 
 <p>重劃後面積減少的原因與抵費地的規定，可參考<a href="/blog/articles/auto-20260531-02">市地重劃後土地減少與抵費地的說明</a>。稅額的實際計算，以稅捐稽徵機關核定為準。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-share" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地持分面積、坪數與公告現值換算</h3>
+<p class="bq-calc-lead">填面積和持分，換算成您實際擁有的面積、坪數、甲分；再填公告土地現值，可以一起算出總額。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺，選填）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div></div>
+<button type="submit">換算我的面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 817 條、第 818 條（應有部分）。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-8">常見錯誤與風險</h2>
 <ul>
 <li><strong>以為地號變更要自己去申請登記：</strong>重劃後的權利變更登記，由主管機關送資料、登記機關逕為辦理；地主要做的是核對、異議與換領書狀。</li>

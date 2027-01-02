@@ -274,6 +274,25 @@
 
 <div class="callout"><strong>情境示意（假設）：</strong>林先生繼承父親一筆都市計畫道路用地，兩側都是住宅區。他查謄本時發現，道路用地的公告現值和兩側住宅區的區段地價相近，原本以為「道路用地只值很低的公告現值」的想法並不成立。接著他依序確認三件事：這筆地是不是公共設施保留地（影響遺產稅與土地增值稅是否免徵）、能不能作為容積移轉送出基地（影響換算），以及要不要參加公有土地交換（要看持有年限與占用情形）。這是說明用的假設情境，並非真實案例。</div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">道路用地公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">政府徵收道路用地，是按公告現值補償嗎？</h2>
 <p>不是。政府徵收道路用地的地價補償，依土地徵收條例第30條，按照徵收當期的市價補償；都市計畫區內的公共設施保留地，按毗鄰非公共設施保留地的平均市價補償，市價由地價評議委員會評定。土地徵收條例第1條第3項規定，其他法律有關徵收補償標準與該條例牴觸者，優先適用該條例。</p>
 <p>都市計畫法第49條仍寫著「以徵收當期毗鄰非公共設施保留地之平均公告土地現值為準，必要時得加成補償」，平均地權條例第46條也寫著公告現值是補償徵收土地地價的依據；但現行徵收補償以土地徵收條例的市價規定優先適用。另外，土地徵收條例第11條規定，需用土地人申請徵收前，原則上應先依市價與所有權人協議價購。徵收程序與異議方式可參考<a href="/blog/articles/auto-20260521-00">道路用地徵收補償的說明</a>。</p>

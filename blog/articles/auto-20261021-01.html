@@ -130,6 +130,23 @@
 
 <p>申請之前，送出基地要先符合資格。哪些土地能當送出基地、接受基地有哪些條件，可參考<a href="/blog/articles/floor-area-transfer-conditions">容積移轉條件：送出與接受基地的要件</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">容積移轉申請要準備哪些文件？</h2>
 <p>容積移轉申請要準備的文件，依都市計畫容積移轉實施辦法第16條第1項共有7款：申請書、申請人身分證明文件影本（法人為法人登記證明文件影本）、送出基地所有權人及權利關係人同意書或公有土地管理機關同意文件、送出基地及接受基地土地登記簿謄本或電子謄本、雙方土地所有權狀影本、公有土地設定地上權契約，以及主管機關認為必要的其他文件。</p>
 

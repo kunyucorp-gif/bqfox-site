@@ -228,6 +228,23 @@
 
 
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">移入容積怎麼換算？可以自己試算嗎？</h2>
 <p>可以自己試算。依實施辦法第9條，接受基地可移入的容積，是送出基地面積乘上「申請當期送出基地公告土地現值除以接受基地公告土地現值」的比值，再乘上接受基地的容積率。所以同一筆道路用地，移到公告現值越高的接受基地，能換到的容積越少；移到公告現值較低的接受基地，換到的容積較多。</p>
 <p>回到吳女士的例子：假設她的道路用地面積 100 平方公尺，申請當期公告現值每平方公尺 60,000 元；某接受基地公告現值每平方公尺 120,000 元、容積率百分之二百二十五（皆為假設數字）。可移入容積 ＝ 100 × （60,000 ÷ 120,000） × 2.25 ＝ 112.5 平方公尺。這是可移入的容積樓地板面積，還不是她能拿到的價款；價款要看建商對這些容積的出價、扣除稅費與代辦費用後才知道。</p>

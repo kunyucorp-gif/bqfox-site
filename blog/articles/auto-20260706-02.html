@@ -161,6 +161,22 @@
 
 <div class="bq-law"><h4>法規提醒：禁止移轉要「公告」才生效，而且全部期間合計不超過一年六個月</h4><p>平均地權條例第59條第1項、第2項規定，重劃地區選定後，直轄市或縣（市）政府得報經上級主管機關核定，公告禁止或限制土地移轉、分割或設定負擔，期間不得超過一年六個月。市地重劃實施辦法第11條第2項說明，各項禁止或限制不論分別或同時公告，全部期間合計不得超過一年六個月。白話說：看到「重劃」二字不代表不能賣，要以登記簿加註與公告的起訖日為準。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">禁止期間簽的買賣契約有效嗎？能不能先付款等過戶？</h2>
 <p>禁止期間簽的買賣契約，不因禁止移轉而當然無效。第59條禁止的是移轉、分割、設定負擔的登記行為；買賣契約是債權行為。民法第246條第1項規定，以不能之給付為契約標的者無效，但其不能情形可以除去，而當事人訂約時並預期於不能之情形除去後為給付者，契約仍為有效。禁止期間有一年六個月上限，屬於可以除去的情形。</p>
 <p>不過，「契約有效」不等於「交易安全」。禁止期間內買方付了大部分價金卻無法登記，在登記完成前，買方取得的只是請求出賣人移轉所有權的債權（民法第348條第1項），而不是所有權。這段期間如果出賣人另行處分、被債權人查封，或出賣人過世由繼承人繼承（繼承登記不受禁止），買方的處境就複雜了。</p>

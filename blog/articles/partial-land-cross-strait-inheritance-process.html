@@ -163,6 +163,22 @@
 <h3>如果繼承人本國不互惠，怎麼辦？</h3>
 <p>土地法第18條是取得土地權利的前提，不互惠時，地政機關可能無法把土地登記到該外籍繼承人名下。這不代表他失去繼承權——他在民法上仍是繼承人，只是取得「土地」這種財產會受限制。實務上常見的處理，是全體繼承人協議分割，由可以取得土地的繼承人取得土地、以金錢補償外籍繼承人，或共同出售後分配價金；具體可行的方式，請在協議前先向地政機關與律師確認。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">哪些土地外國人繼承後，要在 3 年內賣給本國人？</h2>
 <p>外國人繼承後要在 3 年內賣給本國人的，是土地法第17條第1項所列的 7 類土地：林地、漁地、狩獵地、鹽地、礦地、水源地、要塞軍備區域及領域邊境之土地。第2項規定這 7 類土地的移轉不包括因繼承而取得，但應於辦理繼承登記完畢之日起 3 年內出售與本國人；逾期未出售者，由直轄市、縣（市）地政機關移請國有財產局（現為國有財產署）辦理公開標售。</p>
 <p>內政部〈外國人在我國取得土地權利作業要點〉第3點也重申：外國人因繼承而取得土地法第17條第1項各款之土地，應於辦理繼承登記完畢之日起 3 年內，將該土地權利出售與本國人，逾期未出售者依第17條第2項處理。標售程序依第17條第2項準用第73條之1的相關規定，第73條之1第3項規定標售前應公告 3 個月，繼承人、合法使用人或其他共有人就其使用範圍依序有優先購買權。</p>

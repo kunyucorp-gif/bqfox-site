@@ -150,6 +150,23 @@
 
 <div class="bq-law"><h4>法規提醒：容積代金只能拿去買同一主要計畫區的公設保留地</h4><p>都市計畫容積移轉實施辦法第9條之1第2項規定，代金的用途應專款專用於取得與接受基地同一主要計畫區之第6條第1項第3款土地（私有都市計畫公共設施保留地）；第3項規定，接受基地同一主要計畫區內沒有這類土地可供取得者，不得以代金方式申請移入容積。白話說，代金不是政府的一般收入，它在法律上被綁定為取得保留地的財源。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">各縣市的容積代金制度怎麼規定？</h2>
 <p>各縣市的容積代金制度，依實施辦法第4條由直轄市、縣（市）主管機關訂定審查許可條件，所以是否開放代金、代金占移入容積的比例、估價與繳納程序，各地不同。以臺北市為例，臺北市容積移轉審查許可自治條例第2條之1規定，接受基地移入容積量應有百分之五十以上以繳納容積代金方式辦理。</p>
 <p>臺北市自治條例第2條之1第1項列出接受基地移入容積的三種方式：繳納容積代金、本市歷史建築所定著之私有土地，以及依第4條贈與市政府私有公共設施保留地。第4條再限制可贈與的保留地條件：未開闢都市<a href="/blog/articles/planned-road-guide" class="bq-hub">計畫道路</a>要是完整路段且兩側都與已開闢計畫道路連通、已開闢都市計畫道路、經市政府公告為消防通道的未開闢計畫道路，或未開闢的公園、綠地、廣場用地；其中未開闢者要取得申請範圍土地所有權人全數同意並一次捐贈，而且依此方式移入的容積，不得超過當次申請移入容積量的百分之五十。</p>

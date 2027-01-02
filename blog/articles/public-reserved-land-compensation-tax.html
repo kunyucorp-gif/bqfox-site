@@ -255,6 +255,23 @@
 
 <p>表中「遺產稅」一列有一個容易忽略的地方：保留地本身繼承時免徵遺產稅，但一旦被徵收、變成補償費存款，就是一般現金財產，日後繼承時要計入遺產總額。林太太若年事已高、正在考慮把土地留給子女，等待徵收與保留土地的遺產稅結果並不相同，可先請會計師試算。各種免徵土地增值稅的情形，可對照<a href="/blog/articles/land-value-increment-tax-exemption">土地增值稅免徵的說明</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-lit" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地增值稅試算</h3>
+<p class="bq-calc-lead">填面積、持分、現在與前次移轉的現值，試算一般用地的土地增值稅。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-prev">前次移轉現值（元／平方公尺）</label><input type="text" id="mc-prev" name="prev" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-prev-h"><p class="bq-calc-hint" id="mc-prev-h">看謄本的前次移轉現值或原規定地價。</p></div><div class="bq-calc-field"><label for="mc-cpi">物價指數（選填）</label><input type="text" id="mc-cpi" name="cpi" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-cpi-h"><p class="bq-calc-hint" id="mc-cpi-h">不知道就留空白，以 100 計算。</p></div><div class="bq-calc-field"><label for="mc-years">持有年數（選填）</label><input type="text" id="mc-years" name="years" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算土地增值稅</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：土地稅法第 31 條至第 34 條。<a href="/tools/land-increment-tax/">用完整版土地增值稅計算機，加入自用住宅與可減除費用</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">公共設施保留地可以抵繳遺產稅嗎？條件與限額</h2>
 <p>可以，但有條件。依遺產及贈與稅法施行細則第44條第1項，被繼承人遺產中依都市計畫法第50條之1免徵遺產稅的公共設施保留地，納稅義務人得以該項財產申請抵繳遺產稅款；劃設後才以繼承以外原因取得的保留地，可抵繳的稅額有比例限額（同條第3項）。所以抵繳的土地要在被繼承人的遺產中，不是繼承人事後自己去買一塊來抵。</p>
 <p>限額公式為：得抵繳之遺產稅額＝應納遺產稅額×（申請抵繳之公共設施保留地財產價值÷全部遺產總額）。只有「劃設前已為被繼承人所有」或「劃設後因繼承取得、且其間未曾以繼承以外原因移轉」的保留地，不受這個比例限制。另依遺產及贈與稅法第30條，抵繳財產價值的估定由財政部定之，實際可抵金額以稽徵機關核定為準。抵繳的完整條件與試算，請見<a href="/blog/articles/road-land-tax-offset-guide">道路用地與公共設施保留地抵稅的說明</a>。</p>

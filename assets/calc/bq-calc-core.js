@@ -80,7 +80,7 @@
   }
 
   /**
-   * 把計算結果寫進結果區。res 格式：
+   * 把計算結果寫進結果區。res 格式（totalText、foot 選填：結果不是金額、或不是稅額時用）：
    *   { ok, errors[], totalLabel, total, rows: [[標題, 文字]], steps: [{label, value, unit, detail}], notes: [文字] }
    *   step.value 為數字時顯示「n 元」，unit 可改成「%」「‰」或空字串；value 為字串時原樣顯示。
    */
@@ -89,7 +89,7 @@
     if (!res.ok) {
       h.push('<p class="bq-calc-err" role="alert">' + res.errors.map(esc).join("<br>") + "</p>");
     } else {
-      h.push('<div class="bq-calc-total"><span>' + esc(res.totalLabel) + "</span><strong>" + fmt(res.total) + " 元</strong></div>");
+      h.push('<div class="bq-calc-total"><span>' + esc(res.totalLabel) + "</span><strong>" + (res.totalText ? esc(res.totalText) : fmt(res.total) + " 元") + "</strong></div>");
       if (res.rows && res.rows.length) {
         h.push('<table class="bq-calc-sum"><tbody>');
         for (var r = 0; r < res.rows.length; r++) h.push("<tr><th>" + esc(res.rows[r][0]) + "</th><td>" + esc(res.rows[r][1]) + "</td></tr>");
@@ -111,7 +111,7 @@
         for (var k = 0; k < res.notes.length; k++) h.push('<p class="bq-calc-note">' + esc(res.notes[k]) + "</p>");
       }
     }
-    h.push('<p class="bq-calc-note">試算結果僅供參考，實際稅額以稽徵機關核定為準。</p>');
+    h.push('<p class="bq-calc-note">' + esc(res.foot || "試算結果僅供參考，實際稅額以稽徵機關核定為準。") + "</p>");
     out.innerHTML = h.join("");
     out.hidden = false;
     if (out.focus) out.focus();

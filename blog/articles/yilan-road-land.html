@@ -317,6 +317,25 @@
 </ul>
 <p>捐地扣除、繼承與贈與免稅、出售免徵土地增值稅，可以用<a href="/tools/road-land-tax/">道路用地節稅試算</a>分開計算。實際能不能適用，以稅捐稽徵機關核定為準；宜蘭縣政府財政稅務局關於道路用地的說明頁，本文今天沒有讀到原文，不列在地細節。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">宜蘭縣道路用地公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">宜蘭縣道路用地買賣前要確認什麼？行情怎麼看？</h2>
 <p>宜蘭縣道路用地買賣前，先確認六件事：分區是不是道路用地、屬於哪一個主要計畫區、是不是整體開發取得範圍、能不能整筆移轉、受贈機關收不收，以及是不是陡坡山坡地。官方沒有公布宜蘭縣道路用地的單一行情，本文也不寫任何價格數字；影響價格的因素與計算方式，見<a href="/blog/articles/road-land-price-complete">道路用地價格怎麼算</a>。</p>
 <table>

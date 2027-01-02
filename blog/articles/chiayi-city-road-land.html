@@ -346,6 +346,25 @@
 
 <p>前面例子裡的兩塊地，正好是兩種情形：已經給人走的一塊看第9條；菜園那一塊有在種菜，就不是「未作任何使用」，財政稅務局的網頁另列了「仍作農業用地使用」的情形，要請承辦人員確認適用哪一種。已經核准過、用途沒有變的，不必每年重新申請。捐地、繼承與出售的試算，可以用<a href="/tools/road-land-tax/">道路用地節稅試算</a>，能不能適用以稅捐稽徵機關核定為準。</p>
 <p>公告土地現值也會影響容積移轉的換算。嘉義市的地價評議委員會在 115 年 12 月 18 日通過 116 年的調整方案，預計 116 年 1 月 1 日公告；地政事務所的訊息沒有寫平均調幅，所以本文不寫數字。您那一筆的現值，可以到內政部地政司網站用地號查。其他縣市的對照見<a href="/blog/articles/announced-land-value-2027">116 年公告土地現值調幅</a>。</p>
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">嘉義市道路用地公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-9">在嘉義市買賣道路用地，簽約前要確認哪些事？</h2>
 <p>先確認三件事：分區證明上的用途、土地有沒有和已開闢道路相連通、買方說的用途有沒有依據。照下面順序檢查，比較不會漏。</p>
 <ol>

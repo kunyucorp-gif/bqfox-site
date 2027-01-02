@@ -245,6 +245,23 @@
 
 <div class="bq-law"><h4>法規提醒：容積只能移到同一主要計畫地區</h4><p>都市計畫容積移轉實施辦法第7條第1項規定，送出基地申請移轉容積時，以移轉至同一主要計畫地區範圍內之其他可建築用地建築使用為限，原擬定機關並得指定移入地區範圍。白話說：您的保留地能不能找到買方，取決於同一個主要計畫區內有沒有建案需要容積。同一個直轄市的不同主要計畫區，容積不能跨區流通（第7條第2項的跨區例外只適用第6條第1項第1款的保存建築土地）。所以位在建案稀少的計畫區，保留地即使符合資格，也可能很久找不到買方。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">公設保留地容積移轉要繳稅嗎？和等待徵收怎麼比？</h2>
 <p>公設保留地容積移轉要繳的稅很少：地主把保留地賣給接受基地所有權人，屬「尚未被徵收前的移轉」，依土地稅法第39條第2項免徵土地增值稅，依所得稅法第4條之5第1項第4款免納房地合一所得稅；接受基地所有權人再把土地贈與政府，依土地稅法第28條，受贈的私有土地也免徵土地增值稅，捐贈政府的財產依遺產及贈與稅法第20條第1項第1款不計入贈與總額。持有、繼承、贈與各階段的稅負，請見<a href="/blog/articles/public-reserved-land-tax">公設保留地稅怎麼算</a>。</p>
 <table>

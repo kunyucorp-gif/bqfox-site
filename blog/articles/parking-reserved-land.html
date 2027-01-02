@@ -262,6 +262,25 @@
 <p class="bq-source">資料來源：土地稅法第19條、第39條；土地稅減免規則第11條；所得稅法第4條之5；都市計畫法第50條之1（查證日 2026-12-23）；寶璣建設整理（2026-12）</p>
 <p>陳太太若把地出租給業者，等於放棄地價稅免徵，換取租金；兩者孰輕孰重，要用自己土地的公告地價試算。地價稅怎麼算可以用站上的<a href="/tools/land-value-tax/">地價稅計算機</a>試算。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">停車場預定地公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-9">停車場預定地會解編嗎？</h2>
 <p>有可能。都市計畫法第26條要求定期通盤檢討，非必要的公共設施用地應變更；通盤檢討實施辦法第19條要求依交通狀況、大眾運輸建設、車輛持有率與建物停車供需等檢討停車場用地面積。停車場不在第21條「五類用地面積不得減少」的範圍，所以和廣場、公園相比，若周邊已有足夠停車空間，檢討變更的空間較大。</p>
 <p>反過來說，市場、機關、醫療、公園、<a href="/blog/articles/commercial-zone" class="bq-hub">商業區</a>等停車需求高的地方，第19條第2項要求依實際需要留設停車空間，這類位置的停車場預定地就比較不容易被拿掉。人民不能單獨申請個案變更，要在通盤檢討時陳情；變更後常附帶回饋條件。完整的解編途徑見<a href="/blog/articles/public-reserved-land-removal-solutions">公共設施保留地解編怎麼申請</a>。</p>

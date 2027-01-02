@@ -183,6 +183,23 @@
 <h3>為什麼「越早規劃」是真的</h3>
 <p>遺產及贈與稅法第15條第1項規定，被繼承人死亡前 2 年內贈與配偶、民法第1138條及第1140條規定的各順序繼承人，以及這些繼承人的配偶的財產，要視為遺產併入遺產總額。第11條第2項允許把已繳的贈與稅與土地增值稅，連同利息自應納遺產稅額中扣抵，但扣抵額不得超過併入後增加的稅額。換句話說，臨終前的移轉在稅上大多沒有效果，真正有效的是健康時就開始、分年進行的安排。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-estate" aria-labelledby="mini-calc">
+<h3 id="mini-calc">遺產稅快速試算</h3>
+<p class="bq-calc-lead">填遺產總額、有沒有配偶與子女人數，先看大約要不要繳遺產稅。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-year">過世年度</label><select id="mc-year" name="year"><option value="116" selected>2027 年（民國 116 年）</option><option value="115">2026 年（民國 115 年）</option><option value="114">2025 年（民國 114 年）</option></select></div><div class="bq-calc-field"><label for="mc-gross">遺產總額（元）</label><input type="text" id="mc-gross" name="gross" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-gross-h"><p class="bq-calc-hint" id="mc-gross-h">土地以公告土地現值、房屋以評定標準價格計算。</p></div><div class="bq-calc-field"><label for="mc-spouse">有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-kids">子女人數</label><input type="text" id="mc-kids" name="kids" inputmode="decimal" autocomplete="off" data-money="int" value=""></div></div>
+<button type="submit">計算遺產稅</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：遺產及贈與稅法第 13 條、第 17 條、第 18 條。<a href="/tools/estate-tax/">用完整版遺產稅計算機，逐項填扣除額</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">生前贈與還是繼承划算？用稅目逐項比較</h2>
 <p>生前贈與還是繼承划算，沒有一體適用的答案，要把遺產稅、贈與稅、土地增值稅與日後出售時的房地合一稅放在一起比較。一般來說，現金與股票可以利用每年免稅額分年贈與；持有很久、漲幅很大的土地，因為繼承免徵土地增值稅、且日後出售時以繼承時的公告土地現值作為原地價，常常留給繼承比較省。</p>
 <table>

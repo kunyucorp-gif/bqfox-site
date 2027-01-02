@@ -155,6 +155,22 @@
 
 <div class="bq-law"><h4>法規提醒：全體繼承人同意，繼承登記時就能直接登記為分別共有</h4><p>土地登記規則第120條第1項後段規定，繼承人「經繼承人全體同意者，得申請為分別共有之登記」。白話說：如果家族還沒辦繼承登記，而且大家都同意各自持有一份，不必先登記為公同共有再變更，可以在繼承登記時一次辦成分別共有。只要有一人不同意，就只能先由部分繼承人為全體申請公同共有登記，日後再協議或訴請分割。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">公同共有如何變成分別共有？前置作業與 7 個步驟</h2>
 <p>公同共有變成分別共有，前置作業是確認全體繼承人、申報遺產稅並取得完稅或免稅證明；接著依清查現況、確認繼承人、處理遺產稅、協議、簽署、申辦登記、領取權狀 7 個步驟進行。遺產稅這一關沒過，地政事務所無法受理分割登記。</p>
 

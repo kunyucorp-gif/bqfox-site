@@ -214,6 +214,25 @@
 <p>土地登記規則第24條之1把登記資料分為三類：第1類顯示登記名義人全部登記資料，限登記名義人或其他依法令得申請者申請；第2類隱匿出生日期、部分姓名與統一編號等資料，任何人都可以申請；第3類隱匿統一編號與出生日期，限登記名義人、具有法律上通知義務或權利義務得喪變更關係之利害關係人申請。坊間常說「要第1類謄本需有鄰居或有意購買等利害關係證明」，這是把第1類與第3類的申請資格混在一起了。查詢方式可參考<a href="/blog/articles/land-owner-lookup-guide">地號所有權人查詢與謄本 3 類差異的說明</a>。</p>
 <p>謄本規費與線上申請方式，依各地政機關公告辦理，本文不列金額。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">道路用地公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">共有道路用地怎麼分配？4 種常見方式</h2>
 <p>共有道路用地的分配方式，常見有維持分別共有、訂定分管約定、協議或裁判分割、變賣後分配價金 4 種。先要確認共有型態：繼承後尚未辦理遺產分割的，依民法第1151條為繼承人公同共有；已依應有部分登記的，則是分別共有，適用民法第817條以下規定。</p>
 <p>兩種共有型態的處分門檻不同。分別共有人依民法第819條第1項可以自由處分自己的應有部分；公同共有人依民法第828條第3項，處分公同共有物原則上要全體同意，但土地法第34條之1第5項規定該條多數決準用於公同共有。分別共有與公同共有的差異，可參考<a href="/blog/articles/co-vs-joint-ownership-distinction">分別共有與公同共有 7 項差異的說明</a>；公同共有怎麼轉成分別共有，可參考<a href="/blog/articles/auto-20260611-05">公同共有轉分別共有的 3 種途徑</a>。</p>

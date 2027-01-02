@@ -133,6 +133,23 @@
 </table>
 <p class="bq-source">資料來源：都市計畫容積移轉實施辦法第9條之1；土地法第67條、第76條至第78條；印花稅法第5條、第7條；土地稅法第5條、第28條、第39條；地政士法第16條、第23條；不動產估價師法第15條；不動產經紀業管理條例第19條、第20條（全國法規資料庫，查證日 2026-12-22）；臺北市容積移轉審查許可自治條例（110年7月15日修正）；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">容積代金和代金估價費由誰付？地主要不要負擔？</h2>
 <p>容積代金和代金估價費由接受基地方負擔，送出基地地主不需要負擔。都市計畫容積移轉實施辦法第9條之1第1項規定，接受基地得以折繳代金方式移入容積，金額由主管機關委託三家以上專業估價者查估後評定，所需費用由接受基地所有權人或公有土地地上權人負擔；代金用途專款專用於取得同一主要計畫區的私有公共設施保留地。</p>
 <p>代金案件依第16條第2項免附送出基地文件，也就是根本沒有送出基地地主參與。如果有人以「代金」「容積銀行登記」為名向地主收費，就要先問清楚依據。臺北市容積移轉審查許可自治條例第2條之1第3項也規定，代金估價費用由接受基地所有權人負擔；臺北市都市發展局另公告估價費用價目表，由申請人負擔、機關代收代付，金額以當年度公告為準。容積代金制度的運作，可參考<a href="/blog/articles/auto-20260526-01">容積銀行與容積代金是什麼</a>。</p>

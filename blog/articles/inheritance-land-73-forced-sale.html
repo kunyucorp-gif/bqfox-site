@@ -189,6 +189,22 @@
 <h3>「不可歸責」的期間怎麼扣除？</h3>
 <p>土地法第73條之1第1項但書規定，有不可歸責於聲請人之事由，其期間應予扣除。常見的情形包括遺產稅案件還在國稅局核定或行政救濟中、繼承人間就繼承權或遺產分割的訴訟尚未確定等。主張時要附證明文件，由地政機關認定；單純「繼承人太多談不攏」通常不屬於不可歸責。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">列冊期滿怎麼標售？優先購買權與占有、租約的影響</h2>
 <p>列冊期滿十五年仍未登記，地政機關書面通知繼承人，並把清冊移請財政部國有財產署公開標售。依土地法第73條之1第3項，標售前應公告三個月，繼承人、合法使用人或其他共有人，就其使用範圍依序有優先購買權，但要在決標後三十日內表示優先購買，否則視為放棄。標售後，繼承人或第三人無合法使用權的占有喪失權利。</p>
 <p>國有財產署依《逾期未辦繼承登記土地及建築改良物標售作業要點》辦理標售。依該要點，土地的標售底價按當期公告土地現值計算，建物按課稅現值計算；投標與行使優先購買權都要繳保證金，得標或優先購買後須在通知期限內繳清價款。是否對優先購買權或使用範圍有爭議，依要點要在期限內向法院起訴，否則視為放棄。</p>

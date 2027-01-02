@@ -195,6 +195,22 @@
 <p class="bq-source">資料來源：土地徵收條例第39條、第40條、第44條；平均地權條例第54條、第55條、第60條；平均地權條例施行細則第84條；市地重劃實施辦法第50條、第54條、第56條；獎勵土地所有權人辦理市地重劃辦法第39條、第52條；土地稅法第28條、第39條之1（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 <p>抵費地的面積怎麼算、標售所得怎麼分配，我們在<a href="/blog/articles/auto-20260531-02">抵費地與市地重劃負擔比例</a>有完整說明；抵價地、抵費地的稅額試算，請見<a href="/blog/articles/counter-value-land-tax-tricks">抵價地、抵費地土地增值稅解析</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">重劃前、重劃中、重劃後能不能買賣？權利怎麼變化？</h2>
 <p>重劃地能不能買賣，要看所在階段：市地重劃在重劃計畫公告前可以自由買賣；主管機關公告禁止移轉後，禁止期間不得超過一年六個月；分配結果確定後，分回土地視為原有土地，可以買賣，但未繳差額地價的土地不得移轉（繼承除外）。區段徵收公告後，土地原則上不得移轉。</p>
 <table>

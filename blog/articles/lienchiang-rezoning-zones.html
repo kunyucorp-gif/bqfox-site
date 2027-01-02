@@ -210,6 +210,22 @@
 <p>內政部的工程成果統計表也有限制：表中沒有臺北市、金門縣、連江縣的資料列，收錄範圍網站沒有說明。所以它只能當作輔助證據，不能單獨證明連江縣從未辦過市地重劃；按區域別分的資料，本文只讀了 111 年一年。</p>
 <p class="bq-source">資料來源：連江縣政府全球資訊網全文檢索（關鍵字「市地重劃」「重劃」「區段徵收」「整體開發」「土地徵收」）；內政部「市地重劃工程成果統計表」（資料集最後修改 2026-10-14）、「市地重劃辦理面積─按區域別分」（資料集最後修改 2026-03-13），經政府資料開放平臺下載（讀取日 2026-12-26）；寶璣建設整理（2026-12）。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">連江縣重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">誰主管馬祖的市地重劃：地政局地籍科的職掌原文</h2>
 <p>連江縣的市地重劃與區段徵收，由連江縣政府地政局地籍科主管。職掌寫得很清楚，所以官網查不到案件，是「有權責單位、但沒有查到案件」，不是「沒有人管」。</p>
 <table>

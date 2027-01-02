@@ -17,11 +17,13 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo_build as B
 import seo_normalize as N  # noqa: E402
+import mini_calc as M  # noqa: E402
 
 MIN_INBOUND = 3
 MAX_STATIC, MAX_DYNAMIC = 2000, 100
@@ -34,12 +36,37 @@ def body_links(html: str) -> list[str]:
 
 
 DEPTH_MARK = "<!-- bq:depth v2 -->"
+MIN_BODY_LINKS = 5  # 每篇文章本文至少連到 5 個不同的站內頁（寶璣 2027-01-02）
+
+
+def article_links(rel: str, html: str) -> set[str]:
+    """本文連到幾個不同的站內頁：不算目錄、延伸閱讀、側欄，也不算自動插入的計算機"""
+    a = html.find('<article class="art-body">')
+    body = M.strip(html[a:html.find("</article>", a)]) if a >= 0 else ""
+    got = {re.split(r"[#?]", u)[0].rstrip("/") for u in re.findall(r'<a\b[^>]*href="(/(?:blog/articles|pages|tools|news)/[^"]*)"', body)}
+    return got - {B.clean_url(rel)}
+
+
+def mini_problems(rel: str, html: str) -> list[str]:
+    """內文計算機：該有的要有、不能重複；計算機的 id 不能重複"""
+    slug = rel[len("blog/articles/"):-len(".html")]
+    a = html.find('<article class="art-body">')
+    n = html.count("data-bq-calc=", a, html.find("</article>", a))
+    if slug in M.NONE:
+        return ["列在 NONE 卻有計算機"] if M.START in html else []
+    out = [] if n else ["本文沒有計算機（沒有合適的要寫進 mini_calc.py 的 NONE 並附理由）"]
+    if html.count(M.START) > 1 or (M.START in html and n > 1):
+        out.append("計算機重複")
+    ids = re.findall(r'\bid="(m(?:c|ini)-[^"]+)"', html)
+    if len(ids) != len(set(ids)):
+        out.append("計算機的 id 重複")
+    return out
 
 
 def article_text(html: str) -> str:
     a = html.find('<article class="art-body">')
     b = html.find("</article>", a)
-    body = html[a:b] if a >= 0 and b > a else html
+    body = M.strip(html[a:b] if a >= 0 and b > a else html)  # 自動插入的計算機不算本文字數，也不算實質更新
     body = re.sub(r"<!--.*?-->", "", re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S | re.I), flags=re.S)
     body = re.sub(r'<details class="bq-toc".*?</details>', "", body, flags=re.S)
     return re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", body))
@@ -83,14 +110,25 @@ def _title(html: str) -> str:
     return m.group(1) if m else ""
 
 
+@lru_cache(maxsize=1)
+def head_pages() -> dict[str, str]:
+    """HEAD 裡所有 HTML 的內容，一次讀完（原本每頁叫一次 git show，25 個陽性對照要跑近九千次）"""
+    names = subprocess.run(["git", "ls-tree", "-r", "-z", "--name-only", "HEAD"], cwd=B.ROOT, capture_output=True, check=True).stdout.decode().split("\0")
+    names = [n for n in names if n.endswith(".html")]
+    raw = subprocess.run(["git", "cat-file", "--batch"], cwd=B.ROOT, capture_output=True, check=True,
+                         input="".join(f"HEAD:{n}\n" for n in names).encode()).stdout
+    out, i = {}, 0
+    for n in names:
+        j = raw.index(b"\n", i)
+        size = int(raw[i:j].split()[-1])
+        out[n] = raw[j + 1:j + 1 + size].decode("utf-8", "replace")
+        i = j + 1 + size + 1
+    return out
+
+
 def fake_refresh(root: Path, rel: str, html: str) -> str | None:
     """跟上一個 commit 比：改了 dateModified 或把標題年份往後改，本文卻幾乎沒變 ⇒ 擋下。"""
-    try:
-        git_root = root if (root / ".git").exists() else B.ROOT  # 陽性對照的暫存複本沒有 .git
-        old = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=git_root, capture_output=True,
-                             text=True, timeout=30).stdout
-    except Exception:
-        return None
+    old = head_pages().get(rel, "")  # 陽性對照的暫存複本沒有 .git，一律跟本 repo 的 HEAD 比
     if not old:
         return None
     date_bumped = _date_mod(html) > _date_mod(old) != ""
@@ -237,6 +275,10 @@ def check(root: Path) -> list[str]:
                 errs.append(f"規範：{rel} Article 缺 {','.join(miss)}")
             if len(N.visible_faq(html)) >= 2 and not any(isinstance(x, dict) and x.get("@type") == "FAQPage" for x in arts):
                 errs.append(f"規範：{rel} 畫面有常見問題但沒有 FAQPage")
+            links = article_links(rel, html)
+            if len(links) < MIN_BODY_LINKS:
+                errs.append(f"規範：{rel} 本文站內連結只有 {len(links)} 個不同頁（至少 {MIN_BODY_LINKS}）")
+            errs += [f"規範：{rel} {w}" for w in mini_problems(rel, html)]
             if N.UPDATED_MARK not in html:
                 errs.append(f"規範：{rel} 畫面沒有「最後更新」")
             if N.DISCLAIMER_START not in html:
@@ -409,6 +451,27 @@ def self_test(root: Path) -> bool:
         h = re.sub(r'("dateModified"\s*:\s*")[\d-]{10}', r"\g<1>2099-01-01", h, count=1)
         p.write_text(h, encoding="utf-8")
 
+    def few_links(r):  # 本文連結只留 4 個
+        p = r / some
+        h = p.read_text(encoding="utf-8")
+        a = h.find('<article class="art-body">'); b = h.find("</article>", a)
+        keep = [0]
+
+        def one(m):
+            keep[0] += 1
+            return m.group(0) if keep[0] <= 4 else m.group(1)
+        p.write_text(h[:a] + re.sub(r'<a\b[^>]*href="/[^"]*"[^>]*>(.*?)</a>', one, M.strip(h[a:b]), flags=re.S) + h[b:], encoding="utf-8")
+
+    withmini = next(a for a in art if M.START in (root / a).read_text(encoding="utf-8"))
+
+    def no_mini(r):
+        p = r / withmini
+        p.write_text(M.strip(p.read_text(encoding="utf-8")), encoding="utf-8")
+
+    def twice_mini(r):
+        p = r / withmini
+        p.write_text(M.BLOCK.sub(lambda m: m.group(0) * 2, p.read_text(encoding="utf-8")), encoding="utf-8")
+
     def no_disclaimer(r):
         p = r / some
         p.write_text(re.sub(re.escape(N.DISCLAIMER_START) + r".*?" + re.escape(N.DISCLAIMER_END), "", p.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
@@ -420,6 +483,9 @@ def self_test(root: Path) -> bool:
         ("舊文章版型", lambda r: edit(r, "<!-- bq:layout v1 -->", ""), "不是統一文章版型"),
         ("calc 沒空白", lambda r: edit(r, "</head>", "<style>.x{top:calc(var(--nav-h)+4rem)}</style></head>"), "CSS calc"),
         ("FAQ 沒有 FAQPage", no_faq_ld, "沒有 FAQPage"),
+        ("本文連結不足 5 則", few_links, "本文站內連結只有"),
+        ("拿掉內文計算機", no_mini, "本文沒有計算機"),
+        ("計算機重複", twice_mini, "計算機重複"),
         ("拿掉免責聲明", no_disclaimer, "沒有免責聲明"),
         ("電話多一個 0", lambda r: edit(r, "</h1>", '</h1><a href="tel:00222746789">電話</a>'), "電話連結開頭是 00"),
         ("深度版不達標", shallow_depth, "深度版"),

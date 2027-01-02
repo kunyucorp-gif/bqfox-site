@@ -144,6 +144,22 @@
 </table>
 <p class="bq-source">資料來源：耕地三七五減租條例第 2 條、第 4 條；表內數字為假設，僅示範計算方式；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rent375" aria-labelledby="mini-calc">
+<h3 id="mini-calc">三七五地租上限試算</h3>
+<p class="bq-calc-lead">填主要作物正產品全年收穫總量，算出一年地租最多可以收多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-yield">全年收穫總量（公斤）</label><input type="text" id="mc-yield" name="yield" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-yield-h"><p class="bq-calc-hint" id="mc-yield-h">以耕地租佃委員會評定的標準為準。</p></div><div class="bq-calc-field"><label for="mc-rent">租約約定的年租（公斤，選填）</label><input type="text" id="mc-rent" name="rent" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算地租上限</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：耕地三七五減租條例第 2 條、第 4 條。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">「主要作物」「正產品」怎麼認定？承租人改種別的作物，地租怎麼繳？</h2>
 <p>主要作物與正產品的定義寫在第 2 條第 2 項：主要作物是指「依當地農業習慣種植最為普遍之作物，或實際輪植之作物」；正產品是指「農作物之主要產品而為種植之目的者」。承租人在約定主要作物的生長季節改種其他作物時，依第 9 條仍應以約定的主要作物繳租；經出租人同意，才可以依當地當時市價折合現金，或以所種的其他作物繳付。</p>
 <p>這一條對雙方都重要。對地主來說，承租人改種蔬菜、果樹，並不會讓地租的計算基礎跟著改變，租約約定的主要作物仍是繳租標準；對承租人來說，改種本身不等於違約，地租照原約定繳清即可。最高法院 110 年度台上字第 198 號民事判決（民國 111 年 7 月 13 日）處理過類似問題：該案租約約定「依正產物收穫總量千分之三百七十五為最高額」、正產物為甘藷，原審以承租人沒有種甘藷為由認定其未依租約目的耕作；最高法院指出，租約約定的正產物「似係計算租金之標準」，能否據此認為只能種甘藷，「尚非無疑」，因而廢棄發回。換句話說，租約上的作物名稱首先是計算地租的基準，不能直接推論成限制種植種類。</p>

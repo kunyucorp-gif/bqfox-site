@@ -248,6 +248,22 @@
 <p>已完成自辦總表網頁列 10 區，自辦成果統計表多列了士林區住6-6。住6-6 已公告土地分配，網站卻仍放在「重劃會」清單，頁面另寫污水管線工程尚未完成，可能是這個原因，但網站沒有說明。另外，市地重劃科的業務職掌寫有「督辦士林區住六之五擬辦自辦市地重劃案」，但籌備會、重劃會清單都沒有這一區，也沒有專頁，進度與面積原文沒寫，本文不列入總數。</p>
 <p class="bq-source">資料來源：臺北市政府地政局土地開發總隊「已完成市地重劃區（公辦）」總表、「已完成市地重劃區（自辦）」總表、臺北市公辦與自辦市地重劃成果統計表、市地重劃科業務職掌（讀取日 2026-12-26）。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">臺北市重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">社子島、木柵路四段五段：是區段徵收，不是重劃</h2>
 <p>社子島（約 298.38 公頃）與木柵路四段、五段（約 15.44 公頃）都列在土地開發總隊的「規劃中區段徵收區」，開發方式是區段徵收，不是市地重劃，地主取回的是抵價地，程序和法源都不同。兩種方式的差別，可以參考<a href="/blog/articles/rezoning-land-vs-section-expropriation">市地重劃與區段徵收差別在哪</a>。</p>
 <table>

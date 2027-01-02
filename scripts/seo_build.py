@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mini_calc as M  # noqa: E402
 import seo_normalize as N  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -602,8 +603,10 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
             html = fix_structured_data(rel, html, titles[rel])
         if rel in live:
             pub, mod = page_dates(html)
+            html = M.strip(html)  # 先拿掉計算機再整理版型，最後插回
             html = N.normalize(rel, html, cat=cat_of.get(rel), date_pub=pub, date_mod=mod or pub,
                                 n_articles=sum(1 for x in live if x.startswith("blog/articles/")))
+            html = M.put_mini(rel, html, cat_of.get(rel))
         if html != old:
             (root / rel).write_text(html, encoding="utf-8")
             changed += 1

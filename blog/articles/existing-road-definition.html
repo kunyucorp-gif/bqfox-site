@@ -219,6 +219,25 @@
 <div class="callout"><strong>情境示意（假設）：</strong>陳先生家族在某縣有一筆土地，上面有一條寬約三公尺的巷道，巷內有十幾戶住家，巷口連接縣道，路面多年前由公所鋪設柏油並埋設排水溝，土地卻一直登記在陳家名下。陳先生想知道這條巷道是不是既成道路、他能不能收回、能不能要求政府徵收，鄰地的建商又能不能靠這條巷道指定建築線。這是說明用的假設情境，並非真實案例。</div>
 <p>在這個情境裡，判斷順序大致是：先查這條巷道有沒有在都市計畫劃為道路用地，確認身分是計畫道路還是非計畫道路；再看巷內住戶以外是否有不特定公眾通行、有沒有其他道路可以替代；接著找陳家早年有沒有阻止通行的證據；再以舊航照圖與巷內房屋的建造年代推估通行起始。公所鋪設柏油、埋設排水溝，本身不等於成立公用地役關係，但通常是道路主管機關把它當成公眾道路管理的跡象，判斷時會被一併考量。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-road" aria-labelledby="mini-calc">
+<h3 id="mini-calc">既成道路公告現值總額與捐地扣除試算</h3>
+<p class="bq-calc-lead">填面積、持分與公告土地現值，算出您這一份的總額，以及捐給政府時綜合所得稅大約能列報多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-rate">綜合所得稅稅率</label><select id="mc-rate" name="rate" aria-describedby="mc-rate-h"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select><p class="bq-calc-hint" id="mc-rate-h">選您家申報時適用的最高一級。</p></div></div>
+<button type="submit">計算公告現值總額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：所得稅法第 17 條之 4；財政部公告 114 年度比例 16%（只用在捐地的綜合所得稅列舉扣除）。<a href="/tools/road-land-tax/">用完整版道路用地節稅計算機，比較捐地、繼承與出售</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/road-land-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">既成道路由誰認定？認定程序怎麼走？</h2>
 <p>既成道路原則上由縣市政府的道路主管機關認定，各地負責的單位名稱不同，常見為工務、養護或建設單位，鄉鎮市公所也可能參與現場會勘；此外，法院在民事或行政訴訟中，也可能就公用地役關係是否存在作出判斷。地主或利害關係人對認定結果不服，可以依法定程序救濟。</p>
 <p>直轄市的自治條例可以看出這兩種來源。臺中市建築管理自治條例第 19 條第 1 項第 1 款，把「經由道路主管機關認定屬既成道路者」列為現有巷道的一種；桃園市建築管理自治條例第 14 條第 1 款，則把「經道路主管機關認定或各級法院判決確定具有公用地役關係之既成道路」列為可依建築法第 48 條第 2 項申請指定（示）建築線的現有巷道。也就是說，道路主管機關的認定與法院確定判決，是實務上兩個主要的認定來源；建管單位通常引用前兩者的結論，再判斷能不能據以指定建築線。</p>

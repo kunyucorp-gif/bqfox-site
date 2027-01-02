@@ -187,6 +187,22 @@
 <h3>拋棄之後要通知誰？</h3>
 <p>民法第1174條第3項規定，拋棄繼承後，應以書面通知因其拋棄而應為繼承之人，但不能通知者不在此限。家事事件法第132條第2項另規定，拋棄繼承合法者，法院應予備查，通知拋棄繼承人及已知的其他繼承人，並公告之。實務上建議用存證信函或掛號信通知下一位繼承人，讓對方知道自己的 3 個月已經開始，避免家人在不知情的情況下錯過期限。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">拋棄繼承流程怎麼走？5 個步驟與應備文件</h2>
 <p>拋棄繼承流程可以分成 5 步：調查遺產與債務、確認全部繼承人與順位、準備書狀與文件、在 3 個月內向被繼承人住所地法院提出、取得法院准予備查的通知後書面通知下一順位。依家事事件法第127條第1項第3款，拋棄繼承事件專屬繼承開始時被繼承人住所地法院管轄，不是向戶政事務所或地政事務所辦理。</p>
 <h3>步驟一：調查遺產與債務</h3>

@@ -131,6 +131,23 @@
 
 <p>容積移轉本身的原理、送出基地與接受基地的定義，可先參考<a href="/blog/articles/what-is-floor-area-transfer">容積移轉是什麼：原理、用途與常見誤解</a>；本文只談它和都市更新搭在一起時的問題。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">都更容積獎勵上限和容積移轉上限各是多少？</h2>
 <p>都更容積獎勵上限與容積移轉上限是分開規定的。都市更新條例第65條第1項規定，獎勵後之建築容積不得超過建築基地1.5倍之基準容積；容積移轉則依都市計畫容積移轉實施辦法第8條，接受基地可移入容積以不超過基準容積百分之三十為原則，位於實施都市更新地區等範圍者得酌予增加，但不得超過百分之四十。</p>
 <p>都市更新條例第65條第2項另列三種情形可擇優適用，不受1.5倍的限制：實施容積管制前已興建完成或已申請建照的合法建築物、原建築容積高於基準容積者，上限為0.3倍基準容積再加原建築容積，或1.2倍原建築容積；經認定屬高氯離子鋼筋混凝土或耐震能力不足而有明顯危害公共安全者，上限為1.3倍原建築容積；策略性更新地區、更新單元面積達一萬平方公尺以上者，上限為2倍基準容積，或0.5倍基準容積再加原建築容積。同條第6項並規定，地方自治法規另給的獎勵不得超過0.2倍基準容積（策略性更新地區情形為0.4倍）。</p>

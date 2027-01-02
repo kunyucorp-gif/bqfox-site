@@ -223,6 +223,23 @@
 </table>
 <p class="bq-source">資料來源：農業發展條例第3條、第38條、第39條；農業用地作農業使用認定及核發證明辦法第2條、第4條、第5條、第7條；遺產及贈與稅法第17條（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-estate" aria-labelledby="mini-calc">
+<h3 id="mini-calc">遺產稅快速試算</h3>
+<p class="bq-calc-lead">填遺產總額、有沒有配偶與子女人數，先看大約要不要繳遺產稅。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-year">過世年度</label><select id="mc-year" name="year"><option value="116" selected>2027 年（民國 116 年）</option><option value="115">2026 年（民國 115 年）</option><option value="114">2025 年（民國 114 年）</option></select></div><div class="bq-calc-field"><label for="mc-gross">遺產總額（元）</label><input type="text" id="mc-gross" name="gross" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-gross-h"><p class="bq-calc-hint" id="mc-gross-h">土地以公告土地現值、房屋以評定標準價格計算。</p></div><div class="bq-calc-field"><label for="mc-spouse">有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-kids">子女人數</label><input type="text" id="mc-kids" name="kids" inputmode="decimal" autocomplete="off" data-money="int" value=""></div></div>
+<button type="submit">計算遺產稅</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：遺產及贈與稅法第 13 條、第 17 條、第 18 條。<a href="/tools/estate-tax/">用完整版遺產稅計算機，逐項填扣除額</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/estate-gift-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">繼承農地免稅怎麼申請？文件與流程</h2>
 <p>繼承農地免稅的申請流程，是先向直轄市或縣（市）政府申請農業用地作農業使用證明書，再於被繼承人死亡次日起六個月內，連同證明書向國稅局辦理遺產稅申報、申請扣除；取得遺產稅繳清或免稅證明後，才到地政事務所辦理繼承登記。</p>
 <ol>

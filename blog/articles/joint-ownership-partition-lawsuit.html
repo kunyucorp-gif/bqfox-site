@@ -263,6 +263,22 @@
 <p>遺產分割判決確定後，各繼承人取得分得部分的所有權，但彼此之間仍有擔保責任與債務分擔關係。民法第1168條規定，各繼承人按其所得部分，對他繼承人因分割而得的遺產負與出賣人同一的擔保責任；被繼承人的債務，依民法第1153條以因繼承所得遺產為限負連帶責任，繼承人相互間原則按應繼分比例負擔。</p>
 <p>實務上要注意三件事。首先是登記：判決確定後要儘快辦分割登記，沒有登記前不能處分（民法第759條）。其次是抵押權：遺產上原有的抵押權不因分割而消滅，分得土地的人要確認他項權利的處理方式。再者是分得後的出售：分割成單獨所有或分別共有之後，處分自己的部分就不再受公同共有全體同意的限制，但若仍與他人分別共有，出售應有部分時他共有人有土地法第34條之1第4項的優先購買權。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-9">常見錯誤與風險</h2>
 <ul>
 <li><strong>只對一筆土地請求分割：</strong>遺產分割以全部遺產為對象，漏列存款、房屋或其他土地，可能被要求補正，或之後還要再處理一次。</li>

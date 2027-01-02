@@ -259,6 +259,22 @@
 <p class="bq-source">資料來源：高雄市政府地政局土地開發處各自辦重劃區頁面，第50期另依第四次會員大會紀錄（讀取日 2026-12-26）；獎勵土地所有權人辦理市地重劃辦法第33條、第34條（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）。</p>
 <p>表中有 5 區頁面列的平均負擔比率超過百分之五十，數字高於平均地權條例第60條第3項的百分之四十五；該項限制的是折價抵付共同負擔的土地占重劃區總面積的比例，依同項但書，經重劃區內私有土地所有權人半數以上、且其所有土地面積超過區內私有土地總面積半數同意者，不在此限。第56期、第66期核准或公告計畫書已經超過十年，頁面上「公告禁止土地移轉及禁、限建等事項」仍寫尚未辦理；分配何時進行，頁面沒有資料可以判斷，買賣前仍要向地政局確認有沒有其他限制。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">高雄市重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">自辦重劃區：範圍已核定或剛成立重劃會的 3 區</h2>
 <p>第89期鼓山區大榮二期、第90期路竹區金平、第91期大社區大安 3 區還在程序前段，重劃計畫書都還沒核准。</p>
 <table>

@@ -140,6 +140,22 @@
 <p>如果重劃區內已建築的地主還有其他未建築土地，費用負擔要用未建築土地抵付，不能改繳現金（實施辦法第22條）；只有完全沒有未建築土地可抵付的，才改以現金繳納，逾期不繳可移送法院強制執行（平均地權條例第60條第1項）。</p>
 <p>重劃區內的電力、電信、自來水管線費用，施行細則第82條之1訂有地主與管線事業機構的分擔原則，例如新設自來水管線工程費由地主全部負擔、新設電信採架空方式由管線事業機構全部負擔。這些也會影響工程費用總額。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">重劃負擔比例怎麼算？45% 上限與可以超過的例外</h2>
 <p>重劃負擔比例的上限規定在平均地權條例第60條第3項：折價抵付共同負擔的土地，合計面積以不超過各該重劃區總面積百分之四十五為限；但經重劃區內私有土地所有權人半數以上、且其土地面積超過私有土地總面積半數同意者，不在此限。這是全區合計的上限，不是個別地主的保障，也不是單算抵費地。</p>
 <p>網路上常見「抵費地上限 45%」或「地主至少拿回 55%」的說法，都不夠精確。其一，百分之四十五包含公共設施用地與抵費地兩者；其二，它以「重劃區總面積」計算，個別土地因為臨街地特別負擔、分配位置不同，負擔比例會高於或低於平均值；其三，經私有地主人數與面積各過半同意，可以超過上限。若合計超過百分之四十五，未超過部分的共同負擔依施行細則第83條的順序（道路、溝渠、兒童遊樂場、鄰里公園、廣場、綠地、國民小學、國民中學、停車場、零售市場）定之；超過部分要另依第60條第3項但書取得同意（實施辦法第23條第1項）。</p>

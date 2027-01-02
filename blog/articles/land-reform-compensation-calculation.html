@@ -173,6 +173,22 @@
 
 <div class="bq-law"><h4>法規提醒：三七五補償費只有三項，地價那項要先減土地增值稅</h4><p>耕地三七五減租條例第17條第2項：依第1項第5款終止租約時，除法律另有規定外，出租人應給予承租人（一）承租人改良土地所支付之費用，但以未失效能部分之價值為限；（二）尚未收穫農作物之價額；（三）終止租約當期之公告土地現值，減除土地增值稅後餘額三分之一。司法院釋字第580號說明第3款限於依土地法第83條於使用期限前得繼續為從來之使用者，並要求有關機關檢討「一律三分之一」的額度；截至查證日（2026-12-22），條文文字沒有修正。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-comp375" aria-labelledby="mini-calc">
+<h3 id="mini-calc">三七五租約終止補償試算</h3>
+<p class="bq-calc-lead">填公告土地現值總額與土地增值稅，算出耕地變更為非耕地而終止租約時，應補償承租人多少。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-value">公告土地現值總額（元）</label><input type="text" id="mc-value" name="value" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-value-h"><p class="bq-calc-hint" id="mc-value-h">面積 × 每平方公尺公告土地現值。</p></div><div class="bq-calc-field"><label for="mc-tax">土地增值稅（元）</label><input type="text" id="mc-tax" name="tax" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-tax-h"><p class="bq-calc-hint" id="mc-tax-h">可先用土地增值稅計算機估算；沒有就留空白。</p></div><div class="bq-calc-field"><label for="mc-improve">改良土地費用（元，選填）</label><input type="text" id="mc-improve" name="improve" inputmode="decimal" autocomplete="off" data-money="int" value=""></div><div class="bq-calc-field"><label for="mc-crop">未收穫農作物價額（元，選填）</label><input type="text" id="mc-crop" name="crop" inputmode="decimal" autocomplete="off" data-money="int" value=""></div></div>
+<button type="submit">計算補償金額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：耕地三七五減租條例第 17 條第 2 項；平均地權條例第 11 條、第 77 條。<a href="/tools/land-increment-tax/">先算土地增值稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">三七五補償費包含哪3項？各自怎麼認定？</h2>
 <p>三七五補償費依第17條第2項分成三項：改良土地費用、尚未收穫農作物價額、地價三分之一。前兩項是承租人實際投入或即將收成的東西，按實際價值計算；第三項是法律定好的公式。三項要分開算、分開舉證，不要混成一個「補償總價」談。</p>
 <table>

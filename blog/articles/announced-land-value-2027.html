@@ -245,6 +245,22 @@
 <p>新北市與臺南市的評議結果，本站另有單篇整理，想看更細的內容可以讀<a href="/news/20261223-new-taipei-2027-land-current-value">新北市 116 年公告土地現值上漲 2.75%</a>與<a href="/news/20261223-tainan-announced-land-value-2027">臺南市 116 年公告土地現值平均調升 1.75%</a>。</p>
 
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-share" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地持分面積、坪數與公告現值換算</h3>
+<p class="bq-calc-lead">填面積和持分，換算成您實際擁有的面積、坪數、甲分；再填公告土地現值，可以一起算出總額。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺，選填）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div></div>
+<button type="submit">換算我的面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 817 條、第 818 條（應有部分）。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">公告土地現值和公告地價，116年都有調嗎？</h2>
 <p>116 年調的是公告土地現值，不是公告地價。公告土地現值每年 1 月 1 日公告；公告地價依平均地權條例第14條，每二年重新規定一次，必要時得延長，上一次是 115 年。新北市與基隆市的官方原文都明白寫出，116 年沒有調整公告地價，所以地價稅不會因此增加。</p>
 <table>

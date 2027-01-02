@@ -175,6 +175,22 @@
 </table>
 <p class="bq-source">資料來源：民法第819條、第824條；土地法第34條之1；強制執行法第102條（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-share" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地持分面積、坪數與公告現值換算</h3>
+<p class="bq-calc-lead">填面積和持分，換算成您實際擁有的面積、坪數、甲分；再填公告土地現值，可以一起算出總額。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺，選填）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div></div>
+<button type="submit">換算我的面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 817 條、第 818 條（應有部分）。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">持分土地法拍的底價怎麼定？拍賣最低價額與減價規則</h2>
 <p>持分土地法拍的底價，法律用語是「拍賣最低價額」。強制執行法第80條規定，拍賣不動產時，執行法院應命鑑定人估定價格，經核定後為拍賣最低價額；第102條第2項另規定，共有物應有部分的最低拍賣價額，是就共有物全部估價，再按債務人應有部分比例定之。也就是說，持分的底價是「整筆估價×持分比例」，不會因為是持分而自動另打折扣。</p>
 <p>首次拍賣無人應買，或出價未達最低價額，而到場債權人也沒有聲明承受時，依第91條由執行法院定期再行拍賣，並酌減拍賣最低價額，酌減數額不得逾百分之二十；第92條規定再行拍賣仍未拍定者，再減時酌減數額不得逾減定後最低價額的百分之二十。法律規定的是「上限」，實際減多少以每次拍賣公告為準。</p>

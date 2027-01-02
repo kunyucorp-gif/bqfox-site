@@ -265,6 +265,22 @@
 <p>試算示意（數字為假設，僅說明公式）：占用面積 100 平方公尺、申報地價每平方公尺 5,000 元、法院酌定年息百分之五，一年相當於租金的不當得利為 100 × 5,000 × 5% ＝ 25,000 元；起訴前五年合計 125,000 元，起訴後到返還土地之日另按同一標準計算。實際申報地價每年可能不同，要逐年分段計算。</p>
 <p>常見的爭點是比率。占用人通常主張土地偏僻、利用價值低，應採低比率；地主則會提出鄰近租金行情、土地臨路與商業條件。這部分沒有固定公式，準備越具體的利用事實，越有助於法院酌定。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-use" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地被占用，可以請求多少？不當得利試算</h3>
+<p class="bq-calc-lead">填占用面積、申報地價、年息與年數，試算相當於租金的不當得利。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">被占用的面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-price">申報地價（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">不是公告土地現值，看謄本的申報地價。</p></div><div class="bq-calc-field"><label for="mc-rate">年息（%）</label><input type="text" id="mc-rate" name="rate" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-rate-h"><p class="bq-calc-hint" id="mc-rate-h">城市地方基地租金上限是 10%，實際由法院決定。</p></div><div class="bq-calc-field"><label for="mc-years">被占用幾年？</label><input type="text" id="mc-years" name="years" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div></div>
+<button type="submit">計算可請求金額</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：土地法第 97 條、第 105 條；民法第 126 條、第 179 條。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">拆屋還地有時效嗎？占用很久還能告嗎？</h2>
 <p>拆屋還地的請求，對已登記土地來說不受十五年消滅時效限制，占用很久仍然可以告；真正會受時效影響的是金錢請求與占用人的取得時效。所以「占用很久」的問題要拆成三件事看：返還與拆除的請求、不當得利的期間、以及占用人能不能反過來取得權利。</p>
 <ul>

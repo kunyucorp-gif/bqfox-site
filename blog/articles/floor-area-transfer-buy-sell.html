@@ -193,6 +193,23 @@
 </table>
 <p class="bq-source">資料來源：都市計畫法第83條之1；都市計畫容積移轉實施辦法第3條、第6條、第11條、第13條、第17條、第19條；所得稅法第4條、第4條之5（全國法規資料庫，查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-fat" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可移入容積試算</h3>
+<p class="bq-calc-lead">填送出基地面積、兩塊地的公告土地現值與接受基地容積率，算出可以移入多少容積。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">送出基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vSend">送出基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vSend" name="vSend" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-vRecv">接受基地公告土地現值（元／平方公尺）</label><input type="text" id="mc-vRecv" name="vRecv" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-recvFar">接受基地容積率（%）</label><input type="text" id="mc-recvFar" name="recvFar" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-recvFar-h"><p class="bq-calc-hint" id="mc-recvFar-h">看接受基地的土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可移入容積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：都市計畫容積移轉實施辦法第 9 條第 1 項。<a href="/tools/floor-area-transfer/">用完整版容積移轉計算機，連接受基地上限一起算</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/floor-area-transfer.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">誰會買容積移轉的送出基地？</h2>
 <p>會買容積移轉送出基地的，是需要在接受基地上多蓋樓地板面積的人。依實施辦法第16條，容積移轉由接受基地所有權人或公有土地地上權人申請，接受基地以都市更新權利變換實施重建者，得由實施者申請。實務上直接出面的，可能是建商本身，也可能是替建商整合送出基地的業者。</p>
 <p>買方能移入多少容積有上限：接受基地可移入容積，以不超過其基準容積的百分之三十為原則，特定地區不超過百分之四十（第8條）；而且只能移轉至同一主要計畫地區範圍內的其他可建築用地（第7條）。這兩個條件決定了您的土地能賣給誰：不在同一主要計畫區的建案用不到您的地，已經移滿上限的接受基地也不會再買。</p>

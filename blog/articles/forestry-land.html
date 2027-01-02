@@ -258,6 +258,22 @@
 <h3>貸款</h3>
 <p>林業用地可以設定抵押權，但金融機構會依各自的授信規定評估，常見考量包括使用地類別、面積、坡度、臨路與是否共有，核貸條件以各金融機構為準。若土地是持分共有，可參考<a href="/blog/articles/partial-land-mortgage-loan">持分土地貸款的審核重點</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-share" aria-labelledby="mini-calc">
+<h3 id="mini-calc">林業用地面積、坪數與公告現值換算</h3>
+<p class="bq-calc-lead">填面積和持分，換算成您實際擁有的面積、坪數、甲分；再填公告土地現值，可以一起算出總額。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺，選填）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div></div>
+<button type="submit">換算我的面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 817 條、第 818 條（應有部分）。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">林業用地要繳哪些稅？可以免稅嗎？</h2>
 <p>林業用地屬農業用地，持有期間原則上依土地稅法第22條屬徵收田賦的範圍，而非地價稅；作農業使用並取得農業用地作農業使用證明，移轉給自然人時可申請不課徵土地增值稅，繼承時可自遺產總額扣除，贈與民法第1138條所定繼承人可不計入贈與總額，但都有 5 年繼續作農業使用的列管。</p>
 <table>

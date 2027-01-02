@@ -264,6 +264,22 @@
 </ul>
 <p>建築基地若面積畸零狹小、不合當地規定的最小寬度與深度，依建築法第44條，非與鄰接土地協議調整地形或合併使用，不得建築；協議不成可依第45條申請調處。這和建築線是兩道不同的門檻，基地兩者都要符合。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-far" aria-labelledby="mini-calc">
+<h3 id="mini-calc">可以蓋多大？建蔽率、容積率試算</h3>
+<p class="bq-calc-lead">填基地面積、建蔽率與容積率，算出一層最多蓋多少、總樓地板面積與要留的空地。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">基地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><label for="mc-bcr">建蔽率（%）</label><input type="text" id="mc-bcr" name="bcr" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-bcr-h"><p class="bq-calc-hint" id="mc-bcr-h">看土地使用分區證明與都市計畫書。</p></div><div class="bq-calc-field"><label for="mc-far">容積率（%）</label><input type="text" id="mc-far" name="far" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-far-h"><p class="bq-calc-hint" id="mc-far-h">看土地使用分區證明與都市計畫書。</p></div></div>
+<button type="submit">計算可以蓋多大</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：各地都市計畫書與土地使用管制規定。<a href="/blog/articles/building-coverage-floor-area-ratio">建蔽率、容積率怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">指定建築線後要退縮嗎？退縮與道路用地的關係</h2>
 <p>指定建築線後是否要退縮，看三個來源：都市細部計畫的退縮建築規定（建築法第48條第1項但書）、未開闢或未拓寬道路的退讓（建築法第49條），以及非都市土地臨接 6 公尺以下道路自中心線退讓 3 公尺以上的規定（實施區域計畫地區建築管理辦法第11條）。退縮的部分仍是地主的土地，但不能建築，通常會計入法定空地。</p>
 <p>建築技術規則建築設計施工編第1條第41款把「退縮建築深度」定義為建築物外牆面自建築線退縮之深度，外牆面退縮深度不等時以最小深度為準。第3條之2另規定，基地臨接道路邊寬度達 3 公尺以上之綠帶，應從綠帶邊界線退縮 4 公尺以上建築，但綠帶已鋪設路面作人行步道使用或都市計畫書圖載明供人行步道使用者免退縮。</p>

@@ -253,6 +253,22 @@
 
 <div class="bq-law"><h4>法規提醒：抵價地分配原則是公開抽籤、自行選擇街廓</h4><p>區段徵收實施辦法第28條第1項規定，抵價地分配以公開抽籤並由土地所有權人自行選擇分配街廓為原則；第29條規定權利價值未達當次最小分配面積者，應於主管機關規定期限內申請合併分配，未申請者依土地徵收條例第44條第2項按原徵收補償地價發給現金補償。收到配地通知後，請務必留意期限。</p></div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation" selected>區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-6">航空城安置與拆遷：哪些人可以申請？</h2>
 <p>航空城的安置依土地徵收條例與區段徵收實施辦法：範圍內有第34條之1所定低收入戶、中低收入戶無屋可住，或合法建築改良物需拆遷安置者，由需用土地人會商主管機關訂定安置計畫（區段徵收實施辦法第17條）；區段徵收後的土地，安置原住戶所需土地得以讓售（第44條第1項第4款）。</p>
 <p>安置的具體資格、安置街廓位置、讓售價格與獎勵措施，是依桃園市政府核定的安置計畫辦理，各項內容以市府寄發的通知與公告為準。本文不轉述媒體報導的獎勵金額或期限，因為這些內容可能隨市府公告調整，查不到官方原文的不寫。</p>

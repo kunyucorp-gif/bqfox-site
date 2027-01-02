@@ -182,6 +182,23 @@
 </table>
 <p class="bq-source">資料來源：土地稅法第35條、第36條、第37條；所得稅法第4條之4、第14條之5、第14條之8、第17條之2；財政部稅務入口網「自用住宅重購退稅有妙方」（查證日 2026-12-22）；寶璣建設整理（2026-12）</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-lit" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地增值稅試算</h3>
+<p class="bq-calc-lead">填面積、持分、現在與前次移轉的現值，試算一般用地的土地增值稅。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div><div class="bq-calc-field"><label for="mc-prev">前次移轉現值（元／平方公尺）</label><input type="text" id="mc-prev" name="prev" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-prev-h"><p class="bq-calc-hint" id="mc-prev-h">看謄本的前次移轉現值或原規定地價。</p></div><div class="bq-calc-field"><label for="mc-cpi">物價指數（選填）</label><input type="text" id="mc-cpi" name="cpi" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-cpi-h"><p class="bq-calc-hint" id="mc-cpi-h">不知道就留空白，以 100 計算。</p></div><div class="bq-calc-field"><label for="mc-years">持有年數（選填）</label><input type="text" id="mc-years" name="years" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算土地增值稅</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：土地稅法第 31 條至第 34 條。<a href="/tools/land-increment-tax/">用完整版土地增值稅計算機，加入自用住宅與可減除費用</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/land-increment-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">土地增值稅重購退稅的條件有哪些？</h2>
 <p>土地增值稅重購退稅的條件：土地所有權人出售自用住宅用地後，自完成移轉登記之日起2年內重購土地（先購後售亦同），重購的都市土地未超過3公畝或非都市土地未超過7公畝部分仍作自用住宅用地，且新購土地地價超過原出售土地地價扣除繳納土地增值稅後的餘額，即可依土地稅法第35條申請退稅。</p>
 <ul>

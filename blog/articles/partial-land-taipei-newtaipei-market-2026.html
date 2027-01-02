@@ -236,6 +236,22 @@
 <p>司法院法拍屋查詢系統可以用「拍賣標的」選土地、「權利範圍」選部分，查詢各地方法院的持分土地拍賣公告；「拍賣程序及結果」選拍定價格，可以看到已拍定案件，系統說明拍定結果約在拍賣日後一週列出、保留三個月。持分土地法拍的底價怎麼定、點交與共有人優先承購的風險，請看<a href="/blog/articles/partial-land-court-auction-guide">持分土地法拍投標指南</a>。</p>
 <p>地籍清理代為標售則是另一種官方標售：依地籍清理條例第11條，權屬無法釐清的土地期滿無人申報或申請登記等情形，由直轄市、縣（市）主管機關代為標售，底價參酌標售時的土地市價訂定。它的公告會載明土地標示、使用情形、租約、底價與優先購買權規定，流程與權利順位請看<a href="/blog/articles/cadastral-cleanup-auction-guide">地籍清理代為標售</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-share" aria-labelledby="mini-calc">
+<h3 id="mini-calc">土地持分面積、坪數與公告現值換算</h3>
+<p class="bq-calc-lead">填面積和持分，換算成您實際擁有的面積、坪數、甲分；再填公告土地現值，可以一起算出總額。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告土地現值（元／平方公尺，選填）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">謄本或地政機關網站查得到。</p></div></div>
+<button type="submit">換算我的面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 817 條、第 818 條（應有部分）。<a href="/tools/">看全部的土地稅費計算機</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-7">實價登錄單價要怎麼和公告現值對照？</h2>
 <p>實價登錄單價和公告現值對照的方法，是把每筆成交的土地單價換成每平方公尺，除以該地號交易當期的公告土地現值，得到「成交價是公告現值的幾倍」。同一地段幾筆一般交易的倍數若接近，就能大致看出這個區段的成交水準；倍數差很多的那一筆，通常有特殊原因要再查。</p>
 <p>以陳先生的情境為例，假設保留下來的 3 筆整筆土地交易，換算後單價分別是同地號當期公告現值的 1.8 倍、2.0 倍、2.1 倍（假設數字），他就知道這個地段整筆土地的成交大約在公告現值兩倍上下。再拿自己那筆地的公告現值乘上這個倍數、乘上面積，可以得到「整筆土地」的粗估範圍；持分要再依共有條件往下調整，不能直接乘權利範圍了事。</p>

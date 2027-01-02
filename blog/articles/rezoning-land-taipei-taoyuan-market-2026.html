@@ -192,6 +192,22 @@
 <p>建議自己做一張比較表，每一筆交易記下：交易年月、地段與地號、使用分區、土地移轉面積、總價、換算後的每平方公尺單價、是整筆還是持分、備註內容，以及判讀結果（保留、另列或排除）。抵費地標售另記標售日期、底價、得標價與投標件數。資料來源也要一起記，例如查詢網的查詢日期、標售公告的文號或日期，日後和仲介、地政士討論時才講得清楚依據。</p>
 <p>比較表做好後，先看保留下來的筆數。同一分區一般交易少於三筆時，只能看大致方向，不宜算平均；筆數夠的話，再看單價是否集中在某個範圍、有沒有隨交易年月明顯上升或下降。抵費地得標價則和同期實價登錄並列，兩組資料互相印證，比只看任何一組可靠。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-rezone" aria-labelledby="mini-calc">
+<h3 id="mini-calc">重劃或區段徵收後可分回面積試算</h3>
+<p class="bq-calc-lead">填原有面積與負擔比率（或抵價地比例），先抓一個可分回面積的概算。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">原有土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-mode">開發方式</label><select id="mc-mode" name="mode"><option value="rezoning">市地重劃</option><option value="expropriation">區段徵收</option></select></div><div class="bq-calc-field"><label for="mc-pct">負擔比率或抵價地比例（%，選填）</label><input type="text" id="mc-pct" name="pct" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-pct-h"><p class="bq-calc-hint" id="mc-pct-h">看重劃計畫書或區段徵收公告；留空白時，重劃以 45%、區段徵收以 50% 計算。</p></div></div>
+<button type="submit">計算可分回面積</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：平均地權條例第 60 條；土地徵收條例第 39 條。<a href="/blog/articles/rezoning-land-price-calculation-formula">重劃地價格怎麼算，看完整說明</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">抵費地標售結果怎麼查？底價與得標價怎麼看？</h2>
 <p>抵費地標售結果，到土地所在直轄市、縣（市）政府地政局（處）網站的市地重劃或抵費地標售專區查詢，通常會公布標售公告、標售清冊與得標結果；部分縣市另在政府資料開放平臺提供歷年標售成果。看結果時，重點是同一筆地的底價、得標價與兩者的差距，以及有幾個人投標。</p>
 <p>抵費地是什麼？依平均地權條例第60條，重劃區內的公共設施用地與工程費用、重劃費用、貸款利息等，由參加重劃的土地所有權人按受益比例共同負擔，並以重劃區內未建築土地折價抵付；折價抵付的土地合計面積原則上不得超過重劃區總面積百分之四十五。政府取得這些土地後，出售所得用來償還重劃費用，這些土地就是一般說的抵費地。重劃負擔怎麼算、為什麼重劃後土地會變少，請看<a href="/blog/articles/auto-20260531-02">抵費地是什麼與重劃負擔</a>。</p>

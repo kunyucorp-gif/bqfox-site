@@ -208,6 +208,22 @@
 <h3>配偶另有剩餘財產差額分配請求權</h3>
 <p>配偶在繼承之前，還可以依民法第1030條之1主張剩餘財產差額分配請求權，先從遺產中取回婚後財產差額的一半，剩下的才是要依應繼分分配的遺產。這個請求權自請求權人知有剩餘財產差額時起 2 年間不行使而消滅，自法定財產制關係消滅時起逾 5 年者亦同。這項權利怎麼計算、在遺產稅上怎麼扣除，請見<a href="/blog/articles/inheritance-spouse-rights-residual-property">配偶剩餘財產分配請求權</a>。</p>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-heir" aria-labelledby="mini-calc">
+<h3 id="mini-calc">應繼分試算：每位繼承人可以分到多少？</h3>
+<p class="bq-calc-lead">選有沒有配偶、由哪一順序繼承、共有幾人，算出每個人的應繼分；填土地面積可以換算成坪數。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-spouse">被繼承人有配偶嗎？</label><select id="mc-spouse" name="spouse"><option value="1" selected>有</option><option value="0">沒有</option></select></div><div class="bq-calc-field"><label for="mc-order">由哪一順序繼承？</label><select id="mc-order" name="order"><option value="1" selected>第一順序：子女等直系血親卑親屬</option><option value="2">第二順序：父母</option><option value="3">第三順序：兄弟姊妹</option><option value="4">第四順序：祖父母</option><option value="0">四個順序都沒有人</option></select></div><div class="bq-calc-field"><label for="mc-count">這一順序有幾人？</label><input type="text" id="mc-count" name="count" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-count-h"><p class="bq-calc-hint" id="mc-count-h">已過世而由晚輩代位的，仍算一人。</p></div><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺，選填）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value=""></div></div>
+<button type="submit">計算應繼分</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：民法第 1138 條、第 1141 條、第 1144 條。<a href="/tools/estate-tax/">用遺產稅計算機，接著算要繳多少稅</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-4">同一順位有好幾個人怎麼分？代位繼承與親等近者優先</h2>
 <p>同一順位有好幾個人時，依民法第1141條按人數平均繼承，但法律另有規定的除外；常見的「另有規定」就是代位繼承。民法第1140條規定，第一順位的繼承人在繼承開始前死亡或喪失繼承權，由其直系血親卑親屬代位繼承其應繼分，也就是孫子女站到父母的位置，分父母原本那一份。</p>
 <p>回到陳先生的例子。陳先生死亡時，第一順位有次子、女兒，以及已先過世的長子；長子的兩個孩子依第1140條代位繼承長子那一份。配偶與第一順位同為繼承，依第1144條第1款與子女平均，所以先以配偶、長子、次子、女兒四份計算，每份 1/4；長子的 1/4 再由兩個孩子平分，各得 1/8。陳先生的哥哥屬於第三順位，前面已有第一順位，所以不是繼承人。</p>

@@ -201,6 +201,23 @@
 
 <div class="callout"><strong>情境示意（假設）：</strong>陳太太在同一個縣市有兩筆土地：一筆是全家設籍自住的透天厝基地，一筆是父親過世後繼承的空地。今年她發現地價稅單比去年高，想知道是哪一個環節變了。本文會用這個情境對照各個漲價原因；這是說明用的假設情境，並非真實案例。</div>
 
+<!-- bq:mini start -->
+<link rel="stylesheet" href="/assets/calc/calc.css">
+<section class="bq-calc" data-bq-calc="mini-lvt" aria-labelledby="mini-calc">
+<h3 id="mini-calc">這筆土地一年地價稅多少？</h3>
+<p class="bq-calc-lead">填面積、持分、公告地價與累進起點地價，試算一般用地的地價稅。計算只在您的瀏覽器裡進行，資料不會送出。</p>
+<form novalidate>
+<div class="bq-calc-grid"><div class="bq-calc-field"><label for="mc-area">土地面積（平方公尺）</label><input type="text" id="mc-area" name="area" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-area-h"><p class="bq-calc-hint" id="mc-area-h">看土地登記謄本的標示部。</p></div><div class="bq-calc-field"><span class="bq-calc-label" id="mc-share-l">您的持分（單獨所有就留空白）</span><div class="bq-calc-share"><input type="text" name="num" inputmode="numeric" autocomplete="off" aria-label="持分分子" placeholder="分子"><span>／</span><input type="text" name="den" inputmode="numeric" autocomplete="off" aria-label="持分分母" placeholder="分母"></div></div><div class="bq-calc-field"><label for="mc-price">公告地價（元／平方公尺）</label><input type="text" id="mc-price" name="price" inputmode="decimal" autocomplete="off" data-money="dec" value="" aria-describedby="mc-price-h"><p class="bq-calc-hint" id="mc-price-h">不是公告土地現值，兩個數字不同。</p></div><div class="bq-calc-field"><label for="mc-start">累進起點地價（元）</label><input type="text" id="mc-start" name="start" inputmode="decimal" autocomplete="off" data-money="int" value="" aria-describedby="mc-start-h"><p class="bq-calc-hint" id="mc-start-h">每個縣市不同，看地價稅單或向地方稅務局查。</p></div></div>
+<button type="submit">計算地價稅</button>
+</form>
+<div class="bq-calc-out" data-out hidden tabindex="-1" aria-live="polite"></div>
+<p class="bq-calc-law">計算依據：土地稅法第 16 條。<a href="/tools/land-value-tax/">用完整版地價稅計算機，加入自用住宅與公設保留地</a>。</p>
+<noscript><p class="bq-calc-note">這個計算機需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+</section>
+<script src="/assets/calc/bq-calc-core.js" defer></script>
+<script src="/assets/calc/land-value-tax.js" defer></script>
+<script src="/assets/calc/mini.js" defer></script>
+<!-- bq:mini end -->
 <h2 id="sec-3">地價稅漲價原因有哪些？6 種常見情況</h2>
 <p>地價稅漲價原因，可以歸納成 6 種常見情況：重新規定地價、自用住宅資格不符、減免條件消失、地價總額跨入累進級距、新取得土地或基準日歸屬，以及錯過特別稅率申請期限。多數稅單變貴不是單一原因，而是兩三種情況同時發生。</p>
 <!-- bq:calc-link start -->
