@@ -435,7 +435,7 @@ def svc_articles(rel: str, html: str, cats, service, titles) -> str:
     if not pat.search(html):
         return html
     html = pat.sub(lambda m: m.group(1) + cards + m.group(3), html, count=1)
-    html = re.sub(r"親撰的 \d+ 篇專業文章", f"親撰的 {total} 篇專業文章", html, count=1)
+    html = re.sub(r"本站整理的 \d+ 篇專業文章", f"本站整理的 {total} 篇專業文章", html, count=1)
     return html
 
 
@@ -599,7 +599,8 @@ def build(root: Path = ROOT, verbose: bool = True) -> int:
             html = svc_articles(rel, html, cats, service, titles)
         if rel in rel_map:
             c = cat_of[rel]
-            html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""), names.get(c, "")))
+            html = put_related(html, related_block(rel_map[rel], titles, service.get(c, ""),
+                                                   {"cat-road-land": "道路用地收購與買賣"}.get(c, names.get(c, ""))))
             html = fix_structured_data(rel, html, titles[rel])
         if rel in live:
             pub, mod = page_dates(html)

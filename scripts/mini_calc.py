@@ -114,7 +114,7 @@ PICK = {
                  "joint-ownership-single-owner-sale joint-ownership-contact-lost-solutions auto-20260506-05 auto-20261216-05 partial-land-hard-to-sell-solutions"),
     **_m("farm", "agricultural-pasture-land special-agricultural-zone general-agricultural-zone slope-land-conservation-zone farmhouse-build-conditions "
                  "partial-farm-land-sale-guide farm-land-annex-release-guide farm-land-house-transfer-guide anyone-can-buy-farm-land"),
-    **_m("share", "shrine-association-land-trading farm-land-illegal-use co-owned-land-tax-strategies auto-20260521-00 arcade-land-guide road-setback-land fire-lane-guide private-access-road landlocked-land-passage-right auto-20260801-00 auto-20260626-00 auto-20261016-00 "
+    **_m("share", "land-ownership-waiver shrine-association-land-trading farm-land-illegal-use co-owned-land-tax-strategies auto-20260521-00 arcade-land-guide road-setback-land fire-lane-guide private-access-road landlocked-land-passage-right auto-20260801-00 auto-20260626-00 auto-20261016-00 "
                   "cadastral-cleanup-auction-guide land-owner-lookup-guide unregistered-building which-land-for-bnb auto-20261026-02 land-superficies-transfer "
                   "375-tenancy-six-cities-market-2026 ancestral-six-cities-market-2026 joint-ownership-six-cities-market-2026 auto-20261111-06 "
                   "actual-price-registration-land land-lease-contract land-trading-court-auction state-land-auction land-tax-six-cities-comparison announced-land-value-2027 land-seizure-fraud-prevention"),
@@ -136,6 +136,10 @@ PICK = {
 }
 # 沒有合適的試算，硬放對讀者沒有用
 NONE = {
+    "seal-certificate-land-transfer": "文件與期限說明",
+    "national-spatial-plan-zones": "新制強度仍是草案",
+    "floated-land-restoration": "日治時期繼承不適用現行應繼分",
+    "public-land-release": "放領地價以縣市政府通知為準",
     "prescriptive-superficies": "時效與登記要件", "statutory-superficies": "成立要件，地租由法院定", "superficies-housing": "契約審閱",
     "japanese-era-inheritance": "依當時習慣，不適用現行應繼分", "ancestral-land-complete-manual": "制度總覽", "public-reserved-land-statistics": "全台統計",
     "marine-area-land": "海域範圍，不是一般私有地",
