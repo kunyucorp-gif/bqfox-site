@@ -91,6 +91,10 @@ KINDS = {
     "lvt": ("這筆土地一年地價稅多少？", "填面積、持分、公告地價與累進起點地價，試算一般用地的地價稅。",
             [AREA, _frac(), _in("price", "公告地價（元／平方公尺）", "不是公告土地現值，兩個數字不同。"), _in("start", "累進起點地價（元）", "每個縣市不同，看地價稅單或向地方稅務局查。", "int")], "計算地價稅",
             "土地稅法第 16 條", ["land-value-tax"], ("/tools/land-value-tax/", "用完整版地價稅計算機，加入自用住宅與公設保留地"), "地價稅|稅率|累進"),
+    "tender": ("臺北市公保地標購金額試算（115 年度百分比）", "選用地種類，填面積、持分、公告土地現值與持有年數，算出依 115 年度須知可以投標的金額。",
+               [_sel("land", "投標的土地", [("road", "道路、人行步道用地（單筆，乙案）", 1), ("whole", "道路用地（完整路段，甲案）", 0), ("park", "公園、綠地、廣場、兒童遊樂場用地", 0), ("water", "堤防、抽水站、排水溝等用地", 0)]),
+                AREA, _frac(), PRICE, _in("years", "持有年數", "看謄本的原因發生日期；繼承可合併長輩的年數。甲案可留空白。")], "計算標購金額",
+               "115 年度臺北市政府以容積代金基金採購私有公共設施保留地投標須知", [], ("/blog/articles/taipei-road-land", "臺北市道路用地怎麼查、還有哪些選擇"), "價格"),
 }
 
 # ───── 對應 ─────
@@ -121,6 +125,7 @@ PICK = {
                 "building-coverage-floor-area-ratio non-urban-land-use-types-guide urban-public-facility-land-types dangerous-old-building-rebuild joint-construction-split urban-renewal-landowner "
                 "government-facility-land-guide non-urban-land-use-change"),
     **_m("fat", "public-reserved-land-floor-area-transfer"),
+    **_m("tender", "taipei-reserved-land-tender"),
     **_m("lit", "partial-land-tax-complete-calculation agricultural-land-tax-exemption auto-20261121-00 ancestral-tax-complete-guide "
                 "375-land-buyer-seller-guide repurchase-tax-refund-complete land-value-increment-tax-exemption road-land-complete-sale-guide"),
     **_m("gift", "co-ownership-gift-guide gift-farm-land-to-children auto-20260921-03"),

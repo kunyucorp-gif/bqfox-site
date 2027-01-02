@@ -50,8 +50,17 @@ const cases = [
   ["贈與土地 500 萬（116 年）", "gift", { year: "116", area: 100, ...sh, price: 50000 }, { value: 5_000_000, tax: 227_000 }],
   // 100 × 5 萬 × 80% ＝ 400 萬；起點 200 萬 ⇒ 200 萬×1% ＋ 200 萬×1.5% ＝ 5 萬
   ["地價稅課稅地價 400 萬、起點 200 萬", "lvt", { area: 100, ...sh, price: 50000, start: 2_000_000 }, { value: 4_000_000, tax: 50_000 }],
+  // 120 × 1/4 × 20 萬 ＝ 600 萬
+  ["標購：道路乙案 35 年 30%", "tender", { land: "road", area: 120, num: 1, den: 4, price: 200000, years: 35 }, { rate: 30, total: 1_800_000 }],
+  ["標購：道路乙案未滿 15 年 15%", "tender", { land: "road", area: 120, num: 1, den: 4, price: 200000, years: 14.9 }, { rate: 15, total: 900_000 }],
+  ["標購：剛好 15 年 17%", "tender", { land: "road", area: 100, ...sh, price: 1000, years: 15 }, { rate: 17, total: 17_000 }],
+  ["標購：水利 20 年 19%", "tender", { land: "water", area: 100, ...sh, price: 1000, years: 20 }, { rate: 19, total: 19_000 }],
+  ["標購：公園 25 年 27%", "tender", { land: "park", area: 100, ...sh, price: 1000, years: 25 }, { rate: 27, total: 27_000 }],
+  ["標購：公園 30 年 31%", "tender", { land: "park", area: 100, ...sh, price: 1000, years: 30 }, { rate: 31, total: 31_000 }],
+  ["標購：甲案不看年數 30%", "tender", { land: "whole", area: 100, ...sh, price: 1000, years: N }, { rate: 30, total: 30_000 }],
 ];
 const errors = [
+  ["標購年數空白", "tender", { land: "road", area: 1, ...sh, price: 1, years: N }],
   ["面積空白", "share", { area: N, ...sh, price: N }], ["持分分子大於分母", "share", { area: 1, num: 3, den: 2, price: N }], ["持分只填一半", "share", { area: 1, num: 1, den: N, price: N }],
   ["建蔽率超過 100", "far", { area: 1, bcr: 101, far: 200 }], ["增值稅大於現值", "comp375", { value: 1, tax: 2, improve: N, crop: N }], ["負擔比率 100", "rezone", { area: 1, ...sh, mode: "rezoning", pct: 100 }],
   ["父母 3 人", "heir", { spouse: "1", order: "2", count: 3, area: N }], ["沒有任何繼承人", "heir", { spouse: "0", order: "0", count: N, area: N }], ["同意人數大於總數", "vote", { total: 2, agree: 3, num: 1, den: 2 }],

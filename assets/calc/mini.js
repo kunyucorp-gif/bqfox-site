@@ -277,8 +277,27 @@
     return { ok: true, value: v, tax: r.tax, total: r.tax, totalLabel: r.totalLabel, rows: [["課稅地價", yuan(v) + "（沒有申報時，以公告地價 80% 計算）"]].concat(r.rows.slice(0, 1)), notes: ["只算這一筆的一般用地稅率。同一縣市有其他土地要合併累進；自用住宅、公共設施保留地與課徵田賦的土地不同。公告地價不是公告土地現值。"] };
   };
 
+  /* 臺北市公保地標購：115 年度投標須知（F115）貳、四與參、十。每年可能調整，新年度公告後要改這張表 */
+  var TENDER = { road: [15, 17, 19, 22, 26, 30], water: [15, 17, 19, 22, 26, 30], park: [20, 22, 24, 27, 31, 35] };
+  calc.tender = function (p) {
+    var e = [], s = share(p, e), t = TENDER[p.land];
+    if (!(p.area > 0)) e.push("請填土地面積（平方公尺，大於 0）。");
+    if (!(p.price > 0)) e.push("請填每平方公尺公告土地現值（大於 0）。");
+    if (p.land !== "whole" && !(p.years >= 0)) e.push("請填持有年數（可填 0）。");
+    if (e.length) return bad(e);
+    var y = p.years, i = y < 15 ? 0 : y < 20 ? 1 : y < 25 ? 2 : y < 30 ? 3 : y < 35 ? 4 : 5;
+    var rate = t ? t[i] : 30, value = p.area * p.price * s.v, total = Math.round(value * rate / 100 + 1e-6);
+    var rows = [["您這一份的公告現值總額", yuan(value)], ["適用的投標百分比", rate + "%"]];
+    if (t && i < 5) rows.push(["下一級", "持有滿 " + (15 + i * 5) + " 年為 " + t[i + 1] + "%，約 " + yuan(Math.round(value * t[i + 1] / 100 + 1e-6))]);
+    return {
+      ok: true, rate: rate, value: value, total: total, totalLabel: "依 115 年度百分比試算的金額", rows: rows,
+      notes: ["只適用臺北市 115 年度的標購，116 年度的百分比要看新公告。土地要先符合投標資格，算得出金額不代表會得標。",
+        "繼承、配偶或直系血親間贈與等，可以合併前一手的持有年數，但投標時要附佐證。這個百分比和捐地報稅用的 16% 無關。"],
+    };
+  };
+
   if (C && typeof document !== "undefined") {
-    var TEXT = { mode: 1, order: 1, spouse: 1, year: 1 };
+    var TEXT = { land: 1, mode: 1, order: 1, spouse: 1, year: 1 };
     Object.keys(calc).forEach(function (k) {
       C.bind("mini-" + k, function (form, h) {
         var p = {}, els = form.elements;
